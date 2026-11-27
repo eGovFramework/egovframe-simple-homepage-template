@@ -5,17 +5,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * @Class Name : EgovComTraceHandler.java
- * @Description : 공통서비스의 trace 처리 클래스
- * @Modification Information
+ * 공통서비스의 trace 처리 클래스
  *
- *    수정일       수정자         수정내용
- *    -------        -------     -------------------
- *    2011. 09. 30.     JJY
+ * <pre>
+ * 2011.09.30 JJY
+ * </pre>
  *
  * @author JJY
- * @since 2011. 9. 30.
- *
+ * @since 2011.09.30
  */
 public class EgovComTraceHandler implements TraceHandler {
 

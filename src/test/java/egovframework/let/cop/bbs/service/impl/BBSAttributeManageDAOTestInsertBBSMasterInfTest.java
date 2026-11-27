@@ -1,6 +1,6 @@
 package egovframework.let.cop.bbs.service.impl;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -59,11 +59,10 @@ class BBSAttributeManageDAOTestInsertBBSMasterInfTest extends EgovTestAbstractSp
 		final String now3 = now.format(DateTimeFormatter.ofPattern("uuuuMMddHHmmssS"));
 		boardMaster.setBbsId("TEST_" + now3);
 
-		// 게시판유형코드
-		// SELECT A.* FROM LETTCCMMNDETAILCODE AS A WHERE A.CODE_ID = 'COM004';
+		// 게시판유형코드 (COM004)
 		boardMaster.setBbsTyCode("BBST01");
 
-		// SELECT A.* FROM LETTCCMMNDETAILCODE AS A WHERE A.CODE_ID = 'COM009';
+		// 게시판속성코드 (COM009)
 		boardMaster.setBbsAttrbCode("BBSA03");
 
 		// 게시판명
@@ -90,21 +89,13 @@ class BBSAttributeManageDAOTestInsertBBSMasterInfTest extends EgovTestAbstractSp
 		// 사용여부
 		boardMaster.setUseAt("Y");
 
-//		final LoginVO loginVO = (LoginVO) EgovUserDetailsHelper.getAuthenticatedUser();
-//		if (loginVO != null) {
 //			// 최초등록자ID
-//			boardMaster.setFrstRegisterId(loginVO.getUniqId());
-//		}
 
 		// when
 		final int result = bbsAttributeManageDAO.insertBBSMasterInf(boardMaster);
 
 		// then
 		if (log.isDebugEnabled()) {
-//			log.debug("loginVO={}", loginVO);
-//			log.debug("getId={}", loginVO.getId());
-//			log.debug("getName={}", loginVO.getName());
-//			log.debug("getUniqId={}", loginVO.getUniqId());
 
 			log.debug("boardMaster={}", boardMaster);
 			log.debug("getBbsId={}", boardMaster.getBbsId());
@@ -112,8 +103,7 @@ class BBSAttributeManageDAOTestInsertBBSMasterInfTest extends EgovTestAbstractSp
 			log.debug("result={}", result);
 		}
 
-//		assertEquals(1, result, "신규 게시판 속성정보를 등록한다.");
-		assertThat(result).as("신규 게시판 속성정보를 등록한다.").isGreaterThan(0);
+		assertTrue(result > 0, "신규 게시판 속성정보를 등록한다.");
 	}
 
 }

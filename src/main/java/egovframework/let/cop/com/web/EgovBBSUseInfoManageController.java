@@ -8,7 +8,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.support.SessionStatus;
 
@@ -26,21 +28,14 @@ import jakarta.servlet.http.HttpSession;
 
 /**
  * 게시판의 이용정보를 관리하기 위한 컨트롤러 클래스
- * @author 공통서비스개발팀 이삼섭
- * @since 2009.04.02
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
- *
- *   수정일      수정자           수정내용
- *  -------    --------    ---------------------------
- *   2009.04.02  이삼섭          최초 생성
- *   2011.08.31  JJY            경량환경 템플릿 커스터마이징버전 생성
- *   2026.09.01  이백행          [2026년 컨트리뷰션] 불필요한 예외 제거
- *
+ * 2009.04.02 이삼섭 최초 생성
+ * 2026.09.01 이백행 [2026년 컨트리뷰션] 불필요한 예외 제거
  * </pre>
+ *
+ * @author 공통서비스개발팀 이삼섭
+ * @since 2009.04.02
  */
 @Controller
 public class EgovBBSUseInfoManageController {
@@ -64,7 +59,7 @@ public class EgovBBSUseInfoManageController {
      * @return
      */
     @RequireAdmin
-    @RequestMapping("/cop/com/deleteBBSUseInf.do")
+    @PostMapping("/cop/com/deleteBBSUseInf.do")
     public String deleteBBSUseInf(@ModelAttribute("searchVO") BoardUseInfVO bdUseVO, @ModelAttribute("bdUseInf") BoardUseInf bdUseInf,
 	    SessionStatus status, ModelMap model) {
 
@@ -86,7 +81,7 @@ public class EgovBBSUseInfoManageController {
      * @return
      */
     @RequireAdmin
-    @RequestMapping("/cop/com/addBBSUseInf.do")
+    @PostMapping("/cop/com/addBBSUseInf.do")
     public String addBBSUseInf(@ModelAttribute("searchVO") BoardUseInfVO bdUseVO, ModelMap model) {
 
     	return "cop/com/EgovBoardUseInfRegist";
@@ -103,7 +98,7 @@ public class EgovBBSUseInfoManageController {
      * @return
      */
     @RequireAdmin
-    @RequestMapping("/cop/com/insertBBSUseInf.do")
+    @PostMapping("/cop/com/insertBBSUseInf.do")
     public String insertBBSUseInf(@ModelAttribute("searchVO") BoardUseInfVO bdUseVO, @Valid @ModelAttribute("boardUseInf") BoardUseInf boardUseInf,
 	    BindingResult bindingResult, @RequestParam Map<String, Object> commandMap, ModelMap model) {
 
@@ -146,7 +141,7 @@ public class EgovBBSUseInfoManageController {
      * @return
      */
     @RequireAdmin
-    @RequestMapping("/cop/com/selectBBSUseInfs.do")
+    @RequestMapping(value = "/cop/com/selectBBSUseInfs.do", method = {RequestMethod.GET, RequestMethod.POST})
     public String selectBBSUseInfs(HttpSession session,
 			@RequestParam(value="menuNo", required=false) String menuNo,
     		@ModelAttribute("searchVO") BoardUseInfVO bdUseVO,
@@ -193,11 +188,11 @@ public class EgovBBSUseInfoManageController {
      * @return
      */
     @RequireAdmin
-    @RequestMapping("/cop/com/updateBBSUseInf.do")
+    @PostMapping("/cop/com/updateBBSUseInf.do")
     public String updateBBSUseInf(@ModelAttribute("searchVO") BoardUseInfVO bdUseVO, @ModelAttribute("boardUseInf") BoardUseInf boardUseInf,
 	    HttpServletRequest request, ModelMap model) {
 
-    	Boolean isAuthenticated = (LoginVO)request.getSession().getAttribute("LoginVO") == null ? false:true;
+    	Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 
 		if (isAuthenticated) {
 		    bbsUseService.updateBBSUseInf(boardUseInf);
@@ -215,7 +210,7 @@ public class EgovBBSUseInfoManageController {
      * @return
      */
     @RequireAdmin
-    @RequestMapping("/cop/com/selectBBSUseInf.do")
+    @PostMapping("/cop/com/selectBBSUseInf.do")
     public String selectBBSUseInf(@ModelAttribute("searchVO") BoardUseInfVO bdUseVO, ModelMap model) {
 	BoardUseInfVO vo = bbsUseService.selectBBSUseInf(bdUseVO);
 

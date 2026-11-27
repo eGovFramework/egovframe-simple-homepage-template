@@ -1,6 +1,8 @@
 <%@ page contentType="text/html; charset=utf-8" pageEncoding="utf-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
+<%-- 권한 없음 / CSRF 토큰 오류 : egov-security-config.properties 의 accessDeniedUrl, csrfAccessDeniedUrl 에서 forward --%>
+<% response.setStatus(HttpServletResponse.SC_FORBIDDEN); %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -34,7 +36,7 @@
         <div class="error_page">
             <h1>Error</h1>
             <div class="inner">
-                <p>세션이 만료되었습니다.</p>
+                <p>접근 권한이 없거나 세션이 만료되었습니다.</p>
 <!--                 <p>데이터 처리 중 오류가 발생하였습니다.</p>
                 <p>수행중 오류가 발생하였습니다.</p>
                 <p>알 수 없는 오류가 발생하였습니다.</p>

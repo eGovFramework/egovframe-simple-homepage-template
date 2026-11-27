@@ -8,19 +8,14 @@ import lombok.Setter;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
 /**
- * @Class Name : ComDefaultVO.java
- * @Description : ComDefaultVO class
- * @Modification Information
- * @
- * @  수정일         수정자                   수정내용
- * @ -------    --------    ---------------------------
- * @ 2009.02.01    조재영         최초 생성
+ * ComDefaultVO class
  *
- *  @author 공통서비스 개발팀 조재영
- *  @since 2009.02.01
- *  @version 1.0
- *  @see
+ * <pre>
+ * 2009.02.01 조재영 최초 생성
+ * </pre>
  *
+ * @author 공통서비스 개발팀 조재영
+ * @since 2009.02.01
  */
 @Getter
 @Setter

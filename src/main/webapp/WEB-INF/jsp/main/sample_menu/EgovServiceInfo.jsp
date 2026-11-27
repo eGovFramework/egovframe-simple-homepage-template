@@ -1,16 +1,4 @@
-<%--
-  Class Name : EgovServiceInfo.jsp
-  Description : 샘플화면 - 대표서비스 상세조회화면(sample)
-  Modification Information
- 
-    수정일        수정자        수정내용
-    ----------  --------    ---------------------------
-    2011.08.31  JJY         경량환경 버전 생성
-    2026.01.09  신용호        신규 디자인 적용
- 
-    author   : 실행환경개발팀 JJY
-    since    : 2011.08.31 
---%>
+<%-- EgovServiceInfo.jsp : 샘플화면 - 대표서비스 상세조회화면(sample) (2011.08.31 JJY) --%>
 <%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="utf-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
@@ -24,7 +12,7 @@
     <link rel="stylesheet" href="<c:url value='/css/layout.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/component.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/page.css'/>">
-    <script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+    <script src="<c:url value='/js/jquery-1.11.2.min.js'/>"></script>
     <script src="<c:url value='/js/ui.js'/>"></script>
 </head>
 <body>

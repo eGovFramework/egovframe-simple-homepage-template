@@ -7,15 +7,18 @@
 		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
 		http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc.xsd">
 
-	<!-- 패키지 내 Controller, Service, Repository 클래스의 auto detect를 위한 mvc 설정 -->
+	<!-- Controller 및 @Configuration 스캔 (Service/Repository 는 Root 컨텍스트) -->
 	<context:component-scan base-package="egovframework, org.egovframe.rte">
 		<context:include-filter type="annotation" expression="org.springframework.context.annotation.Configuration"/>
 		<context:include-filter type="annotation" expression="org.springframework.stereotype.Controller"/>
 		<context:exclude-filter type="annotation" expression="org.springframework.stereotype.Service"/>
 		<context:exclude-filter type="annotation" expression="org.springframework.stereotype.Repository"/>
+		<!-- 미사용 표준프레임워크 access/security 설정, Root 컨텍스트에서 로드하는 Spring Security 설정은 제외 -->
+		<context:exclude-filter type="regex" expression="org\.egovframe\.rte\.fdl\.(access|security)\..*"/>
+		<context:exclude-filter type="regex" expression="egovframework\.com\.cmm\.security\..*"/>
 	</context:component-scan>
 
-	<!-- 서블릿컨네이너상의 exception에 대한 오류 페이지를 연결하는 mvc 설정 -->
+	<!-- 예외별 오류 화면 -->
 	<bean class="org.springframework.web.servlet.handler.SimpleMappingExceptionResolver">
 	        <property name="defaultErrorView" value="cmm/error/egovError"/>
 	        <property name="exceptionMappings">
@@ -23,7 +26,13 @@
 	                <prop key="org.springframework.dao.DataAccessException">cmm/error/dataAccessFailure</prop>
 	                <prop key="org.springframework.transaction.TransactionException">cmm/error/transactionFailure</prop>
 	                <prop key="org.egovframe.rte.fdl.cmmn.exception.EgovBizException">cmm/error/egovError</prop>
-	                <prop key="org.springframework.security.AccessDeniedException">cmm/error/accessDenied</prop>
+	                <prop key="org.springframework.security.access.AccessDeniedException">cmm/error/accessDenied</prop>
+	                <prop key="org.springframework.security.authentication.AuthenticationCredentialsNotFoundException">cmm/error/accessDenied</prop>
+	            </props>
+	        </property>
+	        <property name="statusCodes">
+	            <props>
+	                <prop key="cmm/error/accessDenied">403</prop>
 	            </props>
 	        </property>
     	</bean>
@@ -34,22 +43,10 @@
 		</property>
 	</bean>
 
-	<!-- 화면처리용 JSP 파일명의  prefix, suffix 처리에 대한 mvc 설정  -->
+	<!-- JSP View Resolver -->
 	<bean class="org.springframework.web.servlet.view.UrlBasedViewResolver" p:order="1"
 		p:viewClass="org.springframework.web.servlet.view.JstlView"
 		p:prefix="/WEB-INF/jsp/" p:suffix=".jsp"/>
-
-	<!-- 로그인 체크가 필요한 URL과 로그인 여부를 체크해준다 -->
-	<mvc:interceptors>
-		<mvc:interceptor>
-			<mvc:mapping path="/cop/com/*.do"/>
-			<mvc:mapping path="/cop/bbs/*Master*.do"/>
-			<mvc:mapping path="/uat/uia/*.do"/>
-			<mvc:exclude-mapping path="/uat/uia/actionLogin.do"/>
-			<mvc:exclude-mapping path="/uat/uia/egovLoginUsr.do"/>
-			<bean class="egovframework.com.cmm.interceptor.AuthenticInterceptor" />
-		</mvc:interceptor>
-	</mvc:interceptors>
 
 	<mvc:annotation-driven/>
 

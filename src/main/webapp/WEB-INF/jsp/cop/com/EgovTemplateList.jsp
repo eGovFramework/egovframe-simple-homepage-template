@@ -1,17 +1,4 @@
-<%--
-  Class Name : EgovTemplateList.jsp
-  Description : 템플릿 목록화면
-  Modification Information
- 
-    수정일        수정자        수정내용
-    ----------  --------    ---------------------------
-    2009.03.18  이삼섭        최초 생성
-    2011.08.31  JJY         경량환경 버전 생성
-    2026.01.12  신용호        신규 디자인 적용
- 
-    author   : 공통서비스 개발팀 이삼섭
-    since    : 2009.03.18
---%>
+<%-- EgovTemplateList.jsp : 템플릿 목록화면 (2009.03.18 이삼섭) --%>
 <%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="utf-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
@@ -28,7 +15,7 @@
     <link rel="stylesheet" href="<c:url value='/css/layout.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/component.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/page.css'/>">
-    <script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+    <script src="<c:url value='/js/jquery-1.11.2.min.js'/>"></script>
     <script src="<c:url value='/js/ui.js'/>"></script>
 
 <script type="text/javascript">
@@ -96,7 +83,7 @@
                             <p class="txt_1">게시판 템플릿 목록입니다.</p>
                             <h2 class="tit_2">템플릿 목록</h2>
 
-                            <form name="frm" action="<c:url value='/cop/com/selectTemplateInfs.do'/>" method="post">
+                            <form name="frm" action="<c:url value='/cop/com/selectTemplateInfs.do'/>" method="post"><input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                                 <input type="hidden" name="tmplatId" value="" />
                                 <input name="pageIndex" type="hidden" value="<c:out value='${searchVO.pageIndex}'/>"/>
 
@@ -114,7 +101,7 @@
                                         <button class="btn" type="submit" onclick="fn_egov_select_tmplatInfo('1'); return false;">조회</button>
                                     </span>
 
-                                    <a href="<c:url value='/cop/com/addTemplateInf.do'/>" class="item btn btn_blue_46 w_100" onclick="fn_egov_insert_addTmplatInfo(); return false;">등록</a>
+                                    <a href="#" class="item btn btn_blue_46 w_100" onclick="fn_egov_insert_addTmplatInfo(); return false;">등록</a>
                                 </div>
                                 <!--// 검색조건 -->
                                 <!-- 게시판 -->
@@ -144,7 +131,7 @@
                                             <tr>
                                                 <td><c:out value="${(searchVO.pageIndex-1) * searchVO.pageSize + status.count}"/></td>
                                                 <td>
-                                                    <a href="<c:url value='/cop/com/selectTemplateInf.do'/>?tmplatId=<c:out value='${result.tmplatId}'/>" class="lnk">
+                                                    <a href="<c:url value='/cop/com/selectTemplateInf.do'/>?tmplatId=<c:out value='${result.tmplatId}'/>" class="lnk" data-egov-post>
                                                         <c:out value="${result.tmplatNm}"/>
                                                     </a>
                                                 </td>

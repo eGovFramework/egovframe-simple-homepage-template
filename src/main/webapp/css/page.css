@@ -326,6 +326,20 @@
 .btn_upload {display: inline-block; padding: 10px 25px; background: #169bd5; color: #fff; text-decoration: none; border-radius: 5px; font-size: 14px; font-weight: 500; transition: all 0.3s;}
 .btn_upload:hover {background: #1282b8;}
 
+/* EgovQARegist.jsp Styles - 묻고답하기 목록(data_table, search_area, btn_upload)과 동일한 간격·글꼴 */
+.qa_regist_form .data_table th {text-align: left; vertical-align: middle; background: #f8f9fa; border-bottom: 1px solid #f0f0f0;}
+.qa_regist_form .data_table th.valign_top {vertical-align: top; padding-top: 25px;}
+.qa_regist_form .data_table tbody tr:hover {background: transparent;}
+.qa_regist_form .data_table td.input_cell {padding-top: 5px; padding-bottom: 5px;}
+.qa_regist_form label.required::after {content: " *"; color: #e74c3c;}
+.qa_regist_form input[type="text"], .qa_regist_form textarea {width: 100%; padding: 10px 15px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; font-family: inherit; color: #333; box-sizing: border-box;}
+.qa_regist_form textarea {display: block; line-height: 1.6; resize: vertical;}
+.qa_regist_form input[type="text"]:focus, .qa_regist_form textarea:focus {border-color: #169bd5; outline: none;}
+.qa_regist_form .btn_area .btn_upload {display: inline-flex; align-items: center; justify-content: center; height: 43px; box-sizing: border-box; border: none; cursor: pointer; font-family: inherit; vertical-align: top;}
+.qa_regist_form .btn_area .btn_upload + .btn_upload {margin-left: 8px;}
+.qa_regist_form .btn_area .btn_cancel {background: #fff; color: #666; border: 1px solid #ddd;}
+.qa_regist_form .btn_area .btn_cancel:hover {background: #fff; color: #169bd5; border-color: #169bd5;}
+
 /* EgovServiceInfo.jsp Styles */
 .service_group {margin-top: 40px; padding: 30px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #169bd5;}
 .service_group h4 {margin-bottom: 20px; color: #169bd5; font-size: 22px; font-weight: 700;}

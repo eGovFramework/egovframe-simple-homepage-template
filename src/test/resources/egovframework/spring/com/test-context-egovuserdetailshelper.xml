@@ -6,6 +6,6 @@
 
 	<bean id="egovUserDetailsHelper"
 		class="egovframework.com.cmm.util.EgovUserDetailsHelper"
-		p:egovUserDetailsService="#{new egovframework.com.cmm.service.impl.EgovTestUserDetailsServiceImpl()}" />
+		p:egovUserDetailsService="#{new egovframework.test.EgovTestUserDetailsServiceImpl()}" />
 
 </beans>

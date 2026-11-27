@@ -4,9 +4,9 @@
 
 	<!--Mybatis 설정 -->
 	<settings>
-		<!-- 전통적인 데이터베이스 컬럼명 형태인 A_COLUMN을 CamelCase형태의 자바 프로퍼티명 형태인 aColumn으로 자동으로 매핑하도록 함 -->
+		<!-- 컬럼명(A_COLUMN) -> 카멜케이스 프로퍼티(aColumn) 자동 매핑 -->
 		<setting name="mapUnderscoreToCamelCase" value="true"></setting>
-		<!--  파라미터에 Null 값이 있을 경우 에러 처리 -->
+		<!-- null 파라미터 JDBC 타입 -->
 		<setting name="jdbcTypeForNull" value="VARCHAR"></setting>
 	</settings>
 

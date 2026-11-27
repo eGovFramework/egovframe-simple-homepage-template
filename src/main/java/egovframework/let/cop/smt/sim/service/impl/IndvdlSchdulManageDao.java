@@ -10,23 +10,14 @@ import egovframework.let.cop.smt.sim.service.IndvdlSchdulManageVO;
 
 /**
  * 일정관리를 처리하는 Dao Class 구현
- * @since 2009.04.10
- * @see
- * 
- *      <pre>
- * << 개정이력(Modification Information) >>
- *   수정일      수정자           수정내용
- *  -------    --------    ---------------------------
- *   2009.04.10  장동한          최초 생성
- *   2011.05.31  JJY           경량환경 커스터마이징버전 생성
- *   2024.08.09  이백행          더 이상 사용되지 않는 메소드를 수정
- *   2024.09.26  이백행          컨트리뷰션 롬복 생성자 기반 종속성 주입
- *   2026.06.23  이백행          [2026년 컨트리뷰션] 불필요한 예외 제거
- *      </pre>
- * 
+ *
+ * <pre>
+ * 2009.04.10 장동한 최초 생성
+ * 2026.06.23 이백행 [2026년 컨트리뷰션] 불필요한 예외 제거
+ * </pre>
+ *
  * @author 조재영
- * @version 1.0
- * @created 09-6-2011 오전 10:08:07
+ * @since 2009.04.10
  */
 @Repository("indvdlSchdulManageDao")
 public class IndvdlSchdulManageDao extends EgovAbstractMapper {
@@ -109,7 +100,6 @@ public class IndvdlSchdulManageDao extends EgovAbstractMapper {
 	 */
 	public int deleteIndvdlSchdulManage(IndvdlSchdulManageVO indvdlSchdulManageVO) {
 		// 일지 삭제
-		//delete("IndvdlSchdulManage.deleteDiaryManage", indvdlSchdulManageVO);
 		// 일정관리 삭제
 		return delete("IndvdlSchdulManage.deleteIndvdlSchdulManage", indvdlSchdulManageVO);
 	}

@@ -10,21 +10,14 @@ import egovframework.let.cop.bbs.service.BoardVO;
 
 /**
  * 게시물 관리를 위한 데이터 접근 클래스
- * @author 공통 서비스 개발팀 이삼섭
- * @since 2009.03.19
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
+ * 2009.03.19 이삼섭 최초 생성
+ * 2026.06.23 이백행 [2026년 컨트리뷰션] 불필요한 예외 제거
+ * </pre>
  *
- *   수정일      수정자          수정내용
- *  -------    --------    ---------------------------
- *  2009.03.19  이삼섭          최초 생성
- *  2011.08.31  JJY            경량환경 템플릿 커스터마이징버전 생성
- *  2026.06.23  이백행          [2026년 컨트리뷰션] 불필요한 예외 제거
- *
- *  </pre>
+ * @author 공통 서비스 개발팀 이삼섭
+ * @since 2009.03.19
  */
 @Repository("BBSManageDAO")
 public class BBSManageDAO extends EgovAbstractMapper {
@@ -52,10 +45,7 @@ public class BBSManageDAO extends EgovAbstractMapper {
 	
 		insert("BBSManageDAO.replyBoardArticle", board);
 	
-		//----------------------------------------------------------
 		// 현재 글 이후 게시물에 대한 NTT_NO를 증가 (정렬을 추가하기 위해)
-		//----------------------------------------------------------
-		//String parentId = board.getParnts();
 		long nttNo = (Long)selectOne("BBSManageDAO.getParentNttNo", board);
 	
 		board.setNttNo(nttNo);

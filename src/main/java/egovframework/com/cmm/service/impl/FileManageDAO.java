@@ -3,25 +3,21 @@ package egovframework.com.cmm.service.impl;
 import java.util.Iterator;
 import java.util.List;
 
+import org.egovframe.rte.psl.dataaccess.util.EgovMap;
 import org.springframework.stereotype.Repository;
 
 import egovframework.com.cmm.service.FileVO;
 
 /**
- * @Class Name : EgovFileMngDAO.java
- * @Description : 파일정보 관리를 위한 데이터 처리 클래스
- * @Modification Information
+ * 파일정보 관리를 위한 데이터 처리 클래스
  *
- *    수정일       수정자         수정내용
- *    -------        -------     -------------------
- *    2009. 3. 25.     이삼섭    최초생성
- *    2026. 6. 23.     이백행    [2026년 컨트리뷰션] 불필요한 예외 제거
+ * <pre>
+ * 2009.03.25 이삼섭 최초생성
+ * 2026.06.23 이백행 [2026년 컨트리뷰션] 불필요한 예외 제거
+ * </pre>
  *
  * @author 공통 서비스 개발팀 이삼섭
- * @since 2009. 3. 25.
- * @version
- * @see
- *
+ * @since 2009.03.25
  */
 @Repository("FileManageDAO")
 public class FileManageDAO extends EgovComAbstractDAO {
@@ -164,5 +160,15 @@ public class FileManageDAO extends EgovComAbstractDAO {
 	 */
 	public List<FileVO> selectImageFileList(FileVO vo) {
 		return selectList("FileManageDAO.selectImageFileList", vo);
+	}
+
+	/**
+	 * 첨부파일을 참조하는 게시물/일정의 등록자를 조회한다.
+	 *
+	 * @param vo
+	 * @return 구분(atchTy : BBS, SCHDUL)·등록자(frstRegisterId) 목록
+	 */
+	public List<EgovMap> selectAtchFileRegisters(FileVO vo) {
+		return selectList("FileManageDAO.selectAtchFileRegisters", vo);
 	}
 }

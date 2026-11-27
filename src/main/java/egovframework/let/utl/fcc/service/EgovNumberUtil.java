@@ -1,19 +1,3 @@
-/**
- * @Class Name  : EgovNumberUtil.java
- * @Description : 숫자 데이터 처리 관련 유틸리티
- * @Modification Information
- * 
- *     수정일         수정자                   수정내용
- *     -------          --------        ---------------------------
- *   2009.02.13       이삼섭                  최초 생성
- *
- * @author 공통 서비스 개발팀 이삼섭
- * @since 2009. 02. 13
- * @version 1.0
- * @see 
- * 
- */
-
 package egovframework.let.utl.fcc.service;
 
 import java.security.SecureRandom;
@@ -26,20 +10,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 /**
  * 숫자 데이터 처리 관련 유틸리티
- * @author 공통서비스개발팀 이삼섭
- * @since 2009.02.13
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
- *   
- *   수정일      수정자           수정내용
- *  -------    --------    ---------------------------
- *   2009.02.13  이삼섭          최초 생성
- *   2011.08.31  JJY            경량환경 템플릿 커스터마이징버전 생성 
- *
+ * 2009.02.13 이삼섭 최초 생성
+ * 2011.08.31 JJY    경량환경 템플릿 커스터마이징버전 생성
  * </pre>
+ *
+ * @author 공통서비스개발팀 이삼섭
+ * @since 2009.02.13
  */
 
 public class EgovNumberUtil {
@@ -52,7 +30,6 @@ public class EgovNumberUtil {
      * @param startNum - 시작숫자
      * @param endNum - 종료숫자
      * @return 랜덤숫자
-     * @see
      */
     public static int getRandomNum(int startNum, int endNum) {
 		int randomNum = 0;
@@ -74,7 +51,6 @@ public class EgovNumberUtil {
      * @param sourceInt - 특정숫자집합
      * @param searchInt - 검색숫자
      * @return 존재여부
-     * @see
      */
     public static Boolean getNumSearchCheck(int sourceInt, int searchInt) {
 		String sourceStr = String.valueOf(sourceInt);
@@ -93,7 +69,6 @@ public class EgovNumberUtil {
      * 
      * @param srcNumber - 숫자
      * @return 문자열
-     * @see
      */
 	public static String getNumToStrCnvr(int srcNumber) {
 		String rtnStr = null;
@@ -109,7 +84,6 @@ public class EgovNumberUtil {
      * 숫자 20081212를 데이트타입  '2008-12-12'로 변환하는 기능
      * @param srcNumber - 숫자
      * @return String
-     * @see  
      */
     public static String getNumToDateCnvr(int srcNumber) {
 
@@ -150,12 +124,10 @@ public class EgovNumberUtil {
      * 숫자이면 True, 아니면 False를 반환한다
      * @param checkStr - 체크문자열
      * @return 숫자여부
-     * @see  
      */	
 	public static Boolean getNumberValidCheck(String checkStr) {
 
 		int i;
-		//String sourceStr = String.valueOf(sourceInt);
 
 		int checkStrLt = checkStr.length();
 
@@ -179,7 +151,6 @@ public class EgovNumberUtil {
      * @param cnvrSrcNumber - 원래숫자
      * @param cnvrTrgtNumber - 치환숫자
      * @return 치환숫자
-     * @see
      */
 
 	public static int getNumberCnvr(int srcNumber, int cnvrSrcNumber, int cnvrTrgtNumber) {
@@ -210,7 +181,6 @@ public class EgovNumberUtil {
      * 
      * @param srcNumber - 숫자집합
      * @return -1(음수), 0(정수), 1(실수)
-     * @see
      */
     public static int checkRlnoInteger(double srcNumber) {
 

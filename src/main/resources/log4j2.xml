@@ -13,9 +13,7 @@
                      fileName="${LOG_DIR}/app.log"
                      filePattern="${LOG_DIR}/app-%d{yyyy-MM-dd}-%i.log.gz">
             <PatternLayout pattern="${LOG_PATTERN}" />
-            <!-- Optional JSON layout: uncomment to enable structured logging.
-            <JsonLayout complete="false" compact="true" eventEol="true" />
-            -->
+            <!-- JSON 로그 : 필요 시 PatternLayout 대신 사용 <JsonLayout complete="false" compact="true" eventEol="true" /> -->
             <Policies>
                 <TimeBasedTriggeringPolicy />
                 <SizeBasedTriggeringPolicy size="100MB" />
@@ -28,16 +26,17 @@
             <AppenderRef ref="console" />
             <AppenderRef ref="rollingFile" />
         </Logger>
-        <Logger name="egovframework" level="DEBUG" additivity="false">
+        <!-- 운영 기본 INFO (개발 시 DEBUG). DEBUG 는 요청 파라미터 등 민감정보가 기록될 수 있음 -->
+        <Logger name="egovframework" level="INFO" additivity="false">
             <AppenderRef ref="console" />
             <AppenderRef ref="rollingFile" />
         </Logger>
-        <Logger name="org.egovframe" level="DEBUG" additivity="false">
+        <Logger name="org.egovframe" level="INFO" additivity="false">
             <AppenderRef ref="console" />
             <AppenderRef ref="rollingFile" />
         </Logger>
-          <!-- log SQL with timing information, post execution -->
-        <Logger name="jdbc.sqltiming" level="INFO" additivity="false">
+        <!-- log4jdbc SQL(바인딩 값 포함) 로그 : 개발 시 INFO -->
+        <Logger name="jdbc.sqltiming" level="WARN" additivity="false">
             <AppenderRef ref="console" />
             <AppenderRef ref="rollingFile" />
         </Logger>

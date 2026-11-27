@@ -21,20 +21,15 @@ import egovframework.com.cmm.util.EgovResourceCloseHelper;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * @Class Name  : EgovFormBasedFileUtil.java
- * @Description : Form-based File Upload 유틸리티
- * @Modification Information
+ * Form-based File Upload 유틸리티
  *
- *   수정일                수정자              수정내용
- *   ----------   --------     ---------------------------
- *   2009.08.26   한성곤               최초 생성
- *   2017.03.03     조성원 	            시큐어코딩(ES)-부적절한 예외 처리[CWE-253, CWE-440, CWE-754]
- *   2019.12.09   신용호               KISA 보안약점 조치 (위험한 형식 파일 업로드) : uploadFiles 삭제  => EgovFileUploadUtil.uploadFilesExt(확장자 기록) 대체
+ * <pre>
+ * 2009.08.26 한성곤 최초 생성
+ * 2019.12.09 신용호 KISA 보안약점 조치 (위험한 형식 파일 업로드) : uploadFiles 삭제 => EgovFileUploadUtil.uploadFilesExt(확장자 기록) 대체
+ * </pre>
  *
  * @author 공통컴포넌트 개발팀 한성곤
  * @since 2009.08.26
- * @version 1.0
- * @see
  */
 public class EgovFormBasedFileUtil {
 	/** Buffer size */
@@ -69,7 +64,6 @@ public class EgovFormBasedFileUtil {
 	 * @return
 	 */
 	protected static String convert(String filename) {
-		//return java.net.URLEncoder.encode(filename, "utf-8");
 		return filename;
 	}
 

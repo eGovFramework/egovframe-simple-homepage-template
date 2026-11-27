@@ -20,19 +20,15 @@ import egovframework.let.utl.fcc.service.EgovStringUtil;
 import jakarta.annotation.Resource;
 
 /**
+ * 메시지 처리 관련 유틸리티
+ *
+ * <pre>
+ * 2009.02.13 이삼섭 최초 생성
+ * 2011.08.31 JJY    경량환경 템플릿 커스터마이징버전 생성
+ * </pre>
+ *
  * @author 공통 서비스 개발팀 이삼섭
- * @version 1.0
- * @Class Name  : EgovFileMngUtil.java
- * @Description : 메시지 처리 관련 유틸리티
- * @Modification Information
- *
- *     수정일         수정자                   수정내용
- *     -------          --------        ---------------------------
- *   2009.02.13       이삼섭                  최초 생성
- *   2011.08.31  JJY            경량환경 템플릿 커스터마이징버전 생성
- *
- * @see
- * @since 2009. 02. 13
+ * @since 2009.02.13
  */
 @Component("EgovFileMngUtil")
 public class EgovFileMngUtil {
@@ -91,17 +87,14 @@ public class EgovFileMngUtil {
 		    file = entry.getValue();
 		    String orginFileName = file.getOriginalFilename();
 
-		    //--------------------------------------
 		    // 원 파일명이 없는 경우 처리
 		    // (첨부가 되지 않은 input file type)
-		    //--------------------------------------
 		    if ("".equals(orginFileName)) {
 		    	continue;
 		    }
 		    ////------------------------------------
 
 		    int index = orginFileName.lastIndexOf(".");
-		    //String fileName = orginFileName.substring(0, index);
 		    String fileExt = orginFileName.substring(index + 1);
 		    String newName = KeyStr + EgovStringUtil.getTimeStamp() + fileKey;
 		    long _size = file.getSize();

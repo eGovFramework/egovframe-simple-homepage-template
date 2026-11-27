@@ -1,20 +1,8 @@
-<%--
-  Class Name : EgovNoticeList.jsp
-  Description : 게시물 목록화면
-  Modification Information
- 
-    수정일        수정자        수정내용
-    ----------  --------    ---------------------------
-    2009.03.19  이삼섭        최초 생성
-    2011.08.31  JJY         경량환경 버전 생성
-    2026.01.12  신용호        신규 디자인 적용
- 
-    author   : 공통서비스 개발팀 이삼섭
-    since    : 2009.03.19  
---%>
+<%-- EgovNoticeList.jsp : 게시물 목록화면 (2009.03.19 이삼섭) --%>
 <%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="utf-8"%>
 <%@ page import="egovframework.com.cmm.service.EgovProperties" %>    
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 <%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags"%>
@@ -30,7 +18,7 @@
     <link rel="stylesheet" href="<c:url value='/css/layout.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/component.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/page.css'/>">
-    <script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+    <script src="<c:url value='/js/jquery-1.11.2.min.js'/>"></script>
     <script src="<c:url value='/js/ui.js'/>"></script>
     <script type="text/javascript" src="<c:url value='/js/EgovBBSMng.js' />"></script>
 <c:if test="${anonymous == 'true'}"><c:set var="prefix" value="/anonymous"/></c:if>
@@ -54,8 +42,7 @@
     }
 
     function fn_egov_addNotice() {
-        document.frm.action = "<c:url value='/cop/bbs${prefix}/addBoardArticle.do'/>";
-        document.frm.submit();
+        fn_egov_post_form(document.frm, "<c:url value='/cop/bbs${prefix}/addBoardArticle.do'/>");
     }
     
     function fn_egov_select_noticeList(pageNo) {
@@ -67,8 +54,7 @@
     function fn_egov_inqire_notice(nttId, bbsId) {
         document.subForm.nttId.value = nttId;
         document.subForm.bbsId.value = bbsId;
-        document.subForm.action = "<c:url value='/cop/bbs${prefix}/selectBoardArticle.do'/>";
-        document.subForm.submit();          
+        fn_egov_post_form(document.subForm, "<c:url value='/cop/bbs${prefix}/selectBoardArticle.do'/>");          
     }
     
     function linkPage(pageNo) {
@@ -138,11 +124,11 @@
                                         <button class="btn" type="submit" onclick="fn_egov_select_noticeList('1'); return false;">조회</button>
                                     </span>
 
-                                    <% if(null != session.getAttribute("LoginVO")){ %>
+                                    <sec:authorize access="hasRole('ADMIN')">
                                     <c:if test="${brdMstrVO.authFlag == 'Y'}">
-                                        <a href="<c:url value='/cop/bbs${prefix}/addBoardArticle.do'/>?bbsId=<c:out value='${boardVO.bbsId}'/>&searchCnd=<c:out value='${boardVO.searchCnd}'/>&searchWrd=<c:out value='${boardVO.searchWrd}'/>&pageIndex=<c:out value='${boardVO.pageIndex}'/>&menuNo=<c:out value='${param.menuNo}'/>" class="item btn btn_blue_46 w_100">등록</a>
+                                        <a href="<c:url value='/cop/bbs${prefix}/addBoardArticle.do'/>?bbsId=<c:out value='${boardVO.bbsId}'/>&searchCnd=<c:out value='${boardVO.searchCnd}'/>&searchWrd=<c:out value='${boardVO.searchWrd}'/>&pageIndex=<c:out value='${boardVO.pageIndex}'/>&menuNo=<c:out value='${param.menuNo}'/>" class="item btn btn_blue_46 w_100" data-egov-post>등록</a>
                                     </c:if>
-                                    <% } %>
+                                    </sec:authorize>
                                 </div>
                                 <!--// 검색조건 -->
 
@@ -261,7 +247,7 @@
 </div>
 
 <!-- 게시글 상세보기용 숨겨진 폼 -->
-<form name="subForm" method="get" action="<c:url value='/cop/bbs${prefix}/selectBoardArticle.do'/>">
+<form name="subForm" method="post" action="<c:url value='/cop/bbs${prefix}/selectBoardArticle.do'/>">
     <input type="hidden" name="nttId" value="" />
     <input type="hidden" name="bbsId" value="" />
     <input type="hidden" name="bbsTyCode" value="<c:out value='${brdMstrVO.bbsTyCode}'/>" />

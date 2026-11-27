@@ -1,17 +1,4 @@
-<%--
-  Class Name : EgovBoardMstrRegist.jsp
-  Description : 게시판 생성 화면
-  Modification Information
- 
-      수정일         수정자                   수정내용
-    -------    --------    ---------------------------
-     2009.03.12   이삼섭          최초 생성
-     2009.06.26   한성곤          2단계 기능 추가 (댓글관리, 만족도조사)
-     2011.08.31   JJY       경량환경 버전 생성
- 
-    author   : 공통서비스 개발팀 이삼섭
-    since    : 2009.03.12  
---%>
+<%-- EgovBoardMstrRegist.jsp : 게시판 생성 화면 (2009.03.12 이삼섭) --%>
 <%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="utf-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
@@ -54,7 +41,7 @@
         
         function fn_egov_inqire_tmplatInqire(){
             var $dialog = $('<div id="modalPan"></div>')
-            .html('<iframe style="border: 0px; " src="' + "<c:url value='/cop/com/selectTemplateInfsPop.do'/>" +'" width="100%" height="100%"></iframe>')
+            .html('<iframe name="modalPanFrame" style="border: 0px; " src="about:blank" width="100%" height="100%"></iframe>')
             .dialog({
                 autoOpen: false,
                 modal: true,
@@ -63,6 +50,7 @@
             });
             $(".ui-dialog-titlebar").hide();
             $dialog.dialog('open');
+            fn_egov_post("<c:url value='/cop/com/selectTemplateInfsPop.do'/>", null, "modalPanFrame");
         }
         
         function fn_egov_returnValue(retVal) {

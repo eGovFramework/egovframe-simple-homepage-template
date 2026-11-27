@@ -11,7 +11,7 @@
 		<context:exclude-filter type="annotation" expression="org.springframework.stereotype.Controller"/>
 	</context:component-scan>
 
-	<!-- 메시지소스빈 설정 -->
+	<!-- 메시지 소스 -->
 	<bean id="egovMessageSource" class="egovframework.com.cmm.EgovMessageSource">
 		<property name="reloadableResourceBundleMessageSource">
 			<ref bean="messageSource" />
@@ -33,7 +33,7 @@
 		</property>
 	</bean>
 	
-	<!-- Exception 발생시 후처리용 별도작업을 위해 실행환경의 LeveaTrace를 활용하도록 설정 -->
+	<!-- trace : LeaveaTrace -->
 	<bean id="leaveaTrace" class="org.egovframe.rte.fdl.cmmn.trace.LeaveaTrace">
 		<property name="traceHandlerServices">
 			<list>
@@ -42,7 +42,7 @@
 		</property>
 	</bean>
 
-	<!-- Exception 발생시 후처리용 별도작업을 위해 실행환경의 DefaultTrace Handle Manager 를 활용하도록 설정 -->
+	<!-- trace : DefaultTraceHandleManager -->
 	<bean id="traceHandlerService" class="org.egovframe.rte.fdl.cmmn.trace.manager.DefaultTraceHandleManager">
 		<property name="reqExpMatcher">
 			<ref bean="antPathMater" />
@@ -59,13 +59,13 @@
 		</property>
 	</bean>
 
-	<!-- Exception 발생시 후처리용 별도작업을 위해 실행환경의  AntPathMatcher 를 활용하도록 설정 -->
+	<!-- trace : AntPathMatcher -->
 	<bean id="antPathMater" class="org.springframework.util.AntPathMatcher" />
 
-	<!-- Exception 발생시 후처리용 별도작업을 위해 실행환경의 DefaultTraceHandler 를 활용하도록 설정 org.egovframe.rte.fdl.cmmn.trace.handler.DefaultTraceHandler -->
+	<!-- trace : DefaultTraceHandler -->
 	<bean id="defaultTraceHandler" class="egovframework.com.cmm.EgovComTraceHandler" />
 	
-	<!-- For Pagination Tag 설정-->
+	<!-- 페이징 태그 렌더러 -->
 	<bean id="renewRenderer" class="egovframework.com.cmm.RenewPaginationRenderer"/>
 	<bean id="paginationManager" class="org.egovframe.rte.ptl.mvc.tags.ui.pagination.DefaultPaginationManager">
 		<property name="rendererType">
@@ -75,7 +75,7 @@
 		</property>
 	</bean>
 
-	<!-- MULTIPART RESOLVERS : Spring Framework 6.2.8 기반 파일 업로드 설정 -->
+	<!-- 파일 업로드 (Servlet multipart) -->
 	<bean id="multipartResolver" class="egovframework.com.cmm.web.EgovMultipartResolver" />
 
 </beans>

@@ -18,11 +18,8 @@
 		<url-pattern>*.do</url-pattern>
 	</filter-mapping>
 
-	<!--
-		Tomcat 10 이상의 경우 multipart 사용 시 허용되는 최대 부분 수를 제한하는 구성을 위해 maxPartCount 추가
-		- 10.1 이상 버전부터 도입,  잠재적인 서비스 거부(DoS) 취약점을 해결
-		<Context docBase="" path="/" reloadable="true" maxPartCount="1000">
-	-->
+	<!-- multipart 요청의 CSRF 토큰을 읽을 수 있도록 Spring Security 필터보다 먼저 적용.
+		Tomcat 10.1+ 는 server.xml Connector 의 maxPartCount 로 파트 수를 제한(DoS 방지) -->
 	<filter>
 		<display-name>springMultipartFilter</display-name>
 		<filter-name>springMultipartFilter</filter-name>
@@ -33,11 +30,35 @@
 		<url-pattern>*.do</url-pattern>
 	</filter-mapping>
 
-	<!--
-		HTMLTagFilter의 경우는 파라미터에 대하여 XSS 오류 방지를 위한 변환을 처리합니다.
-		XSS 보안 위험 방지를 위하여 반드시 설정 하셔야 합니다.
-		(<c:out />의 경우 해당 뷰단의 사용한 곳에 한정하여 데이터 출력시 XSS 방지 처리가 됨)
-	-->
+	<!-- Spring Security : 인증/인가, CSRF, 보안 헤더
+		표준프레임워크 실행환경 보안(fdl-security, context-security.xml / egov-security-config.properties) -->
+	<filter>
+		<filter-name>springSecurityFilterChain</filter-name>
+		<filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>springSecurityFilterChain</filter-name>
+		<url-pattern>/*</url-pattern>
+		<dispatcher>REQUEST</dispatcher>
+		<dispatcher>ERROR</dispatcher>
+	</filter-mapping>
+
+	<!-- 화면 렌더링 전에 CSRF 토큰(세션)을 미리 생성 : JSP 의 ${_csrf.token} 사용 시 응답 commit 후 세션 생성 오류 방지 -->
+	<filter>
+		<filter-name>csrfTokenLoadFilter</filter-name>
+		<filter-class>egovframework.com.cmm.filter.EgovCsrfTokenLoadFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>csrfTokenLoadFilter</filter-name>
+		<url-pattern>*.do</url-pattern>
+	</filter-mapping>
+
+	<!-- 세션 동시접속 제어(concurrentMaxSessons)를 위한 세션 생성/만료 이벤트 발행 -->
+	<listener>
+		<listener-class>org.springframework.security.web.session.HttpSessionEventPublisher</listener-class>
+	</listener>
+
+	<!-- 요청 파라미터 HTML 태그 치환(XSS 방지). 화면 출력 시에는 <c:out /> 을 사용 -->
 	<filter>
 		<filter-name>HTMLTagFilter</filter-name>
 		<filter-class>egovframework.com.cmm.filter.HTMLTagFilter</filter-class>
@@ -64,11 +85,10 @@
 			<param-value>/WEB-INF/config/egovframework/springmvc/*.xml</param-value>
 		</init-param>
 		<load-on-startup>1</load-on-startup>
-		<!-- Spring Framework 6.2.8 multipart 설정 -->
 		<multipart-config>
-			<max-file-size>10485760</max-file-size> <!-- 10MB (globals.properties와 일치) -->
-			<max-request-size>104857600</max-request-size> <!-- 100MB (여러 파일 업로드 고려) -->
-			<file-size-threshold>1048576</file-size-threshold> <!-- 1MB -->
+			<max-file-size>10485760</max-file-size>        <!-- 10MB (Globals.posblAtchFileSize) -->
+			<max-request-size>104857600</max-request-size> <!-- 100MB -->
+			<file-size-threshold>1048576</file-size-threshold>
 		</multipart-config>
 	</servlet>
 	<servlet-mapping>
@@ -80,18 +100,14 @@
 		<welcome-file>index.jsp</welcome-file>
 	</welcome-file-list>
 
-	<login-config>
-		<auth-method>BASIC</auth-method>
-	</login-config>
-
 	<session-config>
 		<session-timeout>30</session-timeout>
-		<tracking-mode>COOKIE</tracking-mode>
 		<cookie-config>
 			<http-only>true</http-only>
-			<!-- 운영환경은 반드시 HTTPS로 서비스하여 Secure 속성이 적용되도록 하시기 바랍니다. -->
+			<!-- Secure 쿠키 : HTTPS(또는 localhost)에서만 세션이 유지되므로 운영은 반드시 HTTPS 로 서비스 -->
 			<secure>true</secure>
 		</cookie-config>
+		<tracking-mode>COOKIE</tracking-mode>
 	</session-config>
 
 	<error-page>

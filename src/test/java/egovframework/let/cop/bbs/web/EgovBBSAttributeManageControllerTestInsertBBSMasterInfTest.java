@@ -1,6 +1,7 @@
 package egovframework.let.cop.bbs.web;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -34,7 +35,7 @@ class EgovBBSAttributeManageControllerTestInsertBBSMasterInfTest extends EgovTes
 		// given
 
 		// when
-		mockMvc.perform(post("/cop/bbs/insertBBSMasterInf.do")).andExpect(status().isOk());
+		mockMvc.perform(post("/cop/bbs/insertBBSMasterInf.do").with(admin()).with(csrf())).andExpect(status().isOk());
 
 		// then
 		if (log.isDebugEnabled()) {

@@ -6,19 +6,14 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * @Class Name : LoginVO.java
- * @Description : Login VO class
- * @Modification Information
- * @
- * @  수정일         수정자                   수정내용
- * @ -------    --------    ---------------------------
- * @ 2009.03.03    박지욱          최초 생성
+ * Login VO class
  *
- *  @author 공통서비스 개발팀 박지욱
- *  @since 2009.03.03
- *  @version 1.0
- *  @see
+ * <pre>
+ * 2009.03.03 박지욱 최초 생성
+ * </pre>
  *
+ * @author 공통서비스 개발팀 박지욱
+ * @since 2009.03.03
  */
 @Getter
 @Setter

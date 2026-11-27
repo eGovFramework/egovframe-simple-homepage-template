@@ -50,16 +50,6 @@
 	</select>
 
 	<update id="deleteAllBBSUseInfByCmmnty" parameterType="egovframework.let.cop.com.service.BoardUseInfVO">
-		<!-- [CDATA[
-			UPDATE LETTNBBSUSE SET 
-				USE_AT = 'N',
-				LAST_UPDUSR_ID = #{lastUpdusrId},
-				LAST_UPDT_PNTTM = SYSDATE
-			WHERE BBS_ID IN 
-				(SELECT BBS_ID FROM LETTNBBSUSE
-					WHERE TRGET_ID = #{cmmntyId} )
-		]]-->
-		
 			UPDATE LETTNBBSUSE SET 
 				USE_AT = 'N',
 				LAST_UPDUSR_ID = #{lastUpdusrId},
@@ -69,16 +59,6 @@
 	</update>
 
 	<update id="deleteAllBBSUseInfByClub" parameterType="egovframework.let.cop.com.service.BoardUseInfVO">
-		<!-- [CDATA[
-			UPDATE LETTNBBSUSE SET 
-				USE_AT = 'N',
-				LAST_UPDUSR_ID = #{lastUpdusrId},
-				LAST_UPDT_PNTTM = SYSDATE
-			WHERE BBS_ID IN 
-				(SELECT BBS_ID FROM LETTNBBSUSE
-					WHERE TRGET_ID = #{clbId} )
-		]]-->
-		
 			UPDATE LETTNBBSUSE SET 
 				USE_AT = 'N',
 				LAST_UPDUSR_ID = #{lastUpdusrId},

@@ -25,20 +25,13 @@ import jakarta.servlet.ServletContext;
 /**
  * RenewPaginationRenderer.java 클래스
  *
- * @author 서준식
- * @since 2011. 9. 16.
- * @version 1.0
- * @see
- *
  * <pre>
- * << 개정이력(Modification Information) >>
- *
- *  수정일              수정자                      수정내용
- *  ----------  -------------    ----------------------
- *  2011.09.16  서준식                      이미지 경로에 ContextPath추가
- *  2021.08.12  신용호                      신규 디자인 적용
- *  
+ * 2011.09.16 서준식 이미지 경로에 ContextPath추가
+ * 2021.08.12 신용호 신규 디자인 적용
  * </pre>
+ *
+ * @author 서준식
+ * @since 2011.09.16
  */
 
 public class RenewPaginationRenderer extends AbstractPaginationRenderer implements ServletContextAware {

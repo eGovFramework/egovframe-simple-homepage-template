@@ -7,19 +7,14 @@ import egovframework.com.cmm.ComDefaultVO;
 
 /**
  * 일정관리를 처리하는 서비스인터페이스 클래스
- * @since 2009.04.10
- * @see
+ *
  * <pre>
- * << 개정이력(Modification Information) >>
- *   수정일      수정자           수정내용
- *   -------    --------    ---------------------------
- *   2009.04.10  장동한          최초 생성
- *   2011.05.31  JJY           경량환경 커스터마이징버전 생성
- *   2026.09.01  이백행          [2026년 컨트리뷰션] 불필요한 예외 제거
+ * 2009.04.10 장동한 최초 생성
+ * 2026.09.01 이백행 [2026년 컨트리뷰션] 불필요한 예외 제거
  * </pre>
+ *
  * @author 조재영
- * @version 1.0
- * @created 09-6-2011 오전 10:08:04
+ * @since 2009.04.10
  */
 public interface EgovIndvdlSchdulManageService {
 

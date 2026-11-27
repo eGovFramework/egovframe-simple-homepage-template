@@ -10,9 +10,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.util.ObjectUtils;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.support.SessionStatus;
 import org.springframework.web.multipart.MultipartFile;
@@ -38,22 +39,14 @@ import jakarta.servlet.http.HttpSession;
 
 /**
  * 게시물 관리를 위한 컨트롤러 클래스
- * @author 공통 서비스 개발팀 이삼섭
- * @since 2009.03.19
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
+ * 2009.03.19 이삼섭 최초 생성
+ * 2026.09.01 이백행 [2026년 컨트리뷰션] 불필요한 예외 제거
+ * </pre>
  *
- *   수정일      수정자          수정내용
- *  -------    --------    ---------------------------
- *  2009.03.19  이삼섭          최초 생성
- *  2009.06.29  한성곤	       2단계 기능 추가 (댓글관리, 만족도조사)
- *  2011.08.31  JJY            경량환경 템플릿 커스터마이징버전 생성
- *   2026.09.01  이백행          [2026년 컨트리뷰션] 불필요한 예외 제거
- *
- *  </pre>
+ * @author 공통 서비스 개발팀 이삼섭
+ * @since 2009.03.19
  */
 @Controller
 public class EgovBBSManageController {
@@ -77,33 +70,18 @@ public class EgovBBSManageController {
     EgovMessageSource egovMessageSource;
 
     /**
-     * 게시물 작성자 본인이거나 관리자 권한을 가진 사용자인지 확인한다.
+     * 게시물 작성자 본인인지 확인한다. (관리자라도 작성자가 아니면 수정/삭제 불가)
      *
      * @param user 현재 로그인한 사용자
      * @param frstRegisterId 게시물 작성자 ID(frstRegisterId)
-     * @return 소유자이거나 관리자이면 true
+     * @return 작성자 본인이면 true
      */
     private boolean isOwner(LoginVO user, String frstRegisterId) {
-	if (user == null || user.getUniqId() == null) {
-	    return false;
-	}
-	if (frstRegisterId != null && frstRegisterId.equals(user.getUniqId())) {
-	    return true;
-	}
-	return EgovUserDetailsHelper.getAuthorities().contains("ROLE_ADMIN");
+	return user != null && user.getUniqId() != null && user.getUniqId().equals(frstRegisterId);
     }
 
-    //---------------------------------
-    // 2009.06.29 : 2단계 기능 추가
-    //---------------------------------
-    //SHT-CUSTOMIZING//@Resource(name = "EgovBBSCommentService")
-    //SHT-CUSTOMIZING//private EgovBBSCommentService bbsCommentService;
 
-    //SHT-CUSTOMIZING//@Resource(name = "EgovBBSSatisfactionService")
-    //SHT-CUSTOMIZING//private EgovBBSSatisfactionService bbsSatisfactionService;
 
-    //SHT-CUSTOMIZING//@Resource(name = "EgovBBSScrapService")
-    //SHT-CUSTOMIZING//private EgovBBSScrapService bbsScrapService;
     ////-------------------------------
 
     /**
@@ -145,7 +123,7 @@ public class EgovBBSManageController {
      * @param model
      * @return
      */
-    @GetMapping("/cop/bbs/selectBoardList.do")
+    @RequestMapping(value = "/cop/bbs/selectBoardList.do", method = {RequestMethod.GET, RequestMethod.POST})
     public String selectBoardArticles(HttpSession session, 
 			@RequestParam(value="menuNo", required=false) String menuNo,
     		@ModelAttribute("searchVO") BoardVO boardVO, 
@@ -172,9 +150,7 @@ public class EgovBBSManageController {
 
 	BoardMasterVO master = bbsAttrbService.selectBBSMasterInf(vo);
 
-	//-------------------------------
 	// 방명록이면 방명록 URL로 forward
-	//-------------------------------
 	if (master.getBbsTyCode().equals("BBST04")) {
 	    return "forward:/cop/bbs/selectGuestList.do";
 	}
@@ -198,9 +174,7 @@ public class EgovBBSManageController {
 
 	paginationInfo.setTotalRecordCount(totCnt);
 
-	//-------------------------------
 	// 기본 BBS template 지정
-	//-------------------------------
 	if (master.getTmplatCours() == null || master.getTmplatCours().equals("")) {
 	    master.setTmplatCours("/css/egovframework/cop/bbs/egovBaseTemplate.css");
 	}
@@ -223,7 +197,7 @@ public class EgovBBSManageController {
      * @param model
      * @return
      */
-    @GetMapping("/cop/bbs/selectBoardArticle.do")
+    @PostMapping("/cop/bbs/selectBoardArticle.do")
     public String selectBoardArticle(@ModelAttribute("searchVO") BoardVO boardVO, ModelMap model) {
     	LoginVO user = new LoginVO();
 	    if(EgovUserDetailsHelper.isAuthenticated()){
@@ -233,9 +207,7 @@ public class EgovBBSManageController {
 		// 조회수 증가 여부 지정
 		boardVO.setPlusCount(true);
 
-		//---------------------------------
 		// 2009.06.29 : 2단계 기능 추가
-		//---------------------------------
 		if (!boardVO.getSubPageIndex().equals("")) {
 		    boardVO.setPlusCount(false);
 		}
@@ -248,9 +220,7 @@ public class EgovBBSManageController {
 
 		model.addAttribute("sessionUniqId", user.getUniqId());
 
-		//----------------------------
 		// template 처리 (기본 BBS template 지정  포함)
-		//----------------------------
 		BoardMasterVO master = new BoardMasterVO();
 
 		master.setBbsId(boardVO.getBbsId());
@@ -275,7 +245,7 @@ public class EgovBBSManageController {
      * @param model
      * @return
      */
-    @GetMapping("/cop/bbs/addBoardArticle.do")
+    @PostMapping("/cop/bbs/addBoardArticle.do")
     public String addBoardArticle(@ModelAttribute("searchVO") BoardVO boardVO, ModelMap model) {
 	// 사용자권한 처리
 	if(!EgovUserDetailsHelper.isAuthenticated()) {
@@ -298,9 +268,7 @@ public class EgovBBSManageController {
 	    model.addAttribute("bdMstr", bdMstr);
 	}
 
-	//----------------------------
 	// 기본 BBS template 지정
-	//----------------------------
 	if (bdMstr.getTmplatCours() == null || bdMstr.getTmplatCours().equals("")) {
 	    bdMstr.setTmplatCours("/css/egovframework/cop/bbs/egovBaseTemplate.css");
 	}
@@ -345,9 +313,7 @@ public class EgovBBSManageController {
 	
 		    model.addAttribute("bdMstr", master);
 	
-		    //----------------------------
 		    // 기본 BBS template 지정
-		    //----------------------------
 		    if (master.getTmplatCours() == null || master.getTmplatCours().equals("")) {
 			master.setTmplatCours("/css/egovframework/cop/bbs/egovBaseTemplate.css");
 		    }
@@ -373,7 +339,6 @@ public class EgovBBSManageController {
 	
 		    board.setNtcrNm("");	// dummy 오류 수정 (익명이 아닌 경우 validator 처리를 위해 dummy로 지정됨)
 		    board.setPassword("");	// dummy 오류 수정 (익명이 아닌 경우 validator 처리를 위해 dummy로 지정됨)
-		    //board.setNttCn(unscript(board.getNttCn()));	// XSS 방지
 	
 		    bbsMngService.insertBoardArticle(board);
 		}
@@ -395,7 +360,7 @@ public class EgovBBSManageController {
      * @param model
      * @return
      */
-    @GetMapping("/cop/bbs/addReplyBoardArticle.do")
+    @PostMapping("/cop/bbs/addReplyBoardArticle.do")
     public String addReplyBoardArticle(@ModelAttribute("searchVO") BoardVO boardVO, ModelMap model) {
     	// 사용자권한 처리
     	if(!EgovUserDetailsHelper.isAuthenticated()) {
@@ -416,9 +381,7 @@ public class EgovBBSManageController {
 	model.addAttribute("bdMstr", master);
 	model.addAttribute("result", boardVO);
 
-	//----------------------------
 	// 기본 BBS template 지정
-	//----------------------------
 	if (master.getTmplatCours() == null || master.getTmplatCours().equals("")) {
 	    master.setTmplatCours("/css/egovframework/cop/bbs/egovBaseTemplate.css");
 	}
@@ -464,9 +427,7 @@ public class EgovBBSManageController {
     	model.addAttribute("bdMstr", master);
     	model.addAttribute("result", boardVO);
 
-    	//----------------------------
     	// 기본 BBS template 지정
-    	//----------------------------
     	if (master.getTmplatCours() == null || master.getTmplatCours().equals("")) {
     	master.setTmplatCours("/css/egovframework/cop/bbs/egovBaseTemplate.css");
     	}
@@ -522,7 +483,7 @@ public class EgovBBSManageController {
      * @param model
      * @return
      */
-    @GetMapping("/cop/bbs/forUpdateBoardArticle.do")
+    @PostMapping("/cop/bbs/forUpdateBoardArticle.do")
     public String selectBoardArticleForUpdt(@ModelAttribute("searchVO") BoardVO boardVO, @ModelAttribute("board") BoardVO vo, ModelMap model) {
 
 	// 사용자권한 처리
@@ -555,9 +516,7 @@ public class EgovBBSManageController {
 	model.addAttribute("result", bdvo);
 	model.addAttribute("bdMstr", bmvo);
 
-	//----------------------------
 	// 기본 BBS template 지정
-	//----------------------------
 	if (bmvo.getTmplatCours() == null || bmvo.getTmplatCours().equals("")) {
 	    bmvo.setTmplatCours("/css/egovframework/cop/bbs/egovBaseTemplate.css");
 	}
@@ -720,9 +679,8 @@ public class EgovBBSManageController {
      * @param model
      * @return
      */
-    @GetMapping("/cop/bbs/previewBoardList.do")
+    @PostMapping("/cop/bbs/previewBoardList.do")
     public String previewBoardArticles(@ModelAttribute("searchVO") BoardVO boardVO, ModelMap model) {
-	//LoginVO user = (LoginVO)EgovUserDetailsHelper.getAuthenticatedUser();
 
 	String template = boardVO.getSearchWrd();	// 템플릿 URL
 

@@ -28,6 +28,7 @@
 		<value>main/sample_menu/EgovDownload</value>
 		<value>main/sample_menu/EgovQA</value>
 		<value>main/sample_menu/EgovService</value>
+		<value>main/sample_menu/EgovQARegist</value>
 	</util:list>
 
 </beans>

@@ -9,7 +9,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import jakarta.validation.Valid;
@@ -27,22 +29,14 @@ import jakarta.servlet.http.HttpSession;
 
 /**
  * 게시판 속성관리를 위한 컨트롤러  클래스
- * @author 공통 서비스 개발팀 이삼섭
- * @since 2009.03.12
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
+ * 2009.03.12 이삼섭 최초 생성
+ * 2026.09.01 이백행 [2026년 컨트리뷰션] 불필요한 예외 제거
+ * </pre>
  *
- *   수정일      수정자          수정내용
- *  -------    --------    ---------------------------
- *  2009.03.12  이삼섭          최초 생성
- *  2009.06.26	한성곤		2단계 기능 추가 (댓글관리, 만족도조사)
- *  2011.08.31  JJY            경량환경 템플릿 커스터마이징버전 생성
- *   2026.09.01  이백행          [2026년 컨트리뷰션] 불필요한 예외 제거
- *
- *  </pre>
+ * @author 공통 서비스 개발팀 이삼섭
+ * @since 2009.03.12
  */
 @Controller
 public class EgovBBSAttributeManageController {
@@ -67,7 +61,7 @@ public class EgovBBSAttributeManageController {
      * @return
      */
     @RequireAdmin
-    @RequestMapping("/cop/bbs/addBBSMaster.do")
+    @PostMapping("/cop/bbs/addBBSMaster.do")
     public String addBBSMaster(@ModelAttribute("searchVO") BoardMasterVO boardMasterVO, ModelMap model) {
 
     	BoardMaster boardMaster = new BoardMaster();
@@ -98,7 +92,7 @@ public class EgovBBSAttributeManageController {
      * @return
      */
     @RequireAdmin
-    @RequestMapping("/cop/bbs/insertBBSMasterInf.do")
+    @PostMapping("/cop/bbs/insertBBSMasterInf.do")
     public String insertBBSMasterInf(@ModelAttribute("searchVO") BoardMasterVO boardMasterVO, @Valid @ModelAttribute("boardMaster") BoardMaster boardMaster,
 	    BindingResult bindingResult, ModelMap model) {
 
@@ -150,7 +144,7 @@ public class EgovBBSAttributeManageController {
      * @return
      */
     @RequireAdmin
-    @RequestMapping("/cop/bbs/SelectBBSMasterInfs.do")
+    @RequestMapping(value = "/cop/bbs/SelectBBSMasterInfs.do", method = {RequestMethod.GET, RequestMethod.POST})
     public String selectBBSMasterInfs(HttpSession session,
 			@RequestParam(value="menuNo", required=false) String menuNo,
     		@ModelAttribute("searchVO") BoardMasterVO boardMasterVO,
@@ -194,7 +188,7 @@ public class EgovBBSAttributeManageController {
      * @return
      */
     @RequireAdmin
-    @RequestMapping("/cop/bbs/SelectBBSMasterInf.do")
+    @PostMapping("/cop/bbs/SelectBBSMasterInf.do")
     public String selectBBSMasterInf(@ModelAttribute("searchVO") BoardMasterVO searchVO, ModelMap model) {
 
     	BoardMasterVO vo = bbsAttrbService.selectBBSMasterInf(searchVO);
@@ -212,7 +206,7 @@ public class EgovBBSAttributeManageController {
      * @return
      */
     @RequireAdmin
-    @RequestMapping("/cop/bbs/UpdateBBSMasterInf.do")
+    @PostMapping("/cop/bbs/UpdateBBSMasterInf.do")
     public String updateBBSMasterInf(@ModelAttribute("searchVO") BoardMasterVO boardMasterVO, @Valid @ModelAttribute("boardMaster") BoardMaster boardMaster,
 	    BindingResult bindingResult, ModelMap model) {
 
@@ -252,7 +246,7 @@ public class EgovBBSAttributeManageController {
      * @return
      */
     @RequireAdmin
-    @RequestMapping("/cop/bbs/DeleteBBSMasterInf.do")
+    @PostMapping("/cop/bbs/DeleteBBSMasterInf.do")
     public String deleteBBSMasterInf(@ModelAttribute("searchVO") BoardMasterVO boardMasterVO, @ModelAttribute("boardMaster") BoardMaster boardMaster,
 	    ModelMap model) {
 
@@ -275,7 +269,7 @@ public class EgovBBSAttributeManageController {
      * @return
      */
     @RequireAdmin
-    @RequestMapping("/cop/bbs/SelectBBSMasterInfsPop.do")
+    @PostMapping("/cop/bbs/SelectBBSMasterInfsPop.do")
     public String selectBBSMasterInfsPop(@ModelAttribute("searchVO") BoardMasterVO boardMasterVO, ModelMap model) {
 
     	boardMasterVO.setPageUnit(propertyService.getInt("pageUnit"));

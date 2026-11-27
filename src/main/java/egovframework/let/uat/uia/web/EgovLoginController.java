@@ -1,117 +1,54 @@
 package egovframework.let.uat.uia.web;
 
-import org.egovframe.rte.fdl.cmmn.trace.LeaveaTrace;
-import org.egovframe.rte.fdl.property.EgovPropertyService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import egovframework.com.cmm.EgovMessageSource;
-import egovframework.com.cmm.LoginVO;
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
-import egovframework.let.uat.uia.service.EgovLoginService;
 import jakarta.annotation.Resource;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 /**
- * 일반 로그인을 처리하는 컨트롤러 클래스
- * @author 공통서비스 개발팀 박지욱
- * @since 2009.03.06
- * @version 1.0
- * @see
+ * 로그인 화면 컨트롤러.
+ * 로그인(/uat/uia/actionLogin.do)·로그아웃(/uat/uia/actionLogout.do) 처리는 Spring Security 가 수행한다.
  *
  * <pre>
- * << 개정이력(Modification Information) >>
+ * 2009.03.06 박지욱 최초 생성
+ * 2026.10.26 -      Spring Security 인증 전환
+ * </pre>
  *
- *  수정일      수정자      수정내용
- *  -------            --------        ---------------------------
- *  2009.03.06  박지욱     최초 생성
- *  2011.08.31  JJY            경량환경 템플릿 커스터마이징버전 생성
- *
- *  </pre>
+ * @author 공통서비스 개발팀 박지욱
+ * @since 2009.03.06
+ * @see org.egovframe.rte.fdl.security.config.EgovSecurityConfiguration
  */
 @Controller
 public class EgovLoginController {
 
-	/** EgovLoginService */
-	@Resource(name = "loginService")
-	private EgovLoginService loginService;
-
-	/** EgovMessageSource */
 	@Resource(name = "egovMessageSource")
 	EgovMessageSource egovMessageSource;
 
-	/** EgovPropertyService */
-	@Resource(name = "propertiesService")
-	protected EgovPropertyService propertiesService;
-
-	/** TRACE */
-	@Resource(name = "leaveaTrace")
-	LeaveaTrace leaveaTrace;
-
 	/**
-	 * 로그인 화면으로 들어간다
-	 * @param vo - 로그인후 이동할 URL이 담긴 LoginVO
-	 * @return 로그인 페이지
+	 * 로그인 화면으로 들어간다. 인증 실패 시 error 파라미터와 함께 호출된다.
 	 */
-	@RequestMapping(value = "/uat/uia/egovLoginUsr.do")
-	public String loginUsrView(@ModelAttribute("loginVO") LoginVO loginVO, HttpServletRequest request, HttpServletResponse response, ModelMap model) {
+	@RequestMapping(value = "/uat/uia/egovLoginUsr.do", method = {RequestMethod.GET, RequestMethod.POST})
+	public String loginUsrView(@RequestParam(value = "error", required = false) String error, ModelMap model) {
+		if (error != null) {
+			model.addAttribute("message", egovMessageSource.getMessage("fail.common.login"));
+		}
 		return "cmm/uat/uia/EgovLoginUsr";
 	}
 
 	/**
-	 * 일반 로그인을 처리한다
-	 * @param vo - 아이디, 비밀번호가 담긴 LoginVO
-	 * @param request - 세션처리를 위한 HttpServletRequest
-	 * @return result - 로그인결과(세션정보)
+	 * 로그인 후 메인화면으로 들어간다.
 	 */
-	@RequestMapping(value = "/uat/uia/actionLogin.do", method = RequestMethod.POST)
-	public String actionLogin(@ModelAttribute("loginVO") LoginVO loginVO, HttpServletRequest request, ModelMap model) {
-		// 일반 로그인 처리
-		LoginVO resultVO = loginService.actionLogin(loginVO);
-
-		if (resultVO != null && resultVO.getId() != null && !resultVO.getId().equals("")) {
-			request.getSession().setAttribute("LoginVO", resultVO);
-			return "forward:/cmm/main/mainPage.do";
-		} else {
-			model.addAttribute("message", egovMessageSource.getMessage("fail.common.login"));
-			return "cmm/uat/uia/EgovLoginUsr";
-		}
-	}
-
-	/**
-	 * 로그인 후 메인화면으로 들어간다
-	 * @param
-	 * @return 로그인 페이지
-	 */
-	@RequestMapping(value = "/uat/uia/actionMain.do")
+	@RequestMapping(value = "/uat/uia/actionMain.do", method = {RequestMethod.GET, RequestMethod.POST})
 	public String actionMain(ModelMap model) {
-		// 1. 사용자 인증 처리
-		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-		if (!isAuthenticated) {
+		if (!EgovUserDetailsHelper.isAuthenticated()) {
 			model.addAttribute("message", egovMessageSource.getMessage("fail.common.login"));
 			return "cmm/uat/uia/EgovLoginUsr";
 		}
-
-		// 2. 메인 페이지 이동
-		return "forward:/cmm/main/mainPage.do";
-	}
-
-	/**
-	 * 로그아웃한다.
-	 * @return String
-	 */
-	@RequestMapping(value = "/uat/uia/actionLogout.do", method = RequestMethod.POST)
-	public String actionLogout(HttpServletRequest request) {
-		HttpSession session = request.getSession(false);
-	    if (session != null) {
-	        session.invalidate();
-	    }
-
 		return "forward:/cmm/main/mainPage.do";
 	}
 

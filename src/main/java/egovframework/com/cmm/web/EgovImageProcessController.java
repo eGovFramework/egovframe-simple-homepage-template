@@ -15,7 +15,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import egovframework.com.cmm.EgovWebUtil;
@@ -30,20 +30,13 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * @Class Name : EgovImageProcessController.java
- * @Description :
- * @Modification Information
- *
- *    수정일       수정자         수정내용
- *    -------        -------     -------------------
- *    2009. 4. 2.     이삼섭
- *    2011.08.31.     JJY        경량환경 템플릿 커스터마이징버전 생성
+ * <pre>
+ * 2009.04.02 이삼섭
+ * 2011.08.31 JJY    경량환경 템플릿 커스터마이징버전 생성
+ * </pre>
  *
  * @author 공통 서비스 개발팀 이삼섭
- * @since 2009. 4. 2.
- * @version
- * @see
- *
+ * @since 2009.04.02
  */
 @Controller
 public class EgovImageProcessController extends HttpServlet {
@@ -74,7 +67,7 @@ public class EgovImageProcessController extends HttpServlet {
 	 * @param model
 	 * @param response
 	 */
-	@RequestMapping("/cmm/fms/getImage.do")
+	@GetMapping("/cmm/fms/getImage.do")
 	public void getImageInf(SessionVO sessionVO, ModelMap model, @RequestParam Map<String, Object> commandMap, HttpServletRequest request, HttpServletResponse response) {
 
 		// 사용자권한 처리
@@ -92,9 +85,9 @@ public class EgovImageProcessController extends HttpServlet {
 		byte[] decodedBytes = Base64.getDecoder().decode(param_atchFileId);
 		String decodedString = new String(cryptoService.decrypt(decodedBytes, ALGORITHM_KEY));
 
-		// 세션 바인딩 검증 - atchFileId 발급 당시의 세션ID와 현재 세션ID가 일치해야 한다.
+		// 세션 바인딩 검증 - 발급 당시 세션과 현재 세션이 일치해야 한다.
 		String issuedSessionId = StringUtils.substringBefore(decodedString, "|");
-		if (issuedSessionId == null || issuedSessionId.isEmpty() || !issuedSessionId.equals(request.getSession().getId())) {
+		if (issuedSessionId == null || issuedSessionId.isEmpty() || !issuedSessionId.equals(EgovWebUtil.sessionFingerprint(request))) {
 			try {
 				response.sendError(HttpServletResponse.SC_FORBIDDEN);
 			} catch (IOException e) {
@@ -113,6 +106,14 @@ public class EgovImageProcessController extends HttpServlet {
 		vo.setFileSn(fileSn);
 
 		FileVO fvo = fileService.selectFileInf(vo);
+		if (fvo == null) {
+			try {
+				response.sendError(HttpServletResponse.SC_NOT_FOUND);
+			} catch (IOException e) {
+				throw new BaseRuntimeException(e);
+			}
+			return;
+		}
 		
 		String fileStreCours = EgovWebUtil.filePathBlackList(fvo.getFileStreCours());
 		String streFileNm = EgovWebUtil.filePathBlackList(fvo.getStreFileNm());
@@ -134,12 +135,12 @@ public class EgovImageProcessController extends HttpServlet {
 			String type = "";
 
 			if (fvo.getFileExtsn() != null && !"".equals(fvo.getFileExtsn())) {
-				if ("jpg".equals(fvo.getFileExtsn().toLowerCase())) {
-					type = "image/jpeg";
-				} else {
-					type = "image/" + fvo.getFileExtsn().toLowerCase();
-				}
-				type = "image/" + fvo.getFileExtsn().toLowerCase();
+				String ext = fvo.getFileExtsn().toLowerCase();
+				type = switch (ext) {
+					case "jpg", "jpeg" -> "image/jpeg";
+					case "png", "gif", "bmp" -> "image/" + ext;
+					default -> "application/octet-stream"; // 이미지 외 형식은 브라우저가 렌더링하지 않도록 처리
+				};
 
 			} else {
 				LOGGER.debug("Image fileType is null.");

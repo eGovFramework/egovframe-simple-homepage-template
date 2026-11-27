@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	인증·인가 : 표준프레임워크 실행환경 보안(egovframe-rte-fdl-security) Java Configuration 을 Root 컨텍스트에 등록한다.
+	- 설정 : classpath:egovframework/egovProps/conf/egov-security-config.properties
+	- URL 권한 : LETTNROLEINFO(URL 패턴), LETTNAUTHORROLERELATE(권한-URL), LETTNROLES_HIERARCHY(권한 계층)
+	- web.xml 의 springSecurityFilterChain(DelegatingFilterProxy)이 이 컨텍스트의 필터 체인을 사용한다.
+	- 메소드 보안(@RequireAdmin)은 WEB-INF/config/egovframework/springmvc/egov-com-security.xml 참고
+-->
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean class="org.egovframe.rte.fdl.security.config.EgovSecurityConfiguration"/>
+
+</beans>

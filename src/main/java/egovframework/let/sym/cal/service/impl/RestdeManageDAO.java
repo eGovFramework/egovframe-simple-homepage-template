@@ -9,23 +9,15 @@ import egovframework.let.sym.cal.service.Restde;
 import egovframework.let.sym.cal.service.RestdeVO;
 
 /**
- *
  * 휴일에 대한 데이터 접근 클래스를 정의한다
- * @author 공통서비스 개발팀 이중호
- * @since 2009.04.01
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
- *
- *   수정일      수정자           수정내용
- *  -------    --------    ---------------------------
- *   2009.04.01  이중호          최초 생성
- *   2011.08.31  JJY            경량환경 템플릿 커스터마이징버전 생성
- *   2026.06.23  이백행          [2026년 컨트리뷰션] 불필요한 예외 제거
- *
+ * 2009.04.01 이중호 최초 생성
+ * 2026.06.23 이백행 [2026년 컨트리뷰션] 불필요한 예외 제거
  * </pre>
+ *
+ * @author 공통서비스 개발팀 이중호
+ * @since 2009.04.01
  */
 @Repository("RestdeManageDAO")
 public class RestdeManageDAO extends EgovAbstractMapper {

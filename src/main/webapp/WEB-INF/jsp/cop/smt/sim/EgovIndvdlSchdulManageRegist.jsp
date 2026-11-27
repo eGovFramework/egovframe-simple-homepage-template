@@ -1,18 +1,4 @@
-<%--
-  Class Name : EgovIndvdlSchdulManageRegist.jsp
-  Description : 일정관리 등록 페이지
-  Modification Information
- 
-    수정일        수정자        수정내용
-    ----------  --------    ---------------------------
-    2008.03.09  장동한        최초 생성
-    2011.08.31  JJY         경량환경 버전 생성
-    2026.01.12  신용호        신규 디자인 적용
- 
-    author   : 공통서비스 개발팀 장동한
-    since    : 2009.03.09
-   
---%>
+<%-- EgovIndvdlSchdulManageRegist.jsp : 일정관리 등록 페이지 (2008.03.09 장동한) --%>
 <%@ page contentType="text/html; charset=utf-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
@@ -61,8 +47,8 @@
      document.getElementsByName('reptitSeCode')[0].checked = true;
 
 
-     if("${indvdlSchdulManageVO.schdulBgnde}".length > 0){
-         var schdulBgnde = "${indvdlSchdulManageVO.schdulBgnde}";
+     if("${fn:escapeXml(indvdlSchdulManageVO.schdulBgnde)}".length > 0){
+         var schdulBgnde = "${fn:escapeXml(indvdlSchdulManageVO.schdulBgnde)}";
          document.getElementById("schdulBgndeYYYMMDD").value = schdulBgnde.substring(0,4) + "-" + schdulBgnde.substring(4,6) + "-" + schdulBgnde.substring(6,8);
      } else {
          var now = new Date();
@@ -72,8 +58,8 @@
          document.getElementById("schdulBgndeYYYMMDD").value = year + "-" + mon + "-" + day;
      }
 
-     if("${indvdlSchdulManageVO.schdulEndde}".length > 0){
-         var schdulEndde = "${indvdlSchdulManageVO.schdulEndde}";
+     if("${fn:escapeXml(indvdlSchdulManageVO.schdulEndde)}".length > 0){
+         var schdulEndde = "${fn:escapeXml(indvdlSchdulManageVO.schdulEndde)}";
          document.getElementById("schdulEnddeYYYMMDD").value = schdulEndde.substring(0,4) + "-" + schdulEndde.substring(4,6) + "-" + schdulEndde.substring(6,8);
      } else {
          var now = new Date();

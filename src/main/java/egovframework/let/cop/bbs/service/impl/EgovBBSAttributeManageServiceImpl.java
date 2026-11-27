@@ -25,22 +25,14 @@ import jakarta.annotation.Resource;
 
 /**
  * 게시판 속성관리를 위한 서비스 구현 클래스
- * @author 공통 서비스 개발팀 이삼섭
- * @since 2009.03.24
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
+ * 2009.03.24 이삼섭 최초 생성
+ * 2026.09.01 이백행 [2026년 컨트리뷰션] 불필요한 예외 제거
+ * </pre>
  *
- *   수정일      수정자          수정내용
- *  -------    --------    ---------------------------
- *  2009.03.24  이삼섭          최초 생성
- *  2009.06.26	한성곤		   2단계 기능 추가 (댓글관리, 만족도조사)
- *  2011.08.31  JJY            경량환경 템플릿 커스터마이징버전 생성
- *   2026.09.01  이백행          [2026년 컨트리뷰션] 불필요한 예외 제거
- *
- *  </pre>
+ * @author 공통 서비스 개발팀 이삼섭
+ * @since 2009.03.24
  */
 @Service("EgovBBSAttributeManageService")
 public class EgovBBSAttributeManageServiceImpl extends EgovAbstractServiceImpl implements EgovBBSAttributeManageService {
@@ -62,9 +54,7 @@ public class EgovBBSAttributeManageServiceImpl extends EgovAbstractServiceImpl i
 	@Resource(name = "propertiesService")
 	protected EgovPropertyService propertyService;
 
-	// ---------------------------------
 	// 2009.06.26 : 2단계 기능 추가
-	// ---------------------------------
 	@Resource(name = "BBSAddedOptionsDAO")
 	private BBSAddedOptionsDAO addedOptionsDAO;
 	//// -------------------------------
@@ -102,9 +92,7 @@ public class EgovBBSAttributeManageServiceImpl extends EgovAbstractServiceImpl i
 
 		attrbMngDAO.insertBBSMasterInf(boardMaster);
 
-		// ---------------------------------
 		// 2009.06.26 : 2단계 기능 추가
-		// ---------------------------------
 		if (boardMaster.getOption().equals("comment") || boardMaster.getOption().equals("stsfdg")) {
 			addedOptionsDAO.insertAddedOptionsInf(boardMaster);
 		}
@@ -175,10 +163,6 @@ public class EgovBBSAttributeManageServiceImpl extends EgovAbstractServiceImpl i
 	 * @see egovframework.let.cop.bbs.brd.service.EgovBBSAttributeManageService#selectBBSMasterInf(egovframework.let.cop.bbs.brd.service.BoardMasterVO)
 	 */
 	public BoardMasterVO selectBBSMasterInf(BoardMaster searchVO) {
-		// ---------------------------------
-		// 2009.06.26 : 2단계 기능 추가
-		// ---------------------------------
-		// return attrbMngDAO.selectBBSMasterInf(searchVO);
 
 		BoardMasterVO result = attrbMngDAO.selectBBSMasterInf(searchVO);
 
@@ -229,9 +213,7 @@ public class EgovBBSAttributeManageServiceImpl extends EgovAbstractServiceImpl i
 	public void updateBBSMasterInf(BoardMaster boardMaster) {
 		attrbMngDAO.updateBBSMasterInf(boardMaster);
 
-		// ---------------------------------
 		// 2009.06.26 : 2단계 기능 추가
-		// ---------------------------------
 		String flag = propertyService.getString("Globals.addedOptions");
 		if (flag != null && flag.trim().equalsIgnoreCase("true")) {
 			if (boardMaster.getOption().equals("na")) {
@@ -244,7 +226,6 @@ public class EgovBBSAttributeManageServiceImpl extends EgovAbstractServiceImpl i
 				addedOptionsDAO.insertAddedOptionsInf(boardMaster);
 			} else {
 				// 수정 기능 제외 (새롭게 선택사항을 지정한 insert만 처리함)
-				// addedOptionsDAO.updateAddedOptionsInf(boardMaster);
 				LOGGER.debug("BBS Master update ignored...");
 			}
 		}

@@ -33,23 +33,13 @@ import jakarta.servlet.http.HttpServletRequest;
 /**
  * 실행환경의 파일업로드 처리를 위한 기능 클래스
  *
+ * <pre>
+ * 2009.03.25 이삼섭   최초 생성
+ * 2025.07.01 유지보수 Spring Framework 6.2.8, JDK 17 기반으로 업데이트
+ * </pre>
+ *
  * @author 공통서비스개발팀 이삼섭
  * @since 2009.06.01
- * @version 1.0
- * @see
- *
- *      <pre>
- * << 개정이력(Modification Information) >>
- *
- *  수정일                수정자             수정내용
- *  ----------   --------    ---------------------------
- *  2009.03.25   이삼섭              최초 생성
- *  2011.06.11   서준식              스프링 3.0 업그레이드 API변경으로인한 수정
- *  2020.10.27   신용호              예외처리 수정
- *  2020.10.29   신용호              허용되지 않는 확장자 업로드 제한 (globals.properties > Globals.fileUpload.Extensions)
- *  2025.07.01   유지보수            Spring Framework 6.2.8, JDK 17 기반으로 업데이트
- *
- *      </pre>
  */
 public class EgovMultipartResolver extends StandardServletMultipartResolver {
 
@@ -157,7 +147,9 @@ public class EgovMultipartResolver extends StandardServletMultipartResolver {
 				throw new SecurityException("[" + fileExtension + "] File extension not allowed.");
 			}
 		} else {
-			LOGGER.debug("No file extension whitelist configured, allowing all extensions");
+			// 화이트리스트 미설정 시 업로드를 허용하지 않는다(fail-closed).
+			LOGGER.warn("No file extension whitelist configured (Globals.fileUpload.Extensions)");
+			throw new SecurityException("File extension whitelist is not configured.");
 		}
 		
 		// 파일 크기 검증 (기본값: 10MB)

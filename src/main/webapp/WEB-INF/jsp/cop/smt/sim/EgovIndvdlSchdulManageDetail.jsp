@@ -1,20 +1,7 @@
-<%--
-  Class Name : EgovIndvdlSchdulManageDetail.jsp
-  Description : 일정관리 상세보기
-  Modification Information
- 
-    수정일        수정자        수정내용
-    ----------  --------    ---------------------------
-    2008.03.09  장동한        최초 생성
-    2011.08.31  JJY         경량환경 버전 생성
-    2026.01.12  신용호        신규 디자인 적용
- 
-    author   : 공통서비스 개발팀 장동한
-    since    : 2009.03.09
-   
---%>
+<%-- EgovIndvdlSchdulManageDetail.jsp : 일정관리 상세보기 (2008.03.09 장동한) --%>
 <%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="utf-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 <%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags"%>
@@ -36,7 +23,7 @@ String sLinkType = request.getParameter("linkType") == null ? "" : (String)reque
     <link rel="stylesheet" href="<c:url value='/css/layout.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/component.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/page.css'/>">
-    <script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+    <script src="<c:url value='/js/jquery-1.11.2.min.js'/>"></script>
     <script src="<c:url value='/js/ui.js'/>"></script>
 
 <script type="text/javaScript" language="javascript">
@@ -127,10 +114,10 @@ function fn_egov_delete_IndvdlSchdulManage(){
                             <h2 class="tit_2">일정관리 상세보기</h2>
 
                             <form name="IndvdlSchdulManageForm" id="IndvdlSchdulManageForm" 
-                                action="<c:url value='/cop/smt/sim/EgovIndvdlSchdulManageDetail.do'/>" method="post">
+                                action="<c:url value='/cop/smt/sim/EgovIndvdlSchdulManageDetail.do'/>" method="post"><input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                                 
-                                <input name="schdulId" type="hidden" value="${resultList[0].schdulId}">
-                                <input name="linkType" type="hidden" value="${sLinkType}">
+                                <input name="schdulId" type="hidden" value="<c:out value='${resultList[0].schdulId}'/>">
+                                <input name="linkType" type="hidden" value="<c:out value='${sLinkType}'/>">
                                 <input name="cmd" type="hidden" value=""/>
 
                                 <!-- 일정 상세정보 -->
@@ -241,21 +228,21 @@ function fn_egov_delete_IndvdlSchdulManage(){
                                 <!-- 버튼 영역 -->
                                 <div class="board_view_bot">
                                     <div class="left_col btn3">
-                                        <% if(null != session.getAttribute("LoginVO")){ %>
+                                        <sec:authorize access="hasRole('ADMIN')">
                                         <a href="#LINK" class="btn btn_skyblue_h46 w_100" 
                                             onclick="JavaScript:fn_egov_delete_IndvdlSchdulManage(); return false;">
                                             <spring:message code="button.delete" />
                                         </a>
-                                        <% } %>
+                                        </sec:authorize>
                                     </div>
 
                                     <div class="right_col btn1">
-                                        <% if(null != session.getAttribute("LoginVO")){ %>
+                                        <sec:authorize access="hasRole('ADMIN')">
                                         <a href="#LINK" class="btn btn_blue_46 w_100" 
                                             onclick="JavaScript:fn_egov_modify_IndvdlSchdulManage(); return false;">
                                             <spring:message code="button.update" />
                                         </a>
-                                        <% } %>
+                                        </sec:authorize>
                                         <a href="#LINK" class="btn btn_blue_46 w_100" 
                                             onclick="JavaScript:fn_egov_list_IndvdlSchdulManage(); return false;">
                                             <spring:message code="button.list" />

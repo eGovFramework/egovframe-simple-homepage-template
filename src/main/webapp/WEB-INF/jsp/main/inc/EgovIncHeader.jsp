@@ -1,19 +1,8 @@
-<%--
-  Class Name : EgovIncHeader.jsp
-  Description : 화면상단 Header(include)
-  Modification Information
- 
-      수정일         수정자                   수정내용
-    -------    --------    ---------------------------
-     2011.08.31   JJY       경량환경 버전 생성
-     2025.01.06   System    모던 디자인 개선
-
-    author   : 실행환경개발팀 JJY
-    since    : 2011.08.31 
---%>
+<%-- EgovIncHeader.jsp : 화면상단 Header(include) (2011.08.31 JJY) --%>
 <%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="utf-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ page import ="egovframework.com.cmm.LoginVO" %>
+<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
+<jsp:include page="/WEB-INF/jsp/cmm/inc/EgovPost.jsp"/>
 
 <!-- Header -->
 <div class="header">
@@ -29,17 +18,11 @@
             </div>
         </div>
 
-        <%
-            LoginVO loginVO = (LoginVO)session.getAttribute("LoginVO");
-            if(loginVO == null){
-        %>
-            <c:set var="loginName" value=""/>
-        <% }else{ %>
-            <c:set var="loginName" value="<%= loginVO.getName()%>"/>
+        <sec:authorize access="isAuthenticated()">
             <div class="top_menu">
-                <span class="t"><span><c:out value="${loginName}" />님</span>, 로그인하셨습니다.</span>
+                <span class="t"><span><sec:authentication property="principal.egovUserVO.name" htmlEscape="true"/>님</span>, 로그인하셨습니다.</span>
             </div>
-        <% } %>
+        </sec:authorize>
 
         <!-- gnb -->
         <div class="gnb">
@@ -48,13 +31,9 @@
                 <li><a href="<c:url value='/EgovPageLink.do?menuNo=21&linkIndex=13'/>">정보마당</a></li>
                 <li><a href="<c:url value='/EgovPageLink.do?menuNo=31&linkIndex=15'/>">고객지원</a></li>
                 <li><a href="<c:url value='/cop/smt/sim/EgovIndvdlSchdulManageWeekList.do?menuNo=42'/>">알림마당</a></li>
-                <%
-                   if(loginVO != null){ 
-                %>
-                <li><a href="<c:url value='/cop/smt/sim/EgovIndvdlSchdulManageMonthList.do?menuNo=52'/>" class="manager">사이트관리</a></li>
-                <%
-                   }
-                %>
+                <sec:authorize access="hasRole('ADMIN')">
+                <li><a href="<c:url value='/cop/smt/sim/EgovIndvdlSchdulManageMonthList.do?menuNo=51'/>" class="manager">사이트관리</a></li>
+                </sec:authorize>
             </ul>
         </div>
         <!--// gnb -->
@@ -62,20 +41,15 @@
         <!-- util menu -->
         <div class="util_menu">
             <ul>
-                <%
-                   if(loginVO == null){ 
-                %>
+                <sec:authorize access="!isAuthenticated()">
                 <li><a href="<c:url value='/uat/uia/egovLoginUsr.do'/>" class="login">로그인</a></li>
-                <%
-                   }else{
-                %>
+                </sec:authorize>
+                <sec:authorize access="isAuthenticated()">
                 <li>
                     <a href="#" onclick="document.logoutForm.submit(); return false;" class="logout">로그아웃</a>
-                    <form name="logoutForm" method="post" action="<c:url value='/uat/uia/actionLogout.do'/>" style="display:none;"></form>
+                    <form name="logoutForm" method="post" action="<c:url value='/uat/uia/actionLogout.do'/>" style="display:none;"><input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/></form>
                 </li>
-                <%
-                   }
-                %>
+                </sec:authorize>
             </ul>
         </div>
         <!--// util menu -->

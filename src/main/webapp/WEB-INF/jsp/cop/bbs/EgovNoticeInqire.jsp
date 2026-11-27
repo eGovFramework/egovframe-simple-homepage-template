@@ -1,20 +1,7 @@
-<%--
-  Class Name : EgovNoticeInqire.jsp
-  Description : 게시물 조회 화면
-  Modification Information
- 
-    수정일        수정자        수정내용
-    ----------  --------    ---------------------------
-    2009.03.23  이삼섭        최초 생성
-    2009.06.26  한성곤        2단계 기능 추가 (댓글관리, 만족도조사)
-    2011.08.31  JJY         경량환경 버전 생성
-    2026.01.12  신용호        신규 디자인 적용
- 
-    author   : 공통서비스 개발팀 이삼섭
-    since    : 2009.03.23 
---%>
+<%-- EgovNoticeInqire.jsp : 게시물 조회 화면 (2009.03.23 이삼섭) --%>
 <%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="utf-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 <%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags"%>
@@ -31,7 +18,7 @@
     <link rel="stylesheet" href="<c:url value='/css/component.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/page.css'/>">
     <link href="<c:url value='${brdMstrVO.tmplatCours}' />" rel="stylesheet" type="text/css">
-    <script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+    <script src="<c:url value='/js/jquery-1.11.2.min.js'/>"></script>
     <script src="<c:url value='/js/ui.js'/>"></script>
     <script type="text/javascript" src="<c:url value='/js/EgovBBSMng.js' />"></script>
 <c:if test="${anonymous == 'true'}"><c:set var="prefix" value="/anonymous"/></c:if>
@@ -57,9 +44,7 @@
         }
         
         if (confirm('<spring:message code="common.delete.msg" />')) {
-            document.frm.action = "<c:url value='/cop/bbs${prefix}/deleteBoardArticle.do'/>";
-            document.frm.method = 'post';
-            document.frm.submit();
+            fn_egov_post_form(document.frm, "<c:url value='/cop/bbs${prefix}/deleteBoardArticle.do'/>");
         }   
     }
     
@@ -71,14 +56,12 @@
             return;
         }
 
-        document.frm.action = "<c:url value='/cop/bbs${prefix}/forUpdateBoardArticle.do'/>";
-        document.frm.submit();          
+        fn_egov_post_form(document.frm, "<c:url value='/cop/bbs${prefix}/forUpdateBoardArticle.do'/>");          
     }
     
     function fn_egov_addReply() {
         event.preventDefault();
-        document.frm.action = "<c:url value='/cop/bbs${prefix}/addReplyBoardArticle.do'/>";
-        document.frm.submit();          
+        fn_egov_post_form(document.frm, "<c:url value='/cop/bbs${prefix}/addReplyBoardArticle.do'/>");          
     }   
 </script>
 <!-- 2009.06.29 : 2단계 기능 추가  -->
@@ -95,8 +78,7 @@
 <c:if test="${useScrap == 'true'}">
 <script type="text/javascript">
     function fn_egov_addScrap() {
-        document.frm.action = "<c:url value='/cop/bbs/addScrap.do'/>";
-        document.frm.submit();          
+        fn_egov_post_form(document.frm, "<c:url value='/cop/bbs/addScrap.do'/>");          
     }
 </script>
 </c:if>
@@ -218,15 +200,17 @@
                                     <!-- 버튼 영역 -->
                                     <div class="board_view_bot">
                                         <div class="left_col btn3">
-                                            <% if(null != session.getAttribute("LoginVO")){ %>
+                                            <sec:authorize access="hasRole('ADMIN')">
                                             <c:if test="${result.frstRegisterId == sessionUniqId}">
                                                 <a href="#LINK" class="btn btn_gray_48" onclick="fn_egov_moveUpdt_notice();">수정</a>
                                                 <a href="#LINK" class="btn btn_gray_48" onclick="fn_egov_delete_notice();">삭제</a>
                                             </c:if>
+                                            <sec:authorize access="hasRole('ADMIN')">
                                             <c:if test="${result.replyPosblAt == 'Y'}">
                                                 <a href="#LINK" class="btn btn_gray_48" onclick="fn_egov_addReply();">답글작성</a>
                                             </c:if>
-                                            <% } %>
+                                            </sec:authorize>
+                                            </sec:authorize>
                                         </div>
 
                                         <div class="right_col btn1">

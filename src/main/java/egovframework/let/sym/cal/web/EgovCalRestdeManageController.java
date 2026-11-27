@@ -8,27 +8,20 @@ import org.apache.commons.collections.map.ListOrderedMap;
 import org.egovframe.rte.fdl.property.EgovPropertyService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 
 import egovframework.let.sym.cal.service.Restde;
 import jakarta.annotation.Resource;
 
 /**
- * 
  * 공휴일에 관한 요청을 받아 서비스 클래스로 요청을 전달하고 서비스클래스에서 처리한 결과를 웹 화면으로 전달을 위한 Controller를 정의한다
- * @author 공통서비스 개발팀 이중호
- * @since 2009.04.01
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
- *   
- *   수정일      수정자           수정내용
- *  -------    --------    ---------------------------
- *   2009.04.01  이중호          최초 생성
- *
+ * 2009.04.01 이중호 최초 생성
  * </pre>
+ *
+ * @author 공통서비스 개발팀 이중호
+ * @since 2009.04.01
  */
 @Controller
 public class EgovCalRestdeManageController {
@@ -42,7 +35,7 @@ public class EgovCalRestdeManageController {
 	 * @param model
 	 * @return "/cmm/sym/cal/EgovNormalCalPopup"
 	 */
-	@RequestMapping(value="/sym/cmm/EgovNormalCalPopup.do")
+	@PostMapping("/sym/cmm/EgovNormalCalPopup.do")
  	public String callNormalCalPopup (ModelMap model
  			) {
 		return "/cmm/sym/cal/EgovNormalCalPopup";
@@ -54,7 +47,7 @@ public class EgovCalRestdeManageController {
 	 * @param model
 	 * @return "/cmm/sym/cal/EgovNormalCalendar"
 	 */
-	@RequestMapping(value="/sym/cmm/EgovselectNormalCalendar.do")
+	@PostMapping("/sym/cmm/EgovselectNormalCalendar.do")
  	public String selectNormalRestdePopup (Restde restde
  			, ModelMap model
  			) {
@@ -107,7 +100,6 @@ public class EgovCalRestdeManageController {
  
         String year   = Integer.toString(iYear);
         String month  = Integer.toString(iMonth);
-        //String day    = Integer.toString(cal.get(Calendar.DAY_OF_MONTH));
  
         restde.setStartWeekMonth(firstWeek);
         restde.setLastDayMonth(lastDay);

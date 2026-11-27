@@ -1,22 +1,9 @@
-<%--
-  Class Name : EgovMainView.jsp 
-  Description : 메인화면
-  Modification Information
- 
-      수정일         수정자                   수정내용
-    -------    --------    ---------------------------
-     2011.08.31   JJY       경량환경 버전 생성
-     2025.01.06   System    모던 디자인 개선
-
-    author   : 실행환경개발팀 JJY
-    since    : 2011.08.31 
---%>
+<%-- EgovMainView.jsp : 메인화면 (2011.08.31 JJY) --%>
 <%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="utf-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags"%>
-<%@ page import ="egovframework.com.cmm.LoginVO" %>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -28,7 +15,7 @@
 <link href="<c:url value='/css/layout.css'/>" rel="stylesheet" type="text/css">
 <link href="<c:url value='/css/component.css'/>" rel="stylesheet" type="text/css">
 <link href="<c:url value='/css/page.css'/>" rel="stylesheet" type="text/css">
-<script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+<script src="<c:url value='/js/jquery-1.11.2.min.js'/>"></script>
 <script src="<c:url value='/js/ui.js'/>"></script>
 </head>
 <body>

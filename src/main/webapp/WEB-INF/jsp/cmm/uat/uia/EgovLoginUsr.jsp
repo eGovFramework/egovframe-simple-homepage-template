@@ -1,17 +1,4 @@
-<%--
-  Class Name : EgovLoginUsr.jsp
-  Description : Login 인증 화면
-  Modification Information
- 
-    수정일         수정자        수정내용
-    -----------  --------    ---------------------------
-     2009.03.03  박지욱        최초 생성
-     2011.08.31  JJY         경량환경 버전 생성
-     2026.01.12  신용호        신규 디자인 적용
- 
-    author   : 공통서비스 개발팀 박지욱
-    since    : 2009.03.03
---%>
+<%-- EgovLoginUsr.jsp : Login 인증 화면 (2009.03.03 박지욱) --%>
 <%@ page contentType="text/html; charset=utf-8" pageEncoding="utf-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
@@ -29,11 +16,11 @@
     <link rel="stylesheet" href="<c:url value='/css/layout.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/component.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/page.css'/>">
-    <script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+    <script src="<c:url value='/js/jquery-1.11.2.min.js'/>"></script>
     <script src="<c:url value='/js/ui.js'/>"></script>
 <script type="text/javascript">
 function actionLogin() {
-    if (document.loginForm.id.value == "") {
+    if (document.loginForm.username.value == "") {
         alert("아이디를 입력하세요");
         return false;
     } else if (document.loginForm.password.value == "") {
@@ -73,13 +60,13 @@ function saveid(form) {
         expdate.setTime(expdate.getTime() + 1000 * 3600 * 24 * 30); // 30일
     else
         expdate.setTime(expdate.getTime() - 1); // 쿠키 삭제조건
-    setCookie("saveid", form.id.value, expdate);
+    setCookie("saveid", form.username.value, expdate);
 }
 
 function getid(form) {
     var savedId = getCookie("saveid");
     if (savedId != "") {
-        form.id.value = savedId;
+        form.username.value = savedId;
         form.checkId.checked = true;
         // 체크박스의 부모 label에 'on' 클래스 추가
         var checkboxLabel = form.checkId.parentElement;
@@ -147,16 +134,15 @@ function fnInit() {
                 로그인을 하시면 모든 서비스를 제한없이 이용하실 수 있습니다.</p>
             
             <div class="loginbox">
-                <form name="loginForm" action="<c:url value='/uat/uia/actionLogin.do'/>" method="post">
-                    <input type="hidden" name="message" value="${message}" />
-                    <input type="hidden" name="userSe" value="USR"/>
+                <form name="loginForm" action="<c:url value='/uat/uia/actionLogin.do'/>" method="post"><input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+                    <input type="hidden" name="message" value="<c:out value='${message}'/>" />
                     
                     <fieldset>
                         <legend>로그인</legend>
 
                         <dl>
                             <dt><label for="id">아이디</label></dt>
-                            <dd><input type="text" name="id" id="id" title="아이디" maxlength="10" placeholder="아이디를 입력하세요"/></dd>
+                            <dd><input type="text" name="username" id="id" title="아이디" maxlength="10" placeholder="아이디를 입력하세요"/></dd>
                         </dl>
 
                         <dl>

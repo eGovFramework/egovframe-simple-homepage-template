@@ -3,16 +3,15 @@ package egovframework.let.cop.smt.sim.web;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 
 import org.egovframe.rte.fdl.cmmn.exception.BaseRuntimeException;
 import org.junit.jupiter.api.Test;
-import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.ui.ModelMap;
 import org.springframework.validation.BindingResult;
 
-import egovframework.com.cmm.LoginVO;
 import egovframework.test.EgovTestAbstractSpringMvc;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -38,18 +37,11 @@ class EgovIndvdlSchdulManageControllerTestRegistActorTest extends EgovTestAbstra
 	@Test
 	void test() throws BaseRuntimeException, Exception {
 		// given
-		final LoginVO loginVO = new LoginVO();
-		loginVO.setId("TEST1");
-		loginVO.setUniqId("USRCNFRM_00000000000");
-
-		final MockHttpSession session = new MockHttpSession();
-		session.setAttribute("LoginVO", loginVO);
-
 		// when 일정명을 비운 채 저장한다
 		final MvcResult mvcResult = mockMvc
 				.perform(multipart("/cop/smt/sim/EgovIndvdlSchdulManageRegistActor.do")
 
-						.session(session)
+						.with(loginUser("TEST1", "ROLE_USER", "ROLE_ADMIN")).with(csrf())
 
 						.param("cmd", "save")
 
@@ -75,7 +67,7 @@ class EgovIndvdlSchdulManageControllerTestRegistActorTest extends EgovTestAbstra
 		// then 등록 폼으로 되돌아가되 셀렉트 박스를 채울 목록이 함께 담겨야 한다
 		final ModelMap modelMap = mvcResult.getModelAndView().getModelMap();
 
-		assertEquals("/cop/smt/sim/EgovIndvdlSchdulManageRegist", mvcResult.getModelAndView().getViewName(),
+		assertEquals("cop/smt/sim/EgovIndvdlSchdulManageRegist", mvcResult.getModelAndView().getViewName(),
 				"검증에 걸리면 등록 폼으로 되돌아간다.");
 
 		final BindingResult bindingResult = (BindingResult) modelMap

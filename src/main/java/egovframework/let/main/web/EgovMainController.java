@@ -6,6 +6,7 @@ import org.egovframe.rte.ptl.mvc.tags.ui.pagination.PaginationInfo;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
 
@@ -17,19 +18,13 @@ import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * 템플릿 메인 페이지 컨트롤러 클래스(Sample 소스)
- * @author 실행환경 개발팀 JJY
- * @since 2011.08.31
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
- *
- *   수정일      수정자           수정내용
- *  -------    --------    ---------------------------
- *   2011.08.31  JJY            최초 생성
- *
+ * 2011.08.31 JJY 최초 생성
  * </pre>
+ *
+ * @author 실행환경 개발팀 JJY
+ * @since 2011.08.31
  */
 @Controller@SessionAttributes(types = ComDefaultVO.class)
 public class EgovMainController {
@@ -46,7 +41,7 @@ public class EgovMainController {
 	 * @param request
 	 * @param commandMap
 	 */
-	@RequestMapping(value = "/cmm/forwardPage.do")
+	@RequestMapping(value = "/cmm/forwardPage.do", method = {RequestMethod.GET, RequestMethod.POST})
 	public String forwardPageWithMenuNo(HttpServletRequest request, @RequestParam Map<String, Object> commandMap) {
 		return "";
 	}
@@ -58,7 +53,7 @@ public class EgovMainController {
 	 * @param request
 	 * @param model
 	 */
-	@RequestMapping(value = "/cmm/main/mainPage.do")
+	@RequestMapping(value = "/cmm/main/mainPage.do", method = {RequestMethod.GET, RequestMethod.POST})
 	public String getMgtMainPage(HttpServletRequest request, ModelMap model) {
 
 		// 공지사항 메인 컨텐츠 조회 시작 ---------------------------------

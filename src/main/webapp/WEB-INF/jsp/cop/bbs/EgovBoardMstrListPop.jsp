@@ -1,17 +1,4 @@
-<%--
-  Class Name : EgovBoardMstrListPop.jsp
-  Description : 게시판 속성 조회 팝업
-  Modification Information
- 
-    수정일        수정자        수정내용
-    ----------  --------    ---------------------------
-    2009.03.12  이삼섭        최초 생성
-    2011.08.31  JJY         경량환경 버전 생성
-    2026.01.12  신용호        신규 디자인 적용
- 
-    author   : 공통서비스 개발팀 이삼섭
-    since    : 2009.03.12
---%>
+<%-- EgovBoardMstrListPop.jsp : 게시판 속성 조회 팝업 (2009.03.12 이삼섭) --%>
 <%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="utf-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
@@ -28,7 +15,7 @@
     <link rel="stylesheet" href="<c:url value='/css/layout.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/component.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/page.css'/>">
-    <script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+    <script src="<c:url value='/js/jquery-1.11.2.min.js'/>"></script>
     <script src="<c:url value='/js/ui.js'/>"></script>
     <script type="text/javascript" src="<c:url value='/js/EgovBBSMng.js' />"></script>
 
@@ -60,7 +47,7 @@
 </head>
 <body>
     
-    <form name="frm" method="post" action="<c:url value='/cop/bbs/SelectBBSMasterInfsPop.do'/>">
+    <form name="frm" method="post" action="<c:url value='/cop/bbs/SelectBBSMasterInfsPop.do'/>"><input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
     
     <input type="hidden" name="bbsId" value="">
     

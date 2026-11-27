@@ -11,17 +11,12 @@ import jakarta.servlet.jsp.tagext.BodyTagSupport;
 /**
  * Cross-Site Scripting 체크하여 값을 되돌려 받는 핸들러 JSP TLD, 자바에서 사용가능
  *
+ * <pre>
+ * 2010.11.09 장동한 최초 생성
+ * </pre>
+ *
  * @author 공통서비스 장동한
  * @since 2010.11.09
- * @version 1.0
- * @see <pre>
- * &lt;&lt; 개정이력(Modification Information) &gt;&gt;
- *
- *   수정일      수정자           수정내용
- *  -------    --------    ---------------------------
- *   2010.11.09  장동한          최초 생성
- *
- * </pre>
  */
 public class EgovComCrossSiteHndlr extends BodyTagSupport {
 	
@@ -53,7 +48,6 @@ public class EgovComCrossSiteHndlr extends BodyTagSupport {
 	// Construction and initialization
 
 	private String m_sDiffChar ="()[]{}\"',:;= \t\r\n%!+-";
-	//private String m_sDiffChar ="()[]{}\"',:;=%!+-";
 	private String m_sArrDiffChar [] = {
 						"&#40;","&#41;",
 						"&#91;","&#93;",

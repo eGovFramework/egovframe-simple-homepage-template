@@ -1,18 +1,7 @@
-<%--
-  Class Name : EgovQA.jsp
-  Description : 샘플화면 - 묻고답하기 목록조회(sample)
-  Modification Information
-
-    수정일        수정자        수정내용
-    ----------  --------    ---------------------------
-    2011.08.31  JJY         경량환경 버전 생성
-    2026.01.09  신용호        신규 디자인 적용
-
-    author   : 실행환경개발팀 JJY
-    since    : 2011.08.31
---%>
+<%-- EgovQA.jsp : 샘플화면 - 묻고답하기 목록조회(sample) (2011.08.31 JJY) --%>
 <%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="utf-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -24,7 +13,7 @@
     <link rel="stylesheet" href="<c:url value='/css/layout.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/component.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/page.css'/>">
-    <script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+    <script src="<c:url value='/js/jquery-1.11.2.min.js'/>"></script>
     <script src="<c:url value='/js/ui.js'/>"></script>
 </head>
 <body>
@@ -65,7 +54,7 @@
 
                             <!-- 검색 영역 -->
                             <div class="search_area">
-                                <form action="<c:url value='/EgovPageLink.do?linkIndex=16'/>" method="post">
+                                <form action="<c:url value='/EgovPageLink.do?linkIndex=16'/>" method="post"><input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                                     <select name="search_select" id="search_select">
                                         <option value="0" selected="selected">전체</option>
                                         <option value="1">제목</option>
@@ -206,10 +195,12 @@
                             </div>
                             <!--// 페이지네이션 -->
 
-                            <!-- 문의하기 버튼 -->
+                            <!-- 문의하기 버튼 (ROLE_USER / ROLE_ADMIN) -->
+                            <sec:authorize access="hasAnyRole('USER','ADMIN')">
                             <div class="btn_area">
-                                <a href="<c:url value='/EgovPageLink.do?linkIndex=17'/>" class="btn_upload">✏️ 문의하기</a>
+                                <a href="<c:url value='/EgovPageLink.do?linkIndex=18'/>" class="btn_upload">✏️ 문의하기</a>
                             </div>
+                            </sec:authorize>
                             <!--// 문의하기 버튼 -->
 
                         </div>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	컨트롤러 메소드 보안 : @RequireAdmin(@PreAuthorize("hasRole('ADMIN')")) 처리.
+	컨트롤러 빈이 DispatcherServlet 컨텍스트에서 생성되므로 이 컨텍스트에 선언한다.
+	URL 기반 인가·로그인·CSRF 는 표준프레임워크 실행환경 보안(context-security.xml, egov-security-config.properties) 참고.
+-->
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:security="http://www.springframework.org/schema/security"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/security http://www.springframework.org/schema/security/spring-security.xsd">
+
+	<security:method-security/>
+
+</beans>

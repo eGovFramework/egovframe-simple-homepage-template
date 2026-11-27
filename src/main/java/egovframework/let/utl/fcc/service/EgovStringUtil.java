@@ -1,18 +1,13 @@
 /**
- * @Class Name  : EgovStringUtil.java
- * @Description : 문자열 데이터 처리 관련 유틸리티
- * @Modification Information
+ * 문자열 데이터 처리 관련 유틸리티
  *
- *     수정일         수정자                   수정내용
- *     -------          --------        ---------------------------
- *   2009.01.13     박정규          최초 생성
- *   2009.02.13     이삼섭          내용 추가
+ * <pre>
+ * 2009.01.13 박정규 최초 생성
+ * 2009.02.13 이삼섭 내용 추가
+ * </pre>
  *
  * @author 공통 서비스 개발팀 박정규
- * @since 2009. 01. 13
- * @version 1.0
- * @see
- *
+ * @since 2009.01.13
  */
 
 package egovframework.let.utl.fcc.service;
@@ -54,7 +49,6 @@ public class EgovStringUtil {
     /**
      * <p>Padding을 할 수 있는 최대 수치</p>
      */
-    // private static final int PAD_LIMIT = 8192;
     /**
      * <p>An array of <code>String</code>s used for padding.</p>
      * <p>Used for efficient space padding. The length of each String expands as needed.</p>
@@ -375,7 +369,6 @@ public class EgovStringUtil {
      *</pre>
      */
     public static String nullConvert(Object src) {
-	//if (src != null && src.getClass().getName().equals("java.math.BigDecimal")) {
 	if (src != null && src instanceof java.math.BigDecimal) {
 	    return ((BigDecimal)src).toString();
 	}
@@ -501,9 +494,7 @@ public class EgovStringUtil {
 				case ' ':
 					strTxt.append("&nbsp;");
 					break;
-				//case '&' :
-				//strTxt.append("&amp;");
-				//break;
+				// '&' 는 치환하지 않음
 				default:
 					strTxt.append(chrBuff);
 			}
@@ -729,7 +720,6 @@ public class EgovStringUtil {
      *            - 마지막문자
      * @return 랜덤문자
      * @exception MyException
-     * @see
      */
 	public static String getRandomStr(char startChr, char endChr) {
 
@@ -774,7 +764,6 @@ public class EgovStringUtil {
      *            - CharsetNm
      * @return 인(디)코딩 문자열
      * @exception MyException
-     * @see
      */
     public static String getEncdDcd(String srcString, String srcCharsetNm, String cnvrCharsetNm) {
 
@@ -797,7 +786,6 @@ public class EgovStringUtil {
      * @param 	srcString 		- '<'
      * @return 	변환문자열('<' -> "&lt"
      * @exception MyException
-     * @see
      */
     public static String getSpclStrCnvr(String srcString) {
 
@@ -842,7 +830,6 @@ public class EgovStringUtil {
      * @param
      * @return Timestamp 값
      * @exception MyException
-     * @see
      */
     public static String getTimeStamp() {
 
@@ -865,7 +852,6 @@ public class EgovStringUtil {
      * @param srcString
      * @return String
      * @exception Exception
-     * @see
      */
     public static String getHtmlStrCnvr(String srcString) {
 

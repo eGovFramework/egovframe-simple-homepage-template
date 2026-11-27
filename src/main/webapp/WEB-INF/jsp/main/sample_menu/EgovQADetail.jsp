@@ -1,18 +1,7 @@
-<%--
-  Class Name : EgovQADetail.jsp
-  Description : 샘플화면 - 묻고답하기 상세조회(sample)
-  Modification Information
- 
-    수정일        수정자        수정내용
-    ----------  --------    ---------------------------
-    2011.08.31  JJY         경량환경 버전 생성
-    2026.01.09  신용호        신규 디자인 적용
- 
-    author   : 실행환경개발팀 JJY
-    since    : 2011.08.31 
---%>
+<%-- EgovQADetail.jsp : 샘플화면 - 묻고답하기 상세조회(sample) (2011.08.31 JJY) --%>
 <%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="utf-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -24,8 +13,20 @@
     <link rel="stylesheet" href="<c:url value='/css/layout.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/component.css'/>">
     <link rel="stylesheet" href="<c:url value='/css/page.css'/>">
-    <script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+    <script src="<c:url value='/js/jquery-1.11.2.min.js'/>"></script>
     <script src="<c:url value='/js/ui.js'/>"></script>
+    <script>
+    // 필수 입력값 확인 후 상세화면으로 이동 (샘플 화면이므로 실제 저장은 하지 않음)
+    function fn_egov_regist_answer(form) {
+        if ($.trim(form.answer_content.value) === "") {
+            alert("답변 내용을 입력하세요.");
+            form.answer_content.focus();
+            return false;
+        }
+        alert("답변이 등록되었습니다. (샘플 화면으로 실제 저장되지 않습니다)");
+        return true;
+    }
+    </script>
 </head>
 <body>
 <noscript>자바스크립트를 지원하지 않는 브라우저에서는 일부 기능을 사용하실 수 없습니다.</noscript>
@@ -147,7 +148,9 @@ javax.servlet.ServletException: Could not get RequestDispatcher for
                                             <strong style="color: #222; font-size: 16px;">chanjin</strong>
                                             <span style="color: #999; font-size: 14px; margin-left: 10px;">2026-01-09 15:30:00</span>
                                         </div>
+                                        <sec:authorize access="hasRole('ADMIN')">
                                         <button style="padding: 6px 15px; background: #dc3545; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-size: 13px;">삭제</button>
+                                        </sec:authorize>
                                     </div>
                                     <div style="color: #555; line-height: 1.8;">
                                         <p>경로 설정을 확인해보세요. 경로에 슬래시(//)가 중복되어 있는 것 같습니다.</p>
@@ -163,7 +166,9 @@ javax.servlet.ServletException: Could not get RequestDispatcher for
                                             <strong style="color: #222; font-size: 16px;">sunrise</strong>
                                             <span style="color: #999; font-size: 14px; margin-left: 10px;">2026-01-09 16:15:00</span>
                                         </div>
+                                        <sec:authorize access="hasRole('ADMIN')">
                                         <button style="padding: 6px 15px; background: #dc3545; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-size: 13px;">삭제</button>
+                                        </sec:authorize>
                                     </div>
                                     <div style="color: #555; line-height: 1.8;">
                                         <p>Tomcat 서버를 재시작해보세요. 저는 그렇게 하니까 해결되었습니다.</p>
@@ -178,7 +183,9 @@ javax.servlet.ServletException: Could not get RequestDispatcher for
                                             <strong style="color: #222; font-size: 16px;">auto</strong>
                                             <span style="color: #999; font-size: 14px; margin-left: 10px;">2026-01-09 17:00:00</span>
                                         </div>
+                                        <sec:authorize access="hasRole('ADMIN')">
                                         <button style="padding: 6px 15px; background: #dc3545; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-size: 13px;">삭제</button>
+                                        </sec:authorize>
                                     </div>
                                     <div style="color: #555; line-height: 1.8;">
                                         <p>제가 직접 살펴볼게요. 로그 파일을 메일로 보내주세요.</p>
@@ -188,18 +195,21 @@ javax.servlet.ServletException: Could not get RequestDispatcher for
                             </div>
                             <!--// 답변 목록 -->
 
-                            <!-- 답변 작성 -->
+                            <!-- 답변 작성 (ROLE_ADMIN 전용) -->
+                            <sec:authorize access="hasRole('ADMIN')">
                             <div class="description_section">
                                 <h3>답변 작성</h3>
-                                <div style="padding: 30px; background: #f8f9fa; border-radius: 10px;">
-                                    <textarea 
+                                <form action="<c:url value='/EgovPageLink.do?linkIndex=7'/>" method="post" onsubmit="return fn_egov_regist_answer(this);" style="padding: 30px; background: #f8f9fa; border-radius: 10px;">
+                                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+                                    <textarea id="answer_content" name="answer_content" title="답변 내용"
                                         style="width: 100%; min-height: 150px; padding: 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; line-height: 1.6; resize: vertical;" 
                                         placeholder="답변을 입력하세요..."></textarea>
                                     <div style="margin-top: 15px; text-align: right;">
-                                        <button style="padding: 12px 30px; background: #169bd5; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.3s;">답변 등록</button>
+                                        <button type="submit" style="padding: 12px 30px; background: #169bd5; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.3s;">답변 등록</button>
                                     </div>
-                                </div>
+                                </form>
                             </div>
+                            </sec:authorize>
                             <!--// 답변 작성 -->
 
                             <!-- 목록 버튼 -->
