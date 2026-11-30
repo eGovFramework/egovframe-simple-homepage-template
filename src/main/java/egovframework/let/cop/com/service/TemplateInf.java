@@ -69,7 +69,6 @@ public class TemplateInf implements Serializable {
     /**
      * frstRegisterId attribute 값을 설정한다.
      *
-     * @param frstRegisterId
      *            the frstRegisterId to set
      */
     public void setFrstRegisterId(String frstRegisterId) {
@@ -88,7 +87,6 @@ public class TemplateInf implements Serializable {
     /**
      * frstRegisterPnttm attribute 값을 설정한다.
      *
-     * @param frstRegisterPnttm
      *            the frstRegisterPnttm to set
      */
     public void setFrstRegisterPnttm(String frstRegisterPnttm) {
@@ -107,7 +105,6 @@ public class TemplateInf implements Serializable {
     /**
      * lastUpdusrId attribute 값을 설정한다.
      *
-     * @param lastUpdusrId
      *            the lastUpdusrId to set
      */
     public void setLastUpdusrId(String lastUpdusrId) {
@@ -126,7 +123,6 @@ public class TemplateInf implements Serializable {
     /**
      * lastUpdusrPnttm attribute 값을 설정한다.
      *
-     * @param lastUpdusrPnttm
      *            the lastUpdusrPnttm to set
      */
     public void setLastUpdusrPnttm(String lastUpdusrPnttm) {
@@ -145,7 +141,6 @@ public class TemplateInf implements Serializable {
     /**
      * tmplatCours attribute 값을 설정한다.
      *
-     * @param tmplatCours
      *            the tmplatCours to set
      */
     public void setTmplatCours(String tmplatCours) {
@@ -164,7 +159,6 @@ public class TemplateInf implements Serializable {
     /**
      * tmplatId attribute 값을 설정한다.
      *
-     * @param tmplatId
      *            the tmplatId to set
      */
     public void setTmplatId(String tmplatId) {
@@ -183,7 +177,6 @@ public class TemplateInf implements Serializable {
     /**
      * tmplatNm attribute 값을 설정한다.
      *
-     * @param tmplatNm
      *            the tmplatNm to set
      */
     public void setTmplatNm(String tmplatNm) {
@@ -202,7 +195,6 @@ public class TemplateInf implements Serializable {
     /**
      * tmplatSeCode attribute 값을 설정한다.
      *
-     * @param tmplatSeCode
      *            the tmplatSeCode to set
      */
     public void setTmplatSeCode(String tmplatSeCode) {
@@ -221,7 +213,6 @@ public class TemplateInf implements Serializable {
     /**
      * useAt attribute 값을 설정한다.
      *
-     * @param useAt
      *            the useAt to set
      */
     public void setUseAt(String useAt) {

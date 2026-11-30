@@ -7,7 +7,17 @@
 <%@ taglib prefix="egovc" uri="/WEB-INF/tlds/egovc.tld" %>
 <script type="text/javascript">
 	function fn_egov_downFile(atchFileId, fileSn){
-		fn_egov_post("<c:url value='/cmm/fms/FileDown.do'/>", {atchFileId: atchFileId, fileSn: fileSn}, "_blank");
+		// 새 창 대신 숨은 iframe 으로 받는다 : 팝업 차단의 영향을 받지 않고 빈 창이 남지 않는다.
+		var frameName = "egovFileDownFrame";
+		if (!document.getElementById(frameName)) {
+			var frame = document.createElement("iframe");
+			frame.id = frameName;
+			frame.name = frameName;
+			frame.title = "파일 다운로드";
+			frame.style.display = "none";
+			document.body.appendChild(frame);
+		}
+		fn_egov_post("<c:url value='/cmm/fms/FileDown.do'/>", {atchFileId: atchFileId, fileSn: fileSn}, frameName);
 	}
 
 	function fn_egov_deleteFile(atchFileId, fileSn, element) {

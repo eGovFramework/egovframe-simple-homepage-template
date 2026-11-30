@@ -30,9 +30,6 @@ class EgovIndvdlSchdulManageControllerTestRegistActorTest extends EgovTestAbstra
 
 	/**
 	 * 서버 검증에 걸려 등록 폼으로 되돌아갈 때 폼이 필요로 하는 목록이 모델에 남아 있어야 한다.
-	 *
-	 * @throws BaseRuntimeException
-	 * @throws Exception
 	 */
 	@Test
 	void test() throws BaseRuntimeException, Exception {

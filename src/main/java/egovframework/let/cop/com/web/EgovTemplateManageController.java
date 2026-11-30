@@ -58,10 +58,6 @@ public class EgovTemplateManageController {
 
     /**
      * 템플릿 목록을 조회한다.
-     *
-     * @param searchVO
-     * @param model
-     * @return
      */
     @RequireAdmin
     @RequestMapping(value = "/cop/com/selectTemplateInfs.do", method = {RequestMethod.GET, RequestMethod.POST})
@@ -102,10 +98,6 @@ public class EgovTemplateManageController {
 
     /**
      * 템플릿에 대한 상세정보를 조회한다.
-     *
-     * @param searchVO
-     * @param model
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/com/selectTemplateInf.do")
@@ -126,11 +118,6 @@ public class EgovTemplateManageController {
 
     /**
      * 템플릿 정보를 등록한다.
-     *
-     * @param searchVO
-     * @param tmplatInfo
-     * @param model
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/com/insertTemplateInf.do")
@@ -163,10 +150,6 @@ public class EgovTemplateManageController {
 
     /**
      * 템플릿 등록을 위한 등록페이지로 이동한다.
-     *
-     * @param searchVO
-     * @param model
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/com/addTemplateInf.do")
@@ -185,11 +168,6 @@ public class EgovTemplateManageController {
 
     /**
      * 템플릿 정보를 수정한다.
-     *
-     * @param searchVO
-     * @param tmplatInfo
-     * @param model
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/com/updateTemplateInf.do")
@@ -225,11 +203,6 @@ public class EgovTemplateManageController {
 
     /**
      * 템플릿 정보를 삭제한다.
-     *
-     * @param searchVO
-     * @param tmplatInfo
-     * @param model
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/bbs/deleteTemplateInf.do")
@@ -250,10 +223,6 @@ public class EgovTemplateManageController {
 
     /**
      * 팝업을 위한 템플릿 목록을 조회한다.
-     *
-     * @param searchVO
-     * @param model
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/com/selectTemplateInfsPop.do")
@@ -302,11 +271,6 @@ public class EgovTemplateManageController {
 
     /**
      * 팝업 페이지를 호출한다.
-     *
-     * @param userVO
-     * @param sessionVO
-     * @param model
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/com/openPopup.do")

@@ -24,6 +24,11 @@
 		<display-name>springMultipartFilter</display-name>
 		<filter-name>springMultipartFilter</filter-name>
 		<filter-class>org.springframework.web.multipart.support.MultipartFilter</filter-class>
+		<!-- 미지정 시 기본 이름(filterMultipartResolver)을 찾지 못해 기본 리졸버가 쓰이고 EgovMultipartResolver 의 확장자·개수 검증이 실행되지 않는다 -->
+		<init-param>
+			<param-name>multipartResolverBeanName</param-name>
+			<param-value>multipartResolver</param-value>
+		</init-param>
 	</filter>
 	<filter-mapping>
 		<filter-name>springMultipartFilter</filter-name>

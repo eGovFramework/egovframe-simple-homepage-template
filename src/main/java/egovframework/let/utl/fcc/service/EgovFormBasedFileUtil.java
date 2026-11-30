@@ -42,7 +42,6 @@ public class EgovFormBasedFileUtil {
 	/**
 	 * 오늘 날짜 문자열 취득.
 	 * ex) 20090101
-	 * @return
 	 */
 	public static String getTodayString() {
 		SimpleDateFormat format = new SimpleDateFormat("yyyyMMdd", Locale.getDefault());
@@ -52,7 +51,6 @@ public class EgovFormBasedFileUtil {
 
 	/**
 	 * 물리적 파일명 생성.
-	 * @return
 	 */
 	public static String getPhysicalFileName() {
 		return EgovFormBasedUUID.randomUUID().toString().replaceAll("-", "").toUpperCase();
@@ -61,7 +59,6 @@ public class EgovFormBasedFileUtil {
 	/**
 	 * 파일명 변환.
 	 * @param filename String
-	 * @return
 	 */
 	protected static String convert(String filename) {
 		return filename;
@@ -112,11 +109,6 @@ public class EgovFormBasedFileUtil {
 	/**
 	 * 파일을 Upload 처리한다. (삭제)
 	 * EgovFileUploadUtil.uploadFilesExt(확장자 확인) 대체
-	 *
-	 * @param request
-	 * @param where
-	 * @param maxFileSize
-	 * @return
 	 */
 	/*
 	public static List<EgovFormBasedFileVo> uploadFiles(HttpServletRequest request, String where, long maxFileSize) {
@@ -179,12 +171,6 @@ public class EgovFormBasedFileUtil {
 
 	/**
 	 * 파일을 Download 처리한다.
-	 *
-	 * @param response
-	 * @param where
-	 * @param serverSubPath
-	 * @param physicalName
-	 * @param original
 	 */
 	public static void downloadFile(HttpServletResponse response, String where, String serverSubPath, String physicalName, String original) {
 		String downFileName = where + SEPERATOR + serverSubPath + SEPERATOR + physicalName;
@@ -232,12 +218,6 @@ public class EgovFormBasedFileUtil {
 	 *
 	 * mimeType의 경우는 JSP 상에서 다음과 같이 얻을 수 있다.
 	 * getServletConfig().getServletContext().getMimeType(name);
-	 *
-	 * @param response
-	 * @param where
-	 * @param serverSubPath
-	 * @param physicalName
-	 * @param mimeType
 	 */
 	public static void viewFile(HttpServletResponse response, String where, String serverSubPath, String physicalName, String mimeTypeParam) {
 		String mimeType = mimeTypeParam;

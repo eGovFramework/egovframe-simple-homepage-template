@@ -72,10 +72,6 @@ public class EgovIndvdlSchdulManageController {
 
 	/**
 	 * 일정(일별) 목록을 조회한다.
-	 * @param searchVO
-	 * @param commandMap
-	 * @param indvdlSchdulManageVO
-	 * @param model
 	 * @return "cop/smt/sim/EgovIndvdlSchdulManageDailyList"
 	 */
 	@RequestMapping(value = "/cop/smt/sim/EgovIndvdlSchdulManageDailyList.do", method = {RequestMethod.GET, RequestMethod.POST})
@@ -142,10 +138,6 @@ public class EgovIndvdlSchdulManageController {
 
 	/**
 	 * 일정(주간별) 목록을 조회한다.
-	 * @param searchVO
-	 * @param commandMap
-	 * @param indvdlSchdulManageVO
-	 * @param model
 	 * @return "cop/smt/sim/EgovIndvdlSchdulManageWeekList"
 	 */
 	@RequestMapping(value = "/cop/smt/sim/EgovIndvdlSchdulManageWeekList.do", method = {RequestMethod.GET, RequestMethod.POST})
@@ -281,10 +273,6 @@ public class EgovIndvdlSchdulManageController {
 
 	/**
 	 * 일정(월별) 목록을 조회한다.
-	 * @param searchVO
-	 * @param commandMap
-	 * @param indvdlSchdulManageVO
-	 * @param model
 	 * @return "cop/smt/sim/EgovIndvdlSchdulManageMonthList"
 	 */
 	@RequestMapping(value = "/cop/smt/sim/EgovIndvdlSchdulManageMonthList.do", method = {RequestMethod.GET, RequestMethod.POST})
@@ -343,10 +331,6 @@ public class EgovIndvdlSchdulManageController {
 
 	/**
 	 * 일정 목록을 상세조회 조회한다.
-	 * @param searchVO
-	 * @param indvdlSchdulManageVO
-	 * @param commandMap
-	 * @param model
 	 * @return "cop/smt/sim/EgovIndvdlSchdulManageDetail"
 	 */
 	@PostMapping("/cop/smt/sim/EgovIndvdlSchdulManageDetail.do")
@@ -395,11 +379,6 @@ public class EgovIndvdlSchdulManageController {
 
 	/**
 	 * 일정 수정 폼
-	 * @param searchVO
-	 * @param commandMap
-	 * @param indvdlSchdulManageVO
-	 * @param bindingResult
-	 * @param model
 	 * @return "cop/smt/sim/EgovIndvdlSchdulManageModify"
 	 */
 	@PostMapping("/cop/smt/sim/EgovIndvdlSchdulManageModify.do")
@@ -467,12 +446,6 @@ public class EgovIndvdlSchdulManageController {
 
 	/**
 	 * 일정를 수정 처리 한다.
-	 * @param multiRequest
-	 * @param searchVO
-	 * @param commandMap
-	 * @param indvdlSchdulManageVO
-	 * @param bindingResult
-	 * @param model
 	 * @return "cop/smt/sim/EgovIndvdlSchdulManageModifyActor"
 	 */
 	@PostMapping("/cop/smt/sim/EgovIndvdlSchdulManageModifyActor.do")
@@ -573,11 +546,6 @@ public class EgovIndvdlSchdulManageController {
 
 	/**
 	 * 일정를 등록 폼
-	 * @param searchVO
-	 * @param commandMap
-	 * @param indvdlSchdulManageVO
-	 * @param bindingResult
-	 * @param model
 	 * @return "cop/smt/sim/EgovIndvdlSchdulManageRegist"
 	 */
 	@PostMapping("/cop/smt/sim/EgovIndvdlSchdulManageRegist.do")
@@ -627,12 +595,6 @@ public class EgovIndvdlSchdulManageController {
 
 	/**
 	 * 일정를 등록 처리 한다.
-	 * @param multiRequest
-	 * @param searchVO
-	 * @param commandMap
-	 * @param indvdlSchdulManageVO
-	 * @param bindingResult
-	 * @param model
 	 * @return "cop/smt/sim/EgovIndvdlSchdulManageRegistActor"
 	 */
 	@PostMapping("/cop/smt/sim/EgovIndvdlSchdulManageRegistActor.do")
@@ -777,8 +739,6 @@ public class EgovIndvdlSchdulManageController {
 
     /**
      * 운영자 권한을 확인한다.(로그인 여부를 확인한다.)
-     *
-     * @param boardMaster
      */
     protected boolean checkAuthority(ModelMap model) {
     	// 사용자권한 처리

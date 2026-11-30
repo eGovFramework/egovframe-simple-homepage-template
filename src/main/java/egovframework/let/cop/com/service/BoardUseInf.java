@@ -72,7 +72,6 @@ public class BoardUseInf implements Serializable {
     /**
      * bbsNm attribute 값을 설정한다.
      *
-     * @param bbsNm
      *            the bbsNm to set
      */
 	public void setBbsNm(String bbsNm) {
@@ -91,7 +90,6 @@ public class BoardUseInf implements Serializable {
     /**
      * bbsId attribute 값을 설정한다.
      *
-     * @param bbsId
      *            the bbsId to set
      */
     public void setBbsId(String bbsId) {
@@ -110,7 +108,6 @@ public class BoardUseInf implements Serializable {
     /**
      * trgetId attribute 값을 설정한다.
      *
-     * @param trgetId
      *            the trgetId to set
      */
     public void setTrgetId(String trgetId) {
@@ -129,7 +126,6 @@ public class BoardUseInf implements Serializable {
     /**
      * frstRegisterId attribute 값을 설정한다.
      *
-     * @param frstRegisterId
      *            the frstRegisterId to set
      */
     public void setFrstRegisterId(String frstRegisterId) {
@@ -148,7 +144,6 @@ public class BoardUseInf implements Serializable {
     /**
      * frstRegisterPnttm attribute 값을 설정한다.
      *
-     * @param frstRegisterPnttm
      *            the frstRegisterPnttm to set
      */
     public void setFrstRegisterPnttm(String frstRegisterPnttm) {
@@ -167,7 +162,6 @@ public class BoardUseInf implements Serializable {
     /**
      * lastUpdusrId attribute 값을 설정한다.
      *
-     * @param lastUpdusrId
      *            the lastUpdusrId to set
      */
     public void setLastUpdusrId(String lastUpdusrId) {
@@ -186,7 +180,6 @@ public class BoardUseInf implements Serializable {
     /**
      * lastUpdusrPnttm attribute 값을 설정한다.
      *
-     * @param lastUpdusrPnttm
      *            the lastUpdusrPnttm to set
      */
     public void setLastUpdusrPnttm(String lastUpdusrPnttm) {
@@ -205,7 +198,6 @@ public class BoardUseInf implements Serializable {
     /**
      * registSeCode attribute 값을 설정한다.
      *
-     * @param registSeCode
      *            the registSeCode to set
      */
     public void setRegistSeCode(String registSeCode) {
@@ -224,7 +216,6 @@ public class BoardUseInf implements Serializable {
     /**
      * useAt attribute 값을 설정한다.
      *
-     * @param useAt
      *            the useAt to set
      */
     public void setUseAt(String useAt) {

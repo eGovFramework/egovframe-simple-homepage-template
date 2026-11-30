@@ -24,8 +24,6 @@ public class EgovBasicLogger {
 	
 	/**
 	 * 기록이나 처리가 불필요한 경우 사용.
-	 * @param message
-	 * @param exception
 	 */
 	public static void ignore(String message, Exception exception) {
 		if (exception == null) {
@@ -37,8 +35,6 @@ public class EgovBasicLogger {
 	
 	/**
 	 * 기록이나 처리가 불필요한 경우 사용.
-	 * @param message
-	 * @param exception
 	 */
 	public static void ignore(String message) {
 		ignore(message, null);
@@ -46,8 +42,6 @@ public class EgovBasicLogger {
 	
 	/**
 	 * 디버그 정보를 기록하는 경우 사용.
-	 * @param message
-	 * @param exception
 	 */
 	public static void debug(String message, Exception exception) {
 		if (exception == null) {
@@ -59,8 +53,6 @@ public class EgovBasicLogger {
 	
 	/**
 	 * 디버그 정보를 기록하는 경우 사용.
-	 * @param message
-	 * @param exception
 	 */
 	public static void debug(String message) {
 		debug(message, null);
@@ -68,8 +60,6 @@ public class EgovBasicLogger {
 	
 	/**
 	 * 일반적이 정보를 기록하는 경우 사용.
-	 * @param message
-	 * @param exception
 	 */
 	public static void info(String message) {
 		infoLogger.log(INFO_INFO_LEVEL, message);

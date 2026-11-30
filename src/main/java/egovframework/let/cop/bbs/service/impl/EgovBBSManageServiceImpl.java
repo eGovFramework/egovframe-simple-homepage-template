@@ -180,9 +180,6 @@ public class EgovBBSManageServiceImpl extends EgovAbstractServiceImpl implements
 
     /**
      * 방명록에 대한 패스워드를 조회 한다.
-     *
-     * @param board
-     * @return
      */
     public String getPasswordInf(Board board) {
 	return bbsMngDAO.getPasswordInf(board);

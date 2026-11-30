@@ -24,8 +24,6 @@ public class BBSAttributeManageDAO extends EgovAbstractMapper {
 
 	/**
 	 * 등록된 게시판 속성정보를 삭제한다.
-	 *
-	 * @param BoardMaster
 	 */
 	public int deleteBBSMasterInf(BoardMaster boardMaster) {
 		return update("BBSAttributeManageDAO.deleteBBSMasterInf", boardMaster);
@@ -33,8 +31,6 @@ public class BBSAttributeManageDAO extends EgovAbstractMapper {
 
 	/**
 	 * 신규 게시판 속성정보를 등록한다.
-	 *
-	 * @param BoardMaster
 	 */
 	public int insertBBSMasterInf(BoardMaster boardMaster) {
 		return insert("BBSAttributeManageDAO.insertBBSMasterInf", boardMaster);
@@ -42,8 +38,6 @@ public class BBSAttributeManageDAO extends EgovAbstractMapper {
 
 	/**
 	 * 게시판 속성정보 한 건을 상세조회 한다.
-	 *
-	 * @param BoardMasterVO
 	 */
 	public BoardMasterVO selectBBSMasterInf(BoardMaster vo) {
 		return (BoardMasterVO) selectOne("BBSAttributeManageDAO.selectBBSMasterInf", vo);
@@ -51,8 +45,6 @@ public class BBSAttributeManageDAO extends EgovAbstractMapper {
 
 	/**
 	 * 게시판 속성정보 목록을 조회한다.
-	 *
-	 * @param BoardMasterVO
 	 */
 	public List<BoardMasterVO> selectBBSMasterInfs(BoardMasterVO vo) {
 		return selectList("BBSAttributeManageDAO.selectBBSMasterInfs", vo);
@@ -60,9 +52,6 @@ public class BBSAttributeManageDAO extends EgovAbstractMapper {
 
 	/**
 	 * 게시판 속성정보 목록 숫자를 조회한다
-	 *
-	 * @param vo
-	 * @return
 	 */
 	public int selectBBSMasterInfsCnt(BoardMasterVO vo) {
 		return (Integer) selectOne("BBSAttributeManageDAO.selectBBSMasterInfsCnt", vo);
@@ -70,8 +59,6 @@ public class BBSAttributeManageDAO extends EgovAbstractMapper {
 
 	/**
 	 * 게시판 속성정보를 수정한다.
-	 *
-	 * @param BoardMaster
 	 */
 	public int updateBBSMasterInf(BoardMaster boardMaster) {
 		return update("BBSAttributeManageDAO.updateBBSMasterInf", boardMaster);
@@ -79,8 +66,6 @@ public class BBSAttributeManageDAO extends EgovAbstractMapper {
 
 	/**
 	 * 템플릿의 유효여부를 점검한다.
-	 *
-	 * @param BoardMasterVO
 	 */
 	public boolean validateTemplate(BoardMasterVO vo) {
 		return true;
@@ -88,9 +73,6 @@ public class BBSAttributeManageDAO extends EgovAbstractMapper {
 
 	/**
 	 * 유효한 게시판 목록을 불러온다.
-	 *
-	 * @param vo
-	 * @return
 	 */
 	public List<BoardMasterVO> selectAllBBSMasteInf(BoardMasterVO vo) {
 		// 커뮤니티, 동호회의 게시판이 나오지 않도록 LETTNBBSUSE 테이블과 Join 필요
@@ -99,8 +81,6 @@ public class BBSAttributeManageDAO extends EgovAbstractMapper {
 
 	/**
 	 * 사용중인 게시판 속성정보 목록을 조회한다.
-	 *
-	 * @param BoardMasterVO
 	 */
 	public List<BoardMasterVO> selectBdMstrListByTrget(BoardMasterVO vo) {
 		return selectList("BBSAttributeManageDAO.selectBdMstrListByTrget", vo);
@@ -108,9 +88,6 @@ public class BBSAttributeManageDAO extends EgovAbstractMapper {
 
 	/**
 	 * 사용중인 게시판 속성정보 목록 숫자를 조회한다
-	 *
-	 * @param vo
-	 * @return
 	 */
 	public int selectBdMstrListCntByTrget(BoardMasterVO vo) {
 		return (Integer) selectOne("BBSAttributeManageDAO.selectBdMstrListCntByTrget", vo);
@@ -118,9 +95,6 @@ public class BBSAttributeManageDAO extends EgovAbstractMapper {
 
 	/**
 	 * 커뮤니티, 동호회등 게시판 사용등록이 된 게시판 목록 전체를 불러온다.
-	 *
-	 * @param vo
-	 * @return
 	 */
 	public List<BoardMasterVO> selectAllBdMstrByTrget(BoardMasterVO vo) {
 		return selectList("BBSAttributeManageDAO.selectAllBdMstrByTrget", vo);
@@ -128,8 +102,6 @@ public class BBSAttributeManageDAO extends EgovAbstractMapper {
 
 	/**
 	 * 사용 중이지 않은 게시판 속성정보 목록을 조회한다.
-	 *
-	 * @param BoardMasterVO
 	 */
 	public List<BoardMasterVO> selectNotUsedBdMstrList(BoardMasterVO vo) {
 		return selectList("BBSAttributeManageDAO.selectNotUsedBdMstrList", vo);
@@ -137,9 +109,6 @@ public class BBSAttributeManageDAO extends EgovAbstractMapper {
 
 	/**
 	 * 사용 중이지 않은 게시판 속성정보 목록 숫자를 조회한다
-	 *
-	 * @param vo
-	 * @return
 	 */
 	public int selectNotUsedBdMstrListCnt(BoardMasterVO vo) {
 		return (Integer) selectOne("BBSAttributeManageDAO.selectNotUsedBdMstrListCnt", vo);

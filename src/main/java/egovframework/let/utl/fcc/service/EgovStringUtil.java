@@ -464,7 +464,6 @@ public class EgovStringUtil {
     /**
      * Html 코드가 들어간 문서를 표시할때 태그에 손상없이 보이기 위한 메서드
      *
-     * @param strString
      * @return HTML 태그를 치환한 문자열
      */
 	public static String checkHtmlView(String strString) {
@@ -714,12 +713,9 @@ public class EgovStringUtil {
     /**
      * 문자열 A에서 Z사이의 랜덤 문자열을 구하는 기능을 제공 시작문자열과 종료문자열 사이의 랜덤 문자열을 구하는 기능
      *
-     * @param startChr
      *            - 첫 문자
-     * @param endChr
      *            - 마지막문자
      * @return 랜덤문자
-     * @exception MyException
      */
 	public static String getRandomStr(char startChr, char endChr) {
 
@@ -756,14 +752,10 @@ public class EgovStringUtil {
      * String temp = new String(문자열.getBytes("8859_1"),"KSC5601"); => UTF-8 에서
      * EUC-KR
      *
-     * @param srcString
      *            - 문자열
-     * @param srcCharsetNm
      *            - 원래 CharsetNm
-     * @param charsetNm
      *            - CharsetNm
      * @return 인(디)코딩 문자열
-     * @exception MyException
      */
     public static String getEncdDcd(String srcString, String srcCharsetNm, String cnvrCharsetNm) {
 
@@ -829,7 +821,6 @@ public class EgovStringUtil {
      *
      * @param
      * @return Timestamp 값
-     * @exception MyException
      */
     public static String getTimeStamp() {
 
@@ -849,9 +840,7 @@ public class EgovStringUtil {
     /**
      * html의 특수문자를 표현하기 위해
      *
-     * @param srcString
      * @return String
-     * @exception Exception
      */
     public static String getHtmlStrCnvr(String srcString) {
 

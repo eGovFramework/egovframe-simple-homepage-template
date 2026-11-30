@@ -23,9 +23,6 @@ public class CmmUseDAO extends EgovComAbstractDAO {
 
     /**
      * 주어진 조건에 따른 공통코드를 불러온다.
-     *
-     * @param vo
-     * @return
      */
 	public List<CmmnDetailCode> selectCmmCodeDetail(ComDefaultCodeVO vo) {
 		return selectList("CmmUseDAO.selectCmmCodeDetail", vo);
@@ -33,9 +30,6 @@ public class CmmUseDAO extends EgovComAbstractDAO {
 
     /**
      * 공통코드로 사용할 조직정보를 를 불러온다.
-     *
-     * @param vo
-     * @return
      */
     public List<CmmnDetailCode> selectOgrnztIdDetail(ComDefaultCodeVO vo) {
     	return selectList("CmmUseDAO.selectOgrnztIdDetail", vo);
@@ -43,9 +37,6 @@ public class CmmUseDAO extends EgovComAbstractDAO {
 
     /**
      * 공통코드로 사용할그룹정보를 를 불러온다.
-     *
-     * @param vo
-     * @return
      */
     public List<CmmnDetailCode> selectGroupIdDetail(ComDefaultCodeVO vo) {
     	return selectList("CmmUseDAO.selectGroupIdDetail", vo);

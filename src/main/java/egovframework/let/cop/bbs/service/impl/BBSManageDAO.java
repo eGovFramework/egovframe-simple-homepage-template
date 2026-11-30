@@ -24,8 +24,6 @@ public class BBSManageDAO extends EgovAbstractMapper {
 
     /**
      * 게시판에 게시물을 등록 한다.
-     *
-     * @param board
      */
     public int insertBoardArticle(Board board) {
     	long nttId = (Long)selectOne("BBSManageDAO.selectMaxNttId");
@@ -36,8 +34,6 @@ public class BBSManageDAO extends EgovAbstractMapper {
 
     /**
      * 게시판에 답변 게시물을 등록 한다.
-     *
-     * @param board
      */
     public long replyBoardArticle(Board board) {
 		long nttId = (Long)selectOne("BBSManageDAO.selectMaxNttId");
@@ -59,9 +55,6 @@ public class BBSManageDAO extends EgovAbstractMapper {
 
     /**
      * 게시물 한 건에 대하여 상세 내용을 조회 한다.
-     *
-     * @param boardVO
-     * @return
      */
     public BoardVO selectBoardArticle(BoardVO boardVO) {
     	return (BoardVO)selectOne("BBSManageDAO.selectBoardArticle", boardVO);
@@ -69,9 +62,6 @@ public class BBSManageDAO extends EgovAbstractMapper {
 
     /**
      * 조건에 맞는 게시물 목록을 조회 한다.
-     *
-     * @param boardVO
-     * @return
      */
     public List<BoardVO> selectBoardArticleList(BoardVO boardVO) {
     	return selectList("BBSManageDAO.selectBoardArticleList", boardVO);
@@ -79,9 +69,6 @@ public class BBSManageDAO extends EgovAbstractMapper {
 
     /**
      * 조건에 맞는 게시물 목록에 대한 전체 건수를 조회 한다.
-     *
-     * @param boardVO
-     * @return
      */
     public int selectBoardArticleListCnt(BoardVO boardVO) {
     	return (Integer)selectOne("BBSManageDAO.selectBoardArticleListCnt", boardVO);
@@ -89,8 +76,6 @@ public class BBSManageDAO extends EgovAbstractMapper {
 
     /**
      * 게시물 한 건의 내용을 수정 한다.
-     *
-     * @param board
      */
     public int updateBoardArticle(Board board) {
     	return update("BBSManageDAO.updateBoardArticle", board);
@@ -98,8 +83,6 @@ public class BBSManageDAO extends EgovAbstractMapper {
 
     /**
      * 게시물 한 건을 삭제 한다.
-     *
-     * @param board
      */
     public int deleteBoardArticle(Board board) {
     	return update("BBSManageDAO.deleteBoardArticle", board);
@@ -107,8 +90,6 @@ public class BBSManageDAO extends EgovAbstractMapper {
 
     /**
      * 게시물에 대한 조회 건수를 수정 한다.
-     *
-     * @param board
      */
     public int updateInqireCo(BoardVO boardVO) {
     	return update("BBSManageDAO.updateInqireCo", boardVO);
@@ -116,9 +97,6 @@ public class BBSManageDAO extends EgovAbstractMapper {
 
     /**
      * 게시물에 대한 현재 조회 건수를 조회 한다.
-     *
-     * @param boardVO
-     * @return
      */
     public int selectMaxInqireCo(BoardVO boardVO) {
     	return (Integer)selectOne("BBSManageDAO.selectMaxInqireCo", boardVO);
@@ -126,9 +104,6 @@ public class BBSManageDAO extends EgovAbstractMapper {
 
     /**
      * 게시판에 대한 목록을 정렬 순서로 조회 한다.
-     *
-     * @param boardVO
-     * @return
      */
     public List<BoardVO> selectNoticeListForSort(Board board) {
     	return selectList("BBSManageDAO.selectNoticeListForSort", board);
@@ -136,8 +111,6 @@ public class BBSManageDAO extends EgovAbstractMapper {
 
     /**
      * 게사판에 대한 정렬 순서를 수정 한다.
-     *
-     * @param sortList
      */
     public void updateSortOrder(List<BoardVO> sortList) {
     	BoardVO vo;
@@ -150,9 +123,6 @@ public class BBSManageDAO extends EgovAbstractMapper {
 
     /**
      * 게시판에 대한 현재 게시물 번호의 최대값을 구한다.
-     *
-     * @param boardVO
-     * @return
      */
     public long selectNoticeItemForSort(Board board) {
     	return (Long)selectOne("BBSManageDAO.selectNoticeItemForSort", board);
@@ -160,9 +130,6 @@ public class BBSManageDAO extends EgovAbstractMapper {
 
     /**
      * 방명록에 대한 목록을 조회 한다.
-     *
-     * @param boardVO
-     * @return
      */
     public List<BoardVO> selectGuestList(BoardVO boardVO) {
     	return selectList("BBSManageDAO.selectGuestList", boardVO);
@@ -170,9 +137,6 @@ public class BBSManageDAO extends EgovAbstractMapper {
 
     /**
      * 방명록에 대한 목록 건수를 조회 한다.
-     *
-     * @param boardVO
-     * @return
      */
     public int selectGuestListCnt(BoardVO boardVO) {
     	return (Integer)selectOne("BBSManageDAO.selectGuestListCnt", boardVO);
@@ -180,8 +144,6 @@ public class BBSManageDAO extends EgovAbstractMapper {
 
     /**
      * 방명록 내용을 삭제 한다.
-     *
-     * @param boardVO
      */
     public int deleteGuestList(BoardVO boardVO) {
     	return update("BBSManageDAO.deleteGuestList", boardVO);
@@ -189,9 +151,6 @@ public class BBSManageDAO extends EgovAbstractMapper {
 
     /**
      * 방명록에 대한 패스워드를 조회 한다.
-     *
-     * @param board
-     * @return
      */
     public String getPasswordInf(Board board) {
     	return (String)selectOne("BBSManageDAO.getPasswordInf", board);

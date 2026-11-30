@@ -37,9 +37,6 @@ public class EgovMainController {
 
 	/**
 	 * 메인 페이지에서 각 업무 화면으로 연계하는 기능을 제공한다.
-	 *
-	 * @param request
-	 * @param commandMap
 	 */
 	@RequestMapping(value = "/cmm/forwardPage.do", method = {RequestMethod.GET, RequestMethod.POST})
 	public String forwardPageWithMenuNo(HttpServletRequest request, @RequestParam Map<String, Object> commandMap) {
@@ -49,9 +46,6 @@ public class EgovMainController {
 	/**
 	 * 템플릿 메인 페이지 조회
 	 * @return 메인페이지 정보 Map [key : 항목명]
-	 *
-	 * @param request
-	 * @param model
 	 */
 	@RequestMapping(value = "/cmm/main/mainPage.do", method = {RequestMethod.GET, RequestMethod.POST})
 	public String getMgtMainPage(HttpServletRequest request, ModelMap model) {

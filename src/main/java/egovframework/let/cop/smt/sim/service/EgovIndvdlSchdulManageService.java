@@ -76,8 +76,6 @@ public interface EgovIndvdlSchdulManageService {
 	 * 일정 목록을 Map(map)형식으로 조회한다.
 	 * @param Map(map) - 조회할 정보가 담긴 Map
 	 * @return List
-	 *
-	 * @param map
 	 */
 	public List<?> selectIndvdlSchdulManageRetrieve(Map<?, ?> map);
 
