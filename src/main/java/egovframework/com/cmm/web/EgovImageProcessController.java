@@ -60,12 +60,6 @@ public class EgovImageProcessController extends HttpServlet {
 
 	/**
 	 * 첨부된 이미지에 대한 미리보기 기능을 제공한다.
-	 *
-	 * @param atchFileId
-	 * @param fileSn
-	 * @param sessionVO
-	 * @param model
-	 * @param response
 	 */
 	@GetMapping("/cmm/fms/getImage.do")
 	public void getImageInf(SessionVO sessionVO, ModelMap model, @RequestParam Map<String, Object> commandMap, HttpServletRequest request, HttpServletResponse response) {

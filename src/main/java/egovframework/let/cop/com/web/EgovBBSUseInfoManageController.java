@@ -50,13 +50,6 @@ public class EgovBBSUseInfoManageController {
 
     /**
      * 게시판 사용 정보를 삭제한다.
-     *
-     * @param bdUseVO
-     * @param bdUseInf
-     * @param sessionVO
-     * @param status
-     * @param model
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/com/deleteBBSUseInf.do")
@@ -74,11 +67,6 @@ public class EgovBBSUseInfoManageController {
 
     /**
      * 게사판 사용정보 등록을 위한 등록페이지로 이동한다.
-     *
-     * @param bdUseVO
-     * @param sessionVO
-     * @param model
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/com/addBBSUseInf.do")
@@ -89,13 +77,6 @@ public class EgovBBSUseInfoManageController {
 
     /**
      * 게시판 사용정보를 등록한다.
-     *
-     * @param bdUseVO
-     * @param bdUseInf
-     * @param sessionVO
-     * @param status
-     * @param model
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/com/insertBBSUseInf.do")
@@ -134,11 +115,6 @@ public class EgovBBSUseInfoManageController {
 
     /**
      * 게시판 사용정보 목록을 조회한다.
-     *
-     * @param bdUseVO
-     * @param sessionVO
-     * @param model
-     * @return
      */
     @RequireAdmin
     @RequestMapping(value = "/cop/com/selectBBSUseInfs.do", method = {RequestMethod.GET, RequestMethod.POST})
@@ -179,13 +155,6 @@ public class EgovBBSUseInfoManageController {
 
     /**
      * 게시판 사용정보를 수정한다.
-     *
-     * @param bdUseVO
-     * @param bdUseInf
-     * @param sessionVO
-     * @param status
-     * @param model
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/com/updateBBSUseInf.do")
@@ -203,11 +172,6 @@ public class EgovBBSUseInfoManageController {
 
     /**
      * 게시판 사용정보에 대한 상세정보를 조회한다.
-     *
-     * @param bdUseVO
-     * @param sessionVO
-     * @param model
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/com/selectBBSUseInf.do")

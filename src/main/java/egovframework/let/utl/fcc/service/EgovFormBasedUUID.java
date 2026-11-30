@@ -130,9 +130,6 @@ public class EgovFormBasedUUID implements Serializable {
      * <tt>mostSigBits</tt> is used for the most significant 64 bits of the
      * <tt>UUID</tt> and <tt>leastSigBits</tt> becomes the least significant
      * 64 bits of the <tt>UUID</tt>.
-     *
-     * @param mostSigBits
-     * @param leastSigBits
      */
     public EgovFormBasedUUID(long mostSigBits, long leastSigBits) {
         this.mostSigBits = mostSigBits;
@@ -167,7 +164,6 @@ public class EgovFormBasedUUID implements Serializable {
      * Static factory to retrieve a type 3 (name based) <tt>UUID</tt> based on
      * the specified byte array.
      *
-     * @param name
      *            a byte array to be used to construct a <tt>UUID</tt>.
      * @return a <tt>UUID</tt> generated from the specified array.
      */
@@ -210,10 +206,8 @@ public class EgovFormBasedUUID implements Serializable {
      * Creates a <tt>UUID</tt> from the string standard representation as
      * described in the {@link #toString} method.
      *
-     * @param name
      *            a string that specifies a <tt>UUID</tt>.
      * @return a <tt>UUID</tt> with the specified value.
-     * @throws IllegalArgumentException
      *             if name does not conform to the string representation as
      *             described in {@link #toString}.
      */
@@ -322,7 +316,6 @@ public class EgovFormBasedUUID implements Serializable {
      * version type 1. If this <tt>UUID</tt> is not a time-based UUID then
      * this method throws UnsupportedOperationException.
      *
-     * @throws UnsupportedOperationException
      *             if this UUID is not a version 1 UUID.
      */
     public long timestamp() {
@@ -353,7 +346,6 @@ public class EgovFormBasedUUID implements Serializable {
      * method throws UnsupportedOperationException.
      *
      * @return the clock sequence of this <tt>UUID</tt>.
-     * @throws UnsupportedOperationException
      *             if this UUID is not a version 1 UUID.
      */
     public int clockSequence() {
@@ -380,7 +372,6 @@ public class EgovFormBasedUUID implements Serializable {
      * UnsupportedOperationException.
      *
      * @return the node value of this <tt>UUID</tt>.
-     * @throws UnsupportedOperationException
      *             if this UUID is not a version 1 UUID.
      */
     public long node() {
@@ -455,7 +446,6 @@ public class EgovFormBasedUUID implements Serializable {
      * object, has the same variant, and contains the same value, bit for bit,
      * as this <tt>UUID</tt>.
      *
-     * @param obj
      *            the object to compare with.
      * @return <code>true</code> if the objects are the same;
      *         <code>false</code> otherwise.
@@ -483,7 +473,6 @@ public class EgovFormBasedUUID implements Serializable {
      * The first of two UUIDs follows the second if the most significant field
      * in which the UUIDs differ is greater for the first UUID.
      *
-     * @param val
      *            <tt>UUID</tt> to which this <tt>UUID</tt> is to be
      *            compared.
      * @return -1, 0 or 1 as this <tt>UUID</tt> is less than, equal to, or

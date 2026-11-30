@@ -17,96 +17,82 @@ public interface EgovCalRestdeManageService {
 
 	/**
 	 * 일반달력 팝업 정보를 조회한다.
-	 * @param restde
 	 * @return List(일반달력 팝업 날짜정보)
 	 */
 	List<?> selectNormalRestdePopup(Restde restde);
 
 	/**
 	 * 행정달력 팝업 정보를 조회한다.
-	 * @param restde
 	 * @return List(행정달력 팝업 날짜정보)
 	 */
 	List<?> selectAdministRestdePopup(Restde restde);
 
 	/**
 	 * 일반달력 일간 정보를 조회한다.
-	 * @param restde
 	 * @return List(일반달력 일간 날짜정보)
 	 */
 	List<?> selectNormalDayCal(Restde restde);
 
 	/**
 	 * 일반달력 일간 휴일을 조회한다.
-	 * @param restde
 	 * @return List(일반달력 일간 휴일정보)
 	 */
 	List<?> selectNormalDayRestde(Restde restde);
 
 	/**
 	 * 일반달력 월간 휴일을 조회한다.
-	 * @param restde
 	 * @return List(일반달력 월간 휴일정보)
 	 */
 	List<?> selectNormalMonthRestde(Restde restde);
 
 	/**
 	 * 행정달력 일간 정보를 조회한다.
-	 * @param restde
 	 * @return List(행정달력 일간 날짜정보)
 	 */
 	List<?> selectAdministDayCal(Restde restde);
 
 	/**
 	 * 행정달력 일간 휴일을 조회한다.
-	 * @param restde
 	 * @return List(행정달력 일간 휴일정보)
 	 */
 	List<?> selectAdministDayRestde(Restde restde);
 
 	/**
 	 * 행정달력 월간 휴일을 조회한다.
-	 * @param restde
 	 * @return List(행정달력 월간 휴일정보)
 	 */
 	List<?> selectAdministMonthRestde(Restde restde);
 
 	/**
 	 * 휴일을 삭제한다.
-	 * @param restde
 	 */
 	int deleteRestde(Restde restde);
 
 	/**
 	 * 휴일을 등록한다.
-	 * @param restde
 	 */
 	int insertRestde(Restde restde);
 
 	/**
 	 * 휴일 상세항목을 조회한다.
-	 * @param restde
 	 * @return Restde(휴일)
 	 */
 	Restde selectRestdeDetail(Restde restde);
 
 	/**
 	 * 휴일 목록을 조회한다.
-	 * @param searchVO
 	 * @return List(휴일 목록)
 	 */
 	List<?> selectRestdeList(RestdeVO searchVO);
 
     /**
      * 휴일 총 갯수를 조회한다.
-     * @param searchVO
      * @return int(휴일 총 갯수)
      */
     int selectRestdeListTotCnt(RestdeVO searchVO);
 
 	/**
 	 * 휴일을 수정한다.
-	 * @param restde
 	 */
 	int updateRestde(Restde restde);
 

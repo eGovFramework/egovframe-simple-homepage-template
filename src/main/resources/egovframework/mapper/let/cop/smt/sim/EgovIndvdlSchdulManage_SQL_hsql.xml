@@ -208,10 +208,6 @@
 	</select>
 
 	
-	<!-- 개인일정정보::삭제  -->
-	<delete id="deleteDiaryManage">
-			DELETE FROM LETTNDIARYINFO WHERE SCHDUL_ID = #{schdulId};
-	</delete>
 	<delete id="deleteIndvdlSchdulManage">
 		
 			DELETE FROM LETTNSCHDULINFO WHERE SCHDUL_ID = #{schdulId}; 

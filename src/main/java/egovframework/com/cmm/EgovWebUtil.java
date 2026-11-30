@@ -82,7 +82,6 @@ public class EgovWebUtil {
 	 *
 	 * @param value 파일명
 	 * @param basePath 기본 경로
-	 * @return
 	 */
 	public static String filePathBlackList(String value, String basePath) {
 		if ( basePath == null || "".equals(basePath) )
@@ -94,9 +93,6 @@ public class EgovWebUtil {
 	
 	/**
 	 * 행안부 보안취약점 점검 조치 방안.
-	 *
-	 * @param value
-	 * @return
 	 */
 	public static String filePathReplaceAll(String value) {
 		String returnValue = value;

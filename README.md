@@ -304,6 +304,8 @@ INSERT INTO LETTNAUTHORROLERELATE(AUTHOR_CODE,ROLE_CODE) VALUES ('ROLE_USER','sh
 | `<a href="/x.do?a=1" data-egov-post>` | 링크 클릭을 POST 로 전송 |
 
 - 첨부파일 삭제는 화면 재조회 없이 비동기로 처리하고 목록에서 해당 파일만 제거합니다.
+- 첨부파일 다운로드는 새 창 대신 숨은 iframe(`egovFileDownFrame`)으로 POST 전송합니다(팝업 차단의 영향을 받지 않음).
+- 업로드는 `EgovMultipartResolver` 가 확장자 화이트리스트(`Globals.fileUpload.Extensions`)와 파일 개수(`Globals.fileUpload.maxFileCount`, 10)를 검증합니다.
 - 새 컨트롤러 메소드는 `@PostMapping` 을 기본으로 하고, 메뉴로 등록하는 목록 화면만 `@RequestMapping(method = {GET, POST})` 로 선언합니다.
 
 ### 비밀번호(BCrypt) 생성
@@ -348,7 +350,7 @@ JAVA_OPTS="-DGlobals.Password=**** -DGlobals.File.algorithmKey=****"
 mvn test
 ```
 
-`src/test` 에는 아래 테스트가 있습니다(96건).
+`src/test` 에는 아래 테스트가 있습니다(108건).
 
 | 구분 | 테스트 |
 | :--- | :--- |
@@ -357,6 +359,7 @@ mvn test
 | 보안 | `EgovSecurityConfigTest` : 설정 파일 · DB URL 규칙 적재, BCrypt 로그인, 권한 계층, CSRF |
 | 권한 | `EgovMenuAuthorizationTest` : 메뉴별 접근권한, 작성자 확인 / `EgovFileDeleteAuthorizationTest` : 첨부파일 삭제 권한 |
 | 요청 방식 | `EgovRequestMethodTest` : 메뉴 GET 허용, 그 외 화면 GET 거부(405) · POST 허용 |
+| 멀티파트 | `MultipartResolverWiringTest` : `MultipartFilter` 가 찾는 리졸버 빈 선언 확인 |
 | 컨트롤러 | 게시판 · 일정 컨트롤러 단위 테스트 |
 
 MockMvc 테스트는 `EgovTestAbstractSpringMvc` 의 `admin()`, `loginUser(...)` 와 `csrf()` 로 인증·CSRF 를 지정하며, 메뉴가 아닌 화면은 `post(...)` 로 요청합니다.

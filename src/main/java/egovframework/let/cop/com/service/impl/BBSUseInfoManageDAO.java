@@ -24,8 +24,6 @@ public class BBSUseInfoManageDAO extends EgovAbstractMapper {
 
     /**
      * 게시판 사용 정보를 삭제한다.
-     *
-     * @param bdUseInf
      */
     public int deleteBBSUseInf(BoardUseInf bdUseInf) {
     	return update("BBSUseInfoManageDAO.deleteBBSUseInf", bdUseInf);
@@ -33,8 +31,6 @@ public class BBSUseInfoManageDAO extends EgovAbstractMapper {
 
     /**
      * 커뮤니티에 사용되는 게시판 사용정보 목록을 조회한다.
-     *
-     * @param bdUseInf
      */
     public List<BoardUseInf> selectBBSUseInfByCmmnty(BoardUseInfVO bdUseVO) {
     	return selectList("BBSUseInfoManageDAO.selectBBSUseInfByCmmnty", bdUseVO);
@@ -42,8 +38,6 @@ public class BBSUseInfoManageDAO extends EgovAbstractMapper {
 
     /**
      * 동호회에 사용되는 게시판 사용정보 목록을 조회한다.
-     *
-     * @param bdUseInf
      */
     public List<BoardUseInf> selectBBSUseInfByClub(BoardUseInfVO bdUseVO) {
     	return selectList("BBSUseInfoManageDAO.selectBBSUseInfByClub", bdUseVO);
@@ -51,8 +45,6 @@ public class BBSUseInfoManageDAO extends EgovAbstractMapper {
 
     /**
      * 커뮤니티에 사용되는 모든 게시판 사용정보를 삭제한다.
-     *
-     * @param bdUseInf
      */
     public int deleteAllBBSUseInfByCmmnty(BoardUseInfVO bdUseVO) {
     	return update("BBSUseInfoManageDAO.deleteAllBBSUseInfByCmmnty", bdUseVO);
@@ -60,8 +52,6 @@ public class BBSUseInfoManageDAO extends EgovAbstractMapper {
 
     /**
      * 동호회에 사용되는 모든 게시판 사용정보를 삭제한다.
-     *
-     * @param bdUseInf
      */
     public int deleteAllBBSUseInfByClub(BoardUseInfVO bdUseVO) {
     	return update("BBSUseInfoManageDAO.deleteAllBBSUseInfByClub", bdUseVO);
@@ -69,8 +59,6 @@ public class BBSUseInfoManageDAO extends EgovAbstractMapper {
 
     /**
      * 게시판 사용정보를 등록한다.
-     *
-     * @param bdUseInf
      */
     public int insertBBSUseInf(BoardUseInf bdUseInf) {
     	return insert("BBSUseInfoManageDAO.insertBBSUseInf", bdUseInf);
@@ -78,28 +66,17 @@ public class BBSUseInfoManageDAO extends EgovAbstractMapper {
 
     /**
      * 게시판 사용정보 목록을 조회한다.
-     *
-     * @param bdUseVO
-     * @return
      */
     public List<BoardUseInfVO> selectBBSUseInfs(BoardUseInfVO bdUseVO) {
     	return selectList("BBSUseInfoManageDAO.selectBBSUseInfs", bdUseVO);
     }
 
-    /**
-     *
-     * @param bdUseVO
-     * @return
-     */
     public int selectBBSUseInfsCnt(BoardUseInfVO bdUseVO) {
     	return (Integer)selectOne("BBSUseInfoManageDAO.selectBBSUseInfsCnt", bdUseVO);
     }
 
     /**
      * 게시판 사용정보에 대한 상세정보를 조회한다.
-     *
-     * @param bdUseVO
-     * @return
      */
     public BoardUseInfVO selectBBSUseInf(BoardUseInfVO bdUseVO) {
     	return (BoardUseInfVO)selectOne("BBSUseInfoManageDAO.selectBBSUseInf", bdUseVO);
@@ -107,8 +84,6 @@ public class BBSUseInfoManageDAO extends EgovAbstractMapper {
 
     /**
      * 게시판 사용정보를 수정한다.
-     *
-     * @param bdUseInf
      */
     public int updateBBSUseInf(BoardUseInf bdUseInf) {
     	return update("BBSUseInfoManageDAO.updateBBSUseInf", bdUseInf);
@@ -116,8 +91,6 @@ public class BBSUseInfoManageDAO extends EgovAbstractMapper {
 
     /**
      * 게시판에 대한 사용정보를 삭제한다.
-     *
-     * @param bdUseInf
      */
     public int deleteBBSUseInfByBoardId(BoardUseInf bdUseInf) {
     	return update("BBSUseInfoManageDAO.deleteBBSUseInfByBoardId", bdUseInf);

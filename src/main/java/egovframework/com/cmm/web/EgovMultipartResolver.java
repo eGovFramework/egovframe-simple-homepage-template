@@ -61,8 +61,6 @@ public class EgovMultipartResolver extends CommonsMultipartResolver {
 
 	/**
 	 * 첨부파일 처리를 위한 multipart resolver를 생성한다.
-	 *
-	 * @param servletContext
 	 */
 	public EgovMultipartResolver(ServletContext servletContext) {
 		super(servletContext);

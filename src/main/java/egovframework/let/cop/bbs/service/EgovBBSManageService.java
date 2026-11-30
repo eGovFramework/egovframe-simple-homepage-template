@@ -17,62 +17,41 @@ public interface EgovBBSManageService {
 
 	/**
 	 * 게시물 한 건을 삭제 한다.
-	 * 
-	 * @param Board
 	 */
 	public void deleteBoardArticle(Board Board);
 
 	/**
 	 * 방명록 내용을 삭제 한다.
-	 * 
-	 * @param boardVO
 	 */
 	public int deleteGuestList(BoardVO boardVO);
 
 	/**
 	 * 방명록에 대한 패스워드를 조회 한다.
-	 * @return
-	 * 
-	 * @param Board
 	 */
 	public String getPasswordInf(Board Board);
 
 	/**
 	 * 게시판에 게시물 또는 답변 게시물을 등록 한다.
-	 * 
-	 * @param Board
 	 */
 	public void insertBoardArticle(Board Board);
 
 	/**
 	 * 게시물 대하여 상세 내용을 조회 한다.
-	 * @return
-	 * 
-	 * @param boardVO
 	 */
 	public BoardVO selectBoardArticle(BoardVO boardVO);
 
 	/**
 	 * 조건에 맞는 게시물 목록을 조회 한다.
-	 * @return
-	 * 
-	 * @param boardVO
-	 * @param attrbFlag
 	 */
 	public Map<String, Object> selectBoardArticles(BoardVO boardVO, String attrbFlag);
 
 	/**
 	 * 방명록에 대한 목록을 조회 한다.
-	 * @return
-	 * 
-	 * @param boardVO
 	 */
 	public Map<String, Object> selectGuestList(BoardVO boardVO);
 
 	/**
 	 * 게시물 한 건의 내용을 수정 한다.
-	 * 
-	 * @param Board
 	 */
 	public int updateBoardArticle(Board Board);
 

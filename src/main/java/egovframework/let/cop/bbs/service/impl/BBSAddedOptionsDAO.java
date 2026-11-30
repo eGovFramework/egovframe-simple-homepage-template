@@ -21,8 +21,6 @@ public class BBSAddedOptionsDAO extends EgovAbstractMapper {
 
     /**
      * 신규 게시판 추가기능 정보를 등록한다.
-     * 
-     * @param BoardMaster
      */
     public int insertAddedOptionsInf(BoardMaster boardMaster) {
 	return insert("BBSAddedOptionsDAO.insertAddedOptionsInf", boardMaster);
@@ -30,8 +28,6 @@ public class BBSAddedOptionsDAO extends EgovAbstractMapper {
     
     /**
      * 게시판 추가기능 정보 한 건을 상세조회 한다.
-     * 
-     * @param BoardMasterVO
      */
     public BoardMasterVO selectAddedOptionsInf(BoardMaster vo) {
 	return (BoardMasterVO)selectOne("BBSAddedOptionsDAO.selectAddedOptionsInf", vo);
@@ -39,8 +35,6 @@ public class BBSAddedOptionsDAO extends EgovAbstractMapper {
     
     /**
      * 게시판 추가기능 정보를 수정한다.
-     * 
-     * @param BoardMaster
      */
     public int updateAddedOptionsInf(BoardMaster boardMaster) {
 	return update("BBSAddedOptionsDAO.updateAddedOptionsInf", boardMaster);

@@ -55,10 +55,6 @@ public class EgovBBSAttributeManageController {
 
 	/**
      * 신규 게시판 마스터 등록을 위한 등록페이지로 이동한다.
-     *
-     * @param boardMasterVO
-     * @param model
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/bbs/addBBSMaster.do")
@@ -86,10 +82,6 @@ public class EgovBBSAttributeManageController {
 
     /**
      * 신규 게시판 마스터 정보를 등록한다.
-     *
-     * @param boardMasterVO
-     * @param boardMaster
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/bbs/insertBBSMasterInf.do")
@@ -138,10 +130,6 @@ public class EgovBBSAttributeManageController {
 
     /**
      * 게시판 마스터 목록을 조회한다.
-     *
-     * @param boardMasterVO
-     * @param model
-     * @return
      */
     @RequireAdmin
     @RequestMapping(value = "/cop/bbs/SelectBBSMasterInfs.do", method = {RequestMethod.GET, RequestMethod.POST})
@@ -182,10 +170,6 @@ public class EgovBBSAttributeManageController {
 
     /**
      * 게시판 마스터 상세내용을 조회한다.
-     *
-     * @param boardMasterVO
-     * @param model
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/bbs/SelectBBSMasterInf.do")
@@ -199,11 +183,6 @@ public class EgovBBSAttributeManageController {
 
     /**
      * 게시판 마스터 정보를 수정한다.
-     *
-     * @param boardMasterVO
-     * @param boardMaster
-     * @param model
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/bbs/UpdateBBSMasterInf.do")
@@ -239,11 +218,6 @@ public class EgovBBSAttributeManageController {
 
     /**
      * 게시판 마스터 정보를 삭제한다.
-     *
-     * @param boardMasterVO
-     * @param boardMaster
-     * @param status
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/bbs/DeleteBBSMasterInf.do")
@@ -263,10 +237,6 @@ public class EgovBBSAttributeManageController {
 
     /**
      * 게시판 마스터 선택 팝업을 위한 목록을 조회한다.
-     *
-     * @param boardMasterVO
-     * @param model
-     * @return
      */
     @RequireAdmin
     @PostMapping("/cop/bbs/SelectBBSMasterInfsPop.do")

@@ -31,9 +31,6 @@ public class EgovCmmUseServiceImpl extends EgovAbstractServiceImpl implements Eg
 
 	/**
 	 * 공통코드를 조회한다.
-	 *
-	 * @param vo
-	 * @return
 	 */
 	@Override
 	public List<CmmnDetailCode> selectCmmCodeDetail(ComDefaultCodeVO vo) {
@@ -42,9 +39,6 @@ public class EgovCmmUseServiceImpl extends EgovAbstractServiceImpl implements Eg
 
 	/**
 	 * ComDefaultCodeVO의 리스트를 받아서 여러개의 코드 리스트를 맵에 담아서 리턴한다.
-	 *
-	 * @param voList
-	 * @return
 	 */
 	@Override
 	public Map<String, List<CmmnDetailCode>> selectCmmCodeDetails(List<?> voList) {

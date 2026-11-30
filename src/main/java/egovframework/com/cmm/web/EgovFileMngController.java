@@ -56,12 +56,6 @@ public class EgovFileMngController {
 
 	/**
 	 * 첨부파일에 대한 목록을 조회한다.
-	 *
-	 * @param fileVO
-	 * @param atchFileId
-	 * @param sessionVO
-	 * @param model
-	 * @return
 	 */
 	@PostMapping("/cmm/fms/selectFileInfs.do")
 	public String selectFileInfs(@ModelAttribute("searchVO") FileVO fileVO,
@@ -88,19 +82,12 @@ public class EgovFileMngController {
 		model.addAttribute("fileList", result);
 		model.addAttribute("updateFlag", "N");
 		model.addAttribute("fileListCnt", result.size());
-		model.addAttribute("atchFileId", param_atchFileId);
 
 		return "cmm/fms/EgovFileList";
 	}
 
 	/**
 	 * 첨부파일 변경을 위한 수정페이지로 이동한다.
-	 *
-	 * @param fileVO
-	 * @param atchFileId
-	 * @param sessionVO
-	 * @param model
-	 * @return
 	 */
 	@PostMapping("/cmm/fms/selectFileInfsForUpdate.do")
 	public String selectFileInfsForUpdate(@ModelAttribute("searchVO") FileVO fileVO,
@@ -129,19 +116,12 @@ public class EgovFileMngController {
 		model.addAttribute("fileList", result);
 		model.addAttribute("updateFlag", "Y");
 		model.addAttribute("fileListCnt", result.size());
-		model.addAttribute("atchFileId", param_atchFileId);
 		
 		return "cmm/fms/EgovFileList";
 	}
 
 	/**
 	 * 첨부파일에 대한 삭제를 처리한다.
-	 *
-	 * @param fileVO
-	 * @param returnUrl
-	 * @param sessionVO
-	 * @param model
-	 * @return
 	 */
 	@PostMapping("/cmm/fms/deleteFileInfs.do")
 	public String deleteFileInf(@ModelAttribute("searchVO") FileVO fileVO,
@@ -235,12 +215,6 @@ public class EgovFileMngController {
 
 	/**
 	 * 이미지 첨부파일에 대한 목록을 조회한다.
-	 *
-	 * @param fileVO
-	 * @param atchFileId
-	 * @param sessionVO
-	 * @param model
-	 * @return
 	 */
 	@PostMapping("/cmm/fms/selectImageFileInfs.do")
 	public String selectImageFileInfs(@ModelAttribute("searchVO") FileVO fileVO,

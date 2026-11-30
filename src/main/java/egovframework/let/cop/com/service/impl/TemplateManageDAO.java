@@ -23,8 +23,6 @@ public class TemplateManageDAO extends EgovAbstractMapper {
 
     /**
      * 템플릿 정보를 삭제한다.
-     *
-     * @param tmplatInf
      */
     public int deleteTemplateInf(TemplateInf tmplatInf) {
     	return update("TemplateManageDAO.deleteTemplateInf", tmplatInf);
@@ -32,8 +30,6 @@ public class TemplateManageDAO extends EgovAbstractMapper {
 
     /**
      * 템플릿 정보를 등록한다.
-     *
-     * @param tmplatInf
      */
     public int insertTemplateInf(TemplateInf tmplatInf) {
     	return insert("TemplateManageDAO.insertTemplateInf", tmplatInf);
@@ -41,8 +37,6 @@ public class TemplateManageDAO extends EgovAbstractMapper {
 
     /**
      * 템플릿 정보를 수정한다.
-     *
-     * @param tmplatInf
      */
     public int updateTemplateInf(TemplateInf tmplatInf) {
     	return update("TemplateManageDAO.updateTemplateInf", tmplatInf);
@@ -50,9 +44,6 @@ public class TemplateManageDAO extends EgovAbstractMapper {
 
     /**
      * 템플릿에 대한 목록를 조회한다.
-     *
-     * @param tmplatInfVO
-     * @return
      */
     public List<TemplateInfVO> selectTemplateInfs(TemplateInfVO tmplatInfVO) {
     	return selectList("TemplateManageDAO.selectTemplateInfs", tmplatInfVO);
@@ -60,9 +51,6 @@ public class TemplateManageDAO extends EgovAbstractMapper {
 
     /**
      * 템플릿에 대한 목록 전체 건수를 조회한다.
-     *
-     * @param tmplatInfVO
-     * @return
      */
     public int selectTemplateInfsCnt(TemplateInfVO tmplatInfVO) {
     	return (Integer)selectOne("TemplateManageDAO.selectTemplateInfsCnt", tmplatInfVO);
@@ -70,9 +58,6 @@ public class TemplateManageDAO extends EgovAbstractMapper {
 
     /**
      * 템플릿에 대한 상세정보를 조회한다.
-     *
-     * @param tmplatInfVO
-     * @return
      */
     public TemplateInfVO selectTemplateInf(TemplateInfVO tmplatInfVO) {
     	return (TemplateInfVO)selectOne("TemplateManageDAO.selectTemplateInf", tmplatInfVO);
@@ -81,9 +66,6 @@ public class TemplateManageDAO extends EgovAbstractMapper {
 
     /**
      * 템플릿에 대한 미리보기 정보를 조회한다.
-     *
-     * @param tmplatInfVO
-     * @return
      */
     public TemplateInfVO selectTemplatePreview(TemplateInfVO tmplatInfVO) {
     	return null;
@@ -91,9 +73,6 @@ public class TemplateManageDAO extends EgovAbstractMapper {
 
     /**
      * 템플릿 구분에 따른 목록을 조회한다.
-     *
-     * @param tmplatInfVO
-     * @return
      */
     public List<TemplateInfVO> selectTemplateInfsByCode(TemplateInfVO tmplatInfVO) {
     	return selectList("TemplateManageDAO.selectTemplateInfsByCode", tmplatInfVO);

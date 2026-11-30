@@ -43,9 +43,6 @@ public class EgovFileMngUtil {
 
     /**
      * 첨부파일에 대한 목록 정보를 취득한다.
-     *
-     * @param files
-     * @return
      */
     public List<FileVO> parseFileInf(Map<String, MultipartFile> files, String KeyStr, int fileKeyParam, String atchFileId, String storePath) {
     	int fileKey = fileKeyParam;

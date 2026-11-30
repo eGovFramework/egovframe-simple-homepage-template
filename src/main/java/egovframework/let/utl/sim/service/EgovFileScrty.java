@@ -40,7 +40,6 @@ public class EgovFileScrty {
 	 * @param String source 암호화할 파일
 	 * @param String target 암호화된 파일
 	 * @return boolean result 암호화여부 True/False
-	 * @exception Exception
 	 */
 	public static boolean encryptFile(String source, String target) {
 
@@ -99,7 +98,6 @@ public class EgovFileScrty {
 	 * @param String source 복호화할 파일
 	 * @param String target 복호화된 파일
 	 * @return boolean result 복호화여부 True/False
-	 * @exception Exception
 	 */
 	public static boolean decryptFile(String source, String target) {
 
@@ -154,7 +152,6 @@ public class EgovFileScrty {
 	 *
 	 * @param byte[] data 암호화할 데이터
 	 * @return String result 암호화된 데이터
-	 * @exception Exception
 	 */
 	public static String encodeBinary(byte[] data) {
 		if (data == null) {
@@ -169,7 +166,6 @@ public class EgovFileScrty {
 	 *
 	 * @param String data 암호화할 데이터
 	 * @return String result 암호화된 데이터
-	 * @exception Exception
 	 */
 	public static String encode(String data) {
 		return encodeBinary(data.getBytes());
@@ -180,7 +176,6 @@ public class EgovFileScrty {
 	 *
 	 * @param String data 복호화할 데이터
 	 * @return String result 복호화된 데이터
-	 * @exception Exception
 	 */
 	public static byte[] decodeBinary(String data) {
 		return Base64.getMimeDecoder().decode(data);
@@ -191,7 +186,6 @@ public class EgovFileScrty {
 	 *
 	 * @param String data 복호화할 데이터
 	 * @return String result 복호화된 데이터
-	 * @exception Exception
 	 */
 	public static String decode(String data) {
 		return new String(decodeBinary(data));

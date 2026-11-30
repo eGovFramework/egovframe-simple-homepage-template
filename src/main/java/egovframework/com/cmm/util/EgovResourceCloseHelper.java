@@ -23,7 +23,6 @@ import java.sql.Wrapper;
 public class EgovResourceCloseHelper {
 	/**
 	 * Resource close 처리.
-	 * @param resources
 	 */
 	public static void close(Closeable  ... resources) {
 		for (Closeable resource : resources) {
@@ -41,7 +40,6 @@ public class EgovResourceCloseHelper {
 	
 	/**
 	 * JDBC 관련 resource 객체 close 처리
-	 * @param objects
 	 */
 	public static void closeDBObjects(Wrapper ... objects) {
 		for (Object object : objects) {
@@ -79,7 +77,6 @@ public class EgovResourceCloseHelper {
 	
 	/**
 	 * Socket 관련 resource 객체 close 처리
-	 * @param objects
 	 */
 	public static void closeSocketObjects(Socket socket, ServerSocket server) {
 		if (socket != null) {
@@ -113,8 +110,6 @@ public class EgovResourceCloseHelper {
 	
 	/**
 	 *  Socket 관련 resource 객체 close 처리
-	 *  
-	 * @param sockets
 	 */
 	public static void closeSockets(Socket ... sockets) {
 		for (Socket socket : sockets) {

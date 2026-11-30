@@ -18,73 +18,51 @@ public interface EgovBBSUseInfoManageService {
 
     /**
      * 게시판 사용 정보를 삭제한다.
-     * 
-     * @param bdUseInf
      */
     public int deleteBBSUseInf(BoardUseInf bdUseInf);
 
     /**
      * 커뮤니티에 사용되는 게시판 사용정보를 삭제한다.
-     * 
-     * @param bdUseInf
      */
     public void deleteBBSUseInfByCmmnty(BoardUseInfVO bdUseVO);
 
     /**
      * 동호회에 사용되는 게시판 사용정보를 삭제한다.
-     * 
-     * @param bdUseInf
      */
     public void deleteBBSUseInfByClub(BoardUseInfVO bdUseVO);
 
     /**
      * 커뮤니티에 사용되는 모든 게시판 사용정보를 삭제한다.
-     * 
-     * @param bdUseInf
      */
     public int deleteAllBBSUseInfByCmmnty(BoardUseInfVO bdUseVO);
 
     /**
      * 동호회에 사용되는 모든 게시판 사용정보를 삭제한다.
-     * 
-     * @param bdUseInf
      */
     public int deleteAllBBSUseInfByClub(BoardUseInfVO bdUseVO);
 
     /**
      * 게시판 사용정보를 등록한다.
-     * 
-     * @param bdUseInf
      */
     public int insertBBSUseInf(BoardUseInf bdUseInf);
 
     /**
      * 게시판 사용정보 목록을 조회한다.
-     * 
-     * @param bdUseVO
-     * @return
      */
     public Map<String, Object> selectBBSUseInfs(BoardUseInfVO bdUseVO);
 
     /**
      * 게시판 사용정보를 수정한다.
-     * 
-     * @param bdUseInf
      */
     public int updateBBSUseInf(BoardUseInf bdUseInf);
 
     /**
      * 게시판 사용정보에 대한 상세정보를 조회한다.
-     * 
-     * @param bdUseVO
-     * @return
      */
     public BoardUseInfVO selectBBSUseInf(BoardUseInfVO bdUseVO);
 
     /**
      * 게시판에 대한 사용정보를 삭제한다.
-     * 
-     * @param bdUseInf
      */
     public int deleteBBSUseInfByBoardId(BoardUseInf bdUseInf);
 
