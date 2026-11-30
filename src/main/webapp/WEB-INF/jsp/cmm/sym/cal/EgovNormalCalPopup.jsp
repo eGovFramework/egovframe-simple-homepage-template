@@ -1,16 +1,4 @@
-<%--
-  Class Name : EgovNormalCalPopup.jsp
-  Description : EgovNormalCalPopup 화면(system)
-  Modification Information
- 
-      수정일         수정자                   수정내용
-    -------    --------    ---------------------------
-     2009.04.01   이중호              최초 생성
-     2011.08.31  JJY       경량환경 버전 생성
- 
-    author   : 공통서비스 개발팀 이중호
-    since    : 2009.04.01
---%>
+<%-- EgovNormalCalPopup.jsp : EgovNormalCalPopup 화면(system) (2009.04.01 이중호) --%>
 <%@ page contentType="text/html; charset=utf-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
@@ -34,6 +22,10 @@ margin :0px 0px 0px 0px;
 </style>
 </head>
 <body topmargin="0" leftmargin="0" style="margin :0px;">
-<iframe name="ifcal" src="<c:url value='/sym/cmm/EgovselectNormalCalendar.do'/>" style="width:275px; height:200px;" frameborder="0" scrolling="no" title="달력호출"></iframe>
+<iframe name="ifcal" src="about:blank" style="width:275px; height:200px;" frameborder="0" scrolling="no" title="달력호출"></iframe>
+<jsp:include page="/WEB-INF/jsp/cmm/inc/EgovPost.jsp"/>
+<script type="text/javascript">
+    fn_egov_post("<c:url value='/sym/cmm/EgovselectNormalCalendar.do'/>", null, "ifcal");
+</script>
 </body>
 </html>

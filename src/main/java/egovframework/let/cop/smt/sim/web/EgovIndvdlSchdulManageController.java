@@ -5,6 +5,18 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Map;
 
+import org.egovframe.rte.fdl.property.EgovPropertyService;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.ModelMap;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.multipart.MultipartHttpServletRequest;
+
 import egovframework.com.cmm.ComDefaultCodeVO;
 import egovframework.com.cmm.ComDefaultVO;
 import egovframework.com.cmm.EgovMessageSource;
@@ -16,45 +28,26 @@ import egovframework.com.cmm.service.FileVO;
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
 import egovframework.let.cop.smt.sim.service.EgovIndvdlSchdulManageService;
 import egovframework.let.cop.smt.sim.service.IndvdlSchdulManageVO;
-
-import org.egovframe.rte.fdl.cmmn.exception.EgovBizException;
-import org.egovframe.rte.fdl.property.EgovPropertyService;
-
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.ModelMap;
-import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.multipart.MultipartHttpServletRequest;
-import org.springmodules.validation.commons.DefaultBeanValidator;
+import javax.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * 일정관리를 처리하는 Controller Class 구현
- * @since 2009.04.10
- * @see
+ *
  * <pre>
- * << 개정이력(Modification Information) >>
- *   수정일      수정자           수정내용
- *  -------    --------    ---------------------------
- *  2009.04.10  장동한          최초 생성
- *  2011.05.31  JJY           경량환경 커스터마이징버전 생성
+ * 2009.04.10 장동한 최초 생성
+ * 2026.07.16 이백행 [2026년 컨트리뷰션] 디버그 출력에 log.debug 적용
  * </pre>
+ *
  * @author 조재영
- * @version 1.0
- * @created 09-6-2011 오전 10:08:04
+ * @since 2009.04.10
  */
 @Controller
+@Slf4j
 public class EgovIndvdlSchdulManageController {
-
-	@Autowired
-	private DefaultBeanValidator beanValidator;
 
 	/** EgovMessageSource */
     @Resource(name="egovMessageSource")
@@ -83,23 +76,23 @@ public class EgovIndvdlSchdulManageController {
 	 * @param commandMap
 	 * @param indvdlSchdulManageVO
 	 * @param model
-	 * @return "/cop/smt/sim/EgovIndvdlSchdulManageDailyList"
-	 * @throws Exception
+	 * @return "cop/smt/sim/EgovIndvdlSchdulManageDailyList"
 	 */
-	@RequestMapping(value="/cop/smt/sim/EgovIndvdlSchdulManageDailyList.do")
+	@RequestMapping(value = "/cop/smt/sim/EgovIndvdlSchdulManageDailyList.do", method = {RequestMethod.GET, RequestMethod.POST})
 	public String EgovIndvdlSchdulManageDailyList(
 			HttpSession session, 
 			@RequestParam(value="menuNo", required=false) String menuNo,
 			@ModelAttribute("searchVO") ComDefaultVO searchVO,
 			@RequestParam Map <String, Object> commandMap,
 			IndvdlSchdulManageVO indvdlSchdulManageVO,
-    		ModelMap model)
-    throws Exception {
+    		ModelMap model) {
 		
 		// 선택된 메뉴정보를 세션으로 등록한다.
 		if (menuNo!=null && !menuNo.equals("")){
 			session.setAttribute("menuNo",menuNo);
 		}
+
+		if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
 
 		//일정구분 검색 유지
         model.addAttribute("searchKeyword", commandMap.get("searchKeyword") == null ? "" : (String)commandMap.get("searchKeyword"));
@@ -144,7 +137,7 @@ public class EgovIndvdlSchdulManageController {
 
         model.addAttribute("resultList", egovIndvdlSchdulManageService.selectIndvdlSchdulManageRetrieve(commandMap));
 
-		return "/cop/smt/sim/EgovIndvdlSchdulManageDailyList";
+		return "cop/smt/sim/EgovIndvdlSchdulManageDailyList";
 	}
 
 	/**
@@ -153,23 +146,23 @@ public class EgovIndvdlSchdulManageController {
 	 * @param commandMap
 	 * @param indvdlSchdulManageVO
 	 * @param model
-	 * @return "/cop/smt/sim/EgovIndvdlSchdulManageWeekList"
-	 * @throws Exception
+	 * @return "cop/smt/sim/EgovIndvdlSchdulManageWeekList"
 	 */
-	@RequestMapping(value="/cop/smt/sim/EgovIndvdlSchdulManageWeekList.do")
+	@RequestMapping(value = "/cop/smt/sim/EgovIndvdlSchdulManageWeekList.do", method = {RequestMethod.GET, RequestMethod.POST})
 	public String EgovIndvdlSchdulManageWeekList(
 			HttpSession session, 
 			@RequestParam(value="menuNo", required=false) String menuNo,
 			@ModelAttribute("searchVO") ComDefaultVO searchVO,
 			@RequestParam Map <String, Object> commandMap,
 			IndvdlSchdulManageVO indvdlSchdulManageVO,
-    		ModelMap model)
-    throws Exception {
+    		ModelMap model) {
 		
 		// 선택된 메뉴정보를 세션으로 등록한다.
 		if (menuNo!=null && !menuNo.equals("")){
 			session.setAttribute("menuNo",menuNo);
 		}
+
+		if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
 
 		//일정구분 검색 유지
         model.addAttribute("searchKeyword", commandMap.get("searchKeyword") == null ? "" : (String)commandMap.get("searchKeyword"));
@@ -212,7 +205,6 @@ public class EgovIndvdlSchdulManageController {
 		calBefore.add(Calendar.MONTH, -1);
 		calNext.add(Calendar.MONTH, +1);
 
-		//int startDay = calNow.getMinimum(Calendar.DATE);
 		int endDay = calNow.getActualMaximum(Calendar.DAY_OF_MONTH);
 		int startWeek = calNow.get(Calendar.DAY_OF_WEEK);
 
@@ -284,7 +276,7 @@ public class EgovIndvdlSchdulManageController {
 
         model.addAttribute("resultList", egovIndvdlSchdulManageService.selectIndvdlSchdulManageRetrieve(commandMap));
 
-		return "/cop/smt/sim/EgovIndvdlSchdulManageWeekList";
+		return "cop/smt/sim/EgovIndvdlSchdulManageWeekList";
 	}
 
 	/**
@@ -293,17 +285,15 @@ public class EgovIndvdlSchdulManageController {
 	 * @param commandMap
 	 * @param indvdlSchdulManageVO
 	 * @param model
-	 * @return "/cop/smt/sim/EgovIndvdlSchdulManageMonthList"
-	 * @throws Exception
+	 * @return "cop/smt/sim/EgovIndvdlSchdulManageMonthList"
 	 */
-	@RequestMapping(value="/cop/smt/sim/EgovIndvdlSchdulManageMonthList.do")
+	@RequestMapping(value = "/cop/smt/sim/EgovIndvdlSchdulManageMonthList.do", method = {RequestMethod.GET, RequestMethod.POST})
 	public String EgovIndvdlSchdulManageMonthList(HttpSession session, 
 			@RequestParam(value="menuNo", required=false) String menuNo,
 			@ModelAttribute("searchVO") ComDefaultVO searchVO,
 			@RequestParam Map <String, Object> commandMap,
 			IndvdlSchdulManageVO indvdlSchdulManageVO,
-    		ModelMap model)
-    throws Exception {
+    		ModelMap model) {
 		
 		// 선택된 메뉴정보를 세션으로 등록한다.
 		if (menuNo!=null && !menuNo.equals("")){
@@ -323,7 +313,6 @@ public class EgovIndvdlSchdulManageController {
 
 		int iYear = cal.get(java.util.Calendar.YEAR);
 		int iMonth = cal.get(java.util.Calendar.MONTH);
-		//int iDate = cal.get(java.util.Calendar.DATE);
 
                 //검색 설정
                 String sSearchDate = "";
@@ -349,7 +338,7 @@ public class EgovIndvdlSchdulManageController {
     	commandMap.put("searchMode", "MONTH");
         model.addAttribute("resultList", egovIndvdlSchdulManageService.selectIndvdlSchdulManageRetrieve(commandMap));
 
-		return "/cop/smt/sim/EgovIndvdlSchdulManageMonthList";
+		return "cop/smt/sim/EgovIndvdlSchdulManageMonthList";
 	}
 
 	/**
@@ -358,18 +347,25 @@ public class EgovIndvdlSchdulManageController {
 	 * @param indvdlSchdulManageVO
 	 * @param commandMap
 	 * @param model
-	 * @return "/cop/smt/sim/EgovIndvdlSchdulManageDetail"
-	 * @throws Exception
+	 * @return "cop/smt/sim/EgovIndvdlSchdulManageDetail"
 	 */
-	@RequestMapping(value="/cop/smt/sim/EgovIndvdlSchdulManageDetail.do")
+	@PostMapping("/cop/smt/sim/EgovIndvdlSchdulManageDetail.do")
 	public String EgovIndvdlSchdulManageDetail(
 			@ModelAttribute("searchVO") ComDefaultVO searchVO,
 			IndvdlSchdulManageVO indvdlSchdulManageVO,
 			@RequestParam Map <String, Object> commandMap,
-    		ModelMap model)
-    throws Exception {
+    		ModelMap model) {
 
-		String sLocationUrl = "/cop/smt/sim/EgovIndvdlSchdulManageDetail";
+		if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
+
+		// 소유권(등록자) 검증 - 본인 일정이거나 관리자만 조회·삭제할 수 있다.
+		LoginVO user = (LoginVO)EgovUserDetailsHelper.getAuthenticatedUser();
+		IndvdlSchdulManageVO existingSchdul = egovIndvdlSchdulManageService.selectIndvdlSchdulManageDetailVO(indvdlSchdulManageVO);
+		if (!isScheduleOwner(user, existingSchdul == null ? null : existingSchdul.getFrstRegisterId())) {
+			return "cmm/error/accessDenied";
+		}
+
+		String sLocationUrl = "cop/smt/sim/EgovIndvdlSchdulManageDetail";
 
 		String sCmd = commandMap.get("cmd") == null ? "" : (String)commandMap.get("cmd");
 
@@ -404,36 +400,31 @@ public class EgovIndvdlSchdulManageController {
 	 * @param indvdlSchdulManageVO
 	 * @param bindingResult
 	 * @param model
-	 * @return "/cop/smt/sim/EgovIndvdlSchdulManageModify"
-	 * @throws Exception
+	 * @return "cop/smt/sim/EgovIndvdlSchdulManageModify"
 	 */
-	@RequestMapping(value="/cop/smt/sim/EgovIndvdlSchdulManageModify.do")
+	@PostMapping("/cop/smt/sim/EgovIndvdlSchdulManageModify.do")
 	public String IndvdlSchdulManageModify(
 			@ModelAttribute("searchVO") ComDefaultVO searchVO,
 			@RequestParam Map <String, Object> commandMap,
 			IndvdlSchdulManageVO indvdlSchdulManageVO,
 			BindingResult bindingResult,
-    		ModelMap model)
-    throws Exception {
+    		ModelMap model) {
 
 		if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
 
-		String sLocationUrl = "/cop/smt/sim/EgovIndvdlSchdulManageModify";
+		String sLocationUrl = "cop/smt/sim/EgovIndvdlSchdulManageModify";
 
      	//공통코드  중요도 조회
     	ComDefaultCodeVO voComCode = new ComDefaultCodeVO();
     	voComCode.setCodeId("COM019");
-    	//List listComCode = cmmUseService.selectCmmCodeDetail(voComCode);
     	model.addAttribute("schdulIpcrCode", cmmUseService.selectCmmCodeDetail(voComCode));
     	//공통코드  일정구분 조회
     	voComCode = new ComDefaultCodeVO();
     	voComCode.setCodeId("COM030");
-    	//listComCode = cmmUseService.selectCmmCodeDetail(voComCode);
     	model.addAttribute("schdulSe", cmmUseService.selectCmmCodeDetail(voComCode));
     	//공통코드  반복구분 조회
     	voComCode = new ComDefaultCodeVO();
     	voComCode.setCodeId("COM031");
-    	//listComCode = cmmUseService.selectCmmCodeDetail(voComCode);
     	model.addAttribute("reptitSeCode", cmmUseService.selectCmmCodeDetail(voComCode));
 
     	//일정시작일자(시)
@@ -446,6 +437,12 @@ public class EgovIndvdlSchdulManageController {
     	model.addAttribute("schdulEnddeMM", getTimeMM());
 
     	IndvdlSchdulManageVO resultIndvdlSchdulManageVOReuslt = egovIndvdlSchdulManageService.selectIndvdlSchdulManageDetailVO(indvdlSchdulManageVO);
+
+    	// 소유권(등록자) 검증 - 본인 일정이거나 관리자만 수정폼을 조회할 수 있다.
+    	LoginVO modifyUser = (LoginVO)EgovUserDetailsHelper.getAuthenticatedUser();
+    	if (!isScheduleOwner(modifyUser, resultIndvdlSchdulManageVOReuslt == null ? null : resultIndvdlSchdulManageVOReuslt.getFrstRegisterId())) {
+    		return "cmm/error/accessDenied";
+    	}
 
     	String sSchdulBgnde = resultIndvdlSchdulManageVOReuslt.getSchdulBgnde();
     	String sSchdulEndde = resultIndvdlSchdulManageVOReuslt.getSchdulEndde();
@@ -476,38 +473,36 @@ public class EgovIndvdlSchdulManageController {
 	 * @param indvdlSchdulManageVO
 	 * @param bindingResult
 	 * @param model
-	 * @return "/cop/smt/sim/EgovIndvdlSchdulManageModifyActor"
-	 * @throws Exception
+	 * @return "cop/smt/sim/EgovIndvdlSchdulManageModifyActor"
 	 */
-	@RequestMapping(value="/cop/smt/sim/EgovIndvdlSchdulManageModifyActor.do")
+	@PostMapping("/cop/smt/sim/EgovIndvdlSchdulManageModifyActor.do")
 	public String IndvdlSchdulManageModifyActor(
 			final MultipartHttpServletRequest multiRequest,
 			ComDefaultVO searchVO,
 			@RequestParam Map <String, Object> commandMap,
-			@ModelAttribute("indvdlSchdulManageVO") IndvdlSchdulManageVO indvdlSchdulManageVO,
+			@Valid @ModelAttribute("indvdlSchdulManageVO") IndvdlSchdulManageVO indvdlSchdulManageVO,
 			BindingResult bindingResult,
     		ModelMap model,
-    		HttpServletRequest request)
-    throws Exception {
+    		HttpServletRequest request) {
 
 		if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
 
-		//로그인 객체 선언
-    	LoginVO user = (LoginVO)request.getSession().getAttribute("LoginVO");
-    	Boolean isAuthenticated = (LoginVO)request.getSession().getAttribute("LoginVO") == null ? false:true;
-    	if(!isAuthenticated) {
-    		model.addAttribute("message", egovMessageSource.getMessage("fail.common.login"));
-        	return "cmm/uat/uia/EgovLoginUsr";
+    	LoginVO user = (LoginVO)EgovUserDetailsHelper.getAuthenticatedUser();
+
+    	// 소유권(등록자) 검증 - 본인 일정이거나 관리자만 수정할 수 있다.
+    	IndvdlSchdulManageVO existingSchdul = egovIndvdlSchdulManageService.selectIndvdlSchdulManageDetailVO(indvdlSchdulManageVO);
+    	if (!isScheduleOwner(user, existingSchdul == null ? null : existingSchdul.getFrstRegisterId())) {
+    		return "cmm/error/accessDenied";
     	}
 
-		String sLocationUrl = "/cop/smt/sim/EgovIndvdlSchdulManageModify";
+		String sLocationUrl = "cop/smt/sim/EgovIndvdlSchdulManageModify";
 
 		String sCmd = commandMap.get("cmd") == null ? "" : (String)commandMap.get("cmd");
 
 
         if(sCmd.equals("save")){
     		//서버  validate 체크
-            beanValidator.validate(indvdlSchdulManageVO, bindingResult);
+
     		if(bindingResult.hasErrors()){
 
     	     	//공통코드  중요도 조회
@@ -583,22 +578,20 @@ public class EgovIndvdlSchdulManageController {
 	 * @param indvdlSchdulManageVO
 	 * @param bindingResult
 	 * @param model
-	 * @return "/cop/smt/sim/EgovIndvdlSchdulManageRegist"
-	 * @throws Exception
+	 * @return "cop/smt/sim/EgovIndvdlSchdulManageRegist"
 	 */
-	@RequestMapping(value="/cop/smt/sim/EgovIndvdlSchdulManageRegist.do")
+	@PostMapping("/cop/smt/sim/EgovIndvdlSchdulManageRegist.do")
 	public String IndvdlSchdulManageRegist(
 			@ModelAttribute("searchVO") ComDefaultVO searchVO,
 			@RequestParam Map <String, Object> commandMap,
 			@ModelAttribute("indvdlSchdulManageVO") IndvdlSchdulManageVO indvdlSchdulManageVO,
 			BindingResult bindingResult,
     		ModelMap model,
-    		HttpServletRequest request)
-    throws Exception {
+    		HttpServletRequest request) {
 
 		if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
 
-		String sLocationUrl = "/cop/smt/sim/EgovIndvdlSchdulManageRegist";
+		String sLocationUrl = "cop/smt/sim/EgovIndvdlSchdulManageRegist";
 
      	//공통코드  중요도 조회
     	ComDefaultCodeVO voComCode = new ComDefaultCodeVO();
@@ -640,33 +633,52 @@ public class EgovIndvdlSchdulManageController {
 	 * @param indvdlSchdulManageVO
 	 * @param bindingResult
 	 * @param model
-	 * @return "/cop/smt/sim/EgovIndvdlSchdulManageRegistActor"
-	 * @throws Exception
+	 * @return "cop/smt/sim/EgovIndvdlSchdulManageRegistActor"
 	 */
-	@RequestMapping(value="/cop/smt/sim/EgovIndvdlSchdulManageRegistActor.do")
+	@PostMapping("/cop/smt/sim/EgovIndvdlSchdulManageRegistActor.do")
 	public String IndvdlSchdulManageRegistActor(
 			final MultipartHttpServletRequest multiRequest,
 			@ModelAttribute("searchVO") ComDefaultVO searchVO,
 			@RequestParam Map <String, Object> commandMap,
-			@ModelAttribute("indvdlSchdulManageVO") IndvdlSchdulManageVO indvdlSchdulManageVO,
+			@Valid @ModelAttribute("indvdlSchdulManageVO") IndvdlSchdulManageVO indvdlSchdulManageVO,
 			BindingResult bindingResult,
     		ModelMap model,
-    		HttpServletRequest request)
-    throws Exception {
+    		HttpServletRequest request) {
 
 		if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
 
-    	LoginVO user = (LoginVO)request.getSession().getAttribute("LoginVO");
+    	LoginVO user = (LoginVO)EgovUserDetailsHelper.getAuthenticatedUser();
 
-		String sLocationUrl = "/cop/smt/sim/EgovIndvdlSchdulManageRegist";
+		String sLocationUrl = "cop/smt/sim/EgovIndvdlSchdulManageRegist";
 
 		String sCmd = commandMap.get("cmd") == null ? "" : (String)commandMap.get("cmd");
-		//log.info("cmd =>" + sCmd);
 
         if(sCmd.equals("save")){
     		//서버  validate 체크
-            beanValidator.validate(indvdlSchdulManageVO, bindingResult);
+
     		if(bindingResult.hasErrors()){
+
+    	    	//공통코드  중요도 조회
+    	    	ComDefaultCodeVO voComCode = new ComDefaultCodeVO();
+    	    	voComCode.setCodeId("COM019");
+    	    	model.addAttribute("schdulIpcrCode", cmmUseService.selectCmmCodeDetail(voComCode));
+    	    	//공통코드  일정구분 조회
+    	    	voComCode = new ComDefaultCodeVO();
+    	    	voComCode.setCodeId("COM030");
+    	    	model.addAttribute("schdulSe", cmmUseService.selectCmmCodeDetail(voComCode));
+    	    	//공통코드  반복구분 조회
+    	    	voComCode = new ComDefaultCodeVO();
+    	    	voComCode.setCodeId("COM031");
+    	    	model.addAttribute("reptitSeCode", cmmUseService.selectCmmCodeDetail(voComCode));
+
+    	    	//일정시작일자(시)
+    	    	model.addAttribute("schdulBgndeHH", getTimeHH());
+    	    	//일정시작일자(분)
+    	    	model.addAttribute("schdulBgndeMM", getTimeMM());
+    	    	//일정종료일자(시)
+    	    	model.addAttribute("schdulEnddeHH", getTimeHH());
+    	    	//일정종료일자(분)
+    	    	model.addAttribute("schdulEnddeMM", getTimeMM());
 
     			return sLocationUrl;
     		}
@@ -704,7 +716,6 @@ public class EgovIndvdlSchdulManageController {
 	 */
 	private List<ComDefaultCodeVO> getTimeHH (){
     	ArrayList<ComDefaultCodeVO> listHH = new ArrayList<ComDefaultCodeVO>();
-    	//HashMap hmHHMM;
     	for(int i=0;i < 24; i++){
     		String sHH = "";
     		String strI = String.valueOf(i);
@@ -730,7 +741,6 @@ public class EgovIndvdlSchdulManageController {
 	 */
 	private List<ComDefaultCodeVO> getTimeMM (){
     	ArrayList<ComDefaultCodeVO> listMM = new ArrayList<ComDefaultCodeVO>();
-    	//HashMap hmHHMM;
     	for(int i=0;i < 60; i++){
 
     		String sMM = "";
@@ -769,16 +779,33 @@ public class EgovIndvdlSchdulManageController {
      * 운영자 권한을 확인한다.(로그인 여부를 확인한다.)
      *
      * @param boardMaster
-     * @throws EgovBizException
      */
-    protected boolean checkAuthority(ModelMap model) throws Exception {
+    protected boolean checkAuthority(ModelMap model) {
     	// 사용자권한 처리
+    	log.debug("##### EgovIndvdlSchdulManageController authenticate >>> {}", EgovUserDetailsHelper.isAuthenticated());
     	if(!EgovUserDetailsHelper.isAuthenticated()) {
     		model.addAttribute("message", egovMessageSource.getMessage("fail.common.login"));
         	return false;
     	}else{
     		return true;
     	}
+    }
+
+    /**
+     * 일정 등록자 본인이거나 관리자 권한을 가진 사용자인지 확인한다.
+     *
+     * @param user 현재 로그인한 사용자
+     * @param frstRegisterId 일정 등록자 ID(frstRegisterId)
+     * @return 소유자이거나 관리자이면 true
+     */
+    private boolean isScheduleOwner(LoginVO user, String frstRegisterId) {
+    	if (user == null || user.getUniqId() == null) {
+    		return false;
+    	}
+    	if (frstRegisterId != null && frstRegisterId.equals(user.getUniqId())) {
+    		return true;
+    	}
+    	return EgovUserDetailsHelper.getAuthorities().contains("ROLE_ADMIN");
     }
 
 }

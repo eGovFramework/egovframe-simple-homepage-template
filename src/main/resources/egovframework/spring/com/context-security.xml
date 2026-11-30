@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	인증·인가 : 표준프레임워크 실행환경 보안(org.egovframe.rte.fdl.security) 간소화 설정(egov-security 네임스페이스).
+	- 로그인 화면 : /uat/uia/egovLoginUsr.do (loginUrl), 로그인 처리 : POST /login (파라미터 egov_security_username, egov_security_password),
+	  로그아웃 : POST /egov_security_logout (CSRF 토큰 필요) — 실행환경 4.3.x 가 내부에서 생성하는 Spring Security form-login/logout 설정을 따른다.
+	- URL 권한 : LETTNROLEINFO(URL 정규식 패턴), LETTNAUTHORROLERELATE(권한-URL), LETTNROLES_HIERARCHY(권한 계층).
+	  ROLE_SORT 순서로 먼저 일치한 규칙의 권한이 필요하며, 인증 없이 접근 가능한 URL 은 IS_AUTHENTICATED_ANONYMOUSLY 규칙,
+	  그 외 모든 URL 은 마지막 규칙(/.*, ROLE_USER)에 의해 로그인이 필요하다. (5.1.0 의 permitAllList / 기본 인증 필요 정책과 동일)
+	- 정적 자원 등은 아래 <security:http security="none"/> 로 보안 필터를 적용하지 않는다.
+	- web.xml 의 springSecurityFilterChain(DelegatingFilterProxy)이 이 컨텍스트의 필터 체인을 사용한다.
+	- 메소드 보안(@RequireAdmin)은 WEB-INF/config/egovframework/springmvc/egov-com-security.xml 참고
+-->
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:security="http://www.springframework.org/schema/security"
+	xmlns:egov-security="http://maven.egovframe.go.kr/schema/egov-security"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/security http://www.springframework.org/schema/security/spring-security.xsd
+		http://maven.egovframe.go.kr/schema/egov-security http://maven.egovframe.go.kr/schema/egov-security/egov-security-4.3.2.xsd">
+
+	<!-- 보안 필터를 적용하지 않는 URL (정적 자원, 시작/오류 페이지) -->
+	<security:http pattern="/css/**" security="none"/>
+	<security:http pattern="/js/**" security="none"/>
+	<security:http pattern="/images/**" security="none"/>
+	<security:http pattern="/common/**" security="none"/>
+	<security:http pattern="/favicon.ico" security="none"/>
+	<security:http pattern="/index.jsp" security="none"/>
+	<security:http pattern="\A/\Z" request-matcher="regex" security="none"/>
+
+	<egov-security:config id="securityConfig"
+		loginUrl="/uat/uia/egovLoginUsr.do"
+		loginFailureUrl="/uat/uia/egovLoginUsr.do?error"
+		defaultTargetUrl="/cmm/main/mainPage.do"
+		alwaysUseDefaultTargetUrl="true"
+		logoutSuccessUrl="/cmm/main/mainPage.do"
+
+		accessDeniedUrl="/WEB-INF/jsp/cmm/error/accessDenied.jsp"
+		csrfAccessDeniedUrl="/WEB-INF/jsp/cmm/error/accessDenied.jsp"
+
+		dataSource="egov.dataSource"
+		jdbcUsersByUsernameQuery="SELECT EMPLYR_ID AS USER_ID, PASSWORD, 1 AS ENABLED, USER_NM, EMAIL_ADRES, ORGNZT_ID, ESNTL_ID
+			FROM LETTNEMPLYRINFO WHERE EMPLYR_ID = ? AND EMPLYR_STTUS_CODE = 'P'"
+		jdbcAuthoritiesByUsernameQuery="SELECT B.EMPLYR_ID AS USER_ID, A.AUTHOR_CODE AS AUTHORITY
+			FROM LETTNEMPLYRSCRTYESTBS A, LETTNEMPLYRINFO B
+			WHERE A.SCRTY_DTRMN_TRGET_ID = B.ESNTL_ID AND B.EMPLYR_ID = ?"
+		jdbcMapClass="egovframework.let.uat.uia.service.impl.EgovLoginUserMapping"
+
+		requestMatcherType="regex"
+		hash="bcrypt"
+
+		concurrentMaxSessons="1"
+		concurrentExpiredUrl="/uat/uia/egovLoginUsr.do?expired"
+		errorIfMaximumExceeded="false"
+
+		sniff="true"
+		xframeOptions="SAMEORIGIN"
+		xssProtection="true"
+		cacheControl="false"
+		csrf="true"
+	/>
+
+	<egov-security:secured-object-config id="securedObjectConfig"
+		sqlRolesAndUrl="SELECT A.ROLE_PTTRN AS url, B.AUTHOR_CODE AS authority
+			FROM LETTNROLEINFO A, LETTNAUTHORROLERELATE B
+			WHERE A.ROLE_CODE = B.ROLE_CODE AND A.ROLE_TY = 'url' ORDER BY A.ROLE_SORT"
+		sqlHierarchicalRoles="SELECT A.CHLDRN_ROLE AS child, A.PARNTS_ROLE AS parent
+			FROM LETTNROLES_HIERARCHY A LEFT JOIN LETTNROLES_HIERARCHY B ON (A.CHLDRN_ROLE = B.PARNTS_ROLE)"
+	/>
+
+	<!-- 메소드/포인트컷 권한은 DB 규칙 대신 Spring Security 애노테이션(@RequireAdmin, egov-com-security.xml)을 사용 -->
+	<egov-security:initializer id="initializer" supportMethod="false" supportPointcut="false"/>
+
+	<!-- JSP <sec:authorize access="..."/> 태그용 SpEL 처리기 -->
+	<bean id="webSecurityExpressionHandler" class="org.springframework.security.web.access.expression.DefaultWebSecurityExpressionHandler"/>
+
+</beans>

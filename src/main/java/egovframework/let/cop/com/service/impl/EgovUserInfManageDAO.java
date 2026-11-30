@@ -2,28 +2,21 @@ package egovframework.let.cop.com.service.impl;
 
 import java.util.List;
 
-import egovframework.let.cop.com.service.UserInfVO;
-
 import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
-
 import org.springframework.stereotype.Repository;
+
+import egovframework.let.cop.com.service.UserInfVO;
 
 /**
  * 협업 활용 사용자 정보 조회를 위한 데이터 접근 클래스
- * @author 공통서비스개발팀 이삼섭
- * @since 2009.04.06
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
- *
- *   수정일      수정자           수정내용
- *  -------    --------    ---------------------------
- *   2009.04.06  이삼섭          최초 생성
- *   2011.08.31  JJY            경량환경 템플릿 커스터마이징버전 생성
- *
+ * 2009.04.06 이삼섭 최초 생성
+ * 2026.06.23 이백행 [2026년 컨트리뷰션] 불필요한 예외 제거
  * </pre>
+ *
+ * @author 공통서비스개발팀 이삼섭
+ * @since 2009.04.06
  */
 @Repository("EgovUserInfManageDAO")
 public class EgovUserInfManageDAO extends EgovAbstractMapper {
@@ -33,9 +26,8 @@ public class EgovUserInfManageDAO extends EgovAbstractMapper {
      *
      * @param userVO
      * @return
-     * @throws Exception
      */
-    public List<UserInfVO> selectUserList(UserInfVO userVO) throws Exception {
+    public List<UserInfVO> selectUserList(UserInfVO userVO) {
     	return selectList("EgovUserInfManageDAO.selectUserList", userVO);
     }
 
@@ -44,9 +36,8 @@ public class EgovUserInfManageDAO extends EgovAbstractMapper {
      *
      * @param userVO
      * @return
-     * @throws Exception
      */
-    public int selectUserListCnt(UserInfVO userVO) throws Exception {
+    public int selectUserListCnt(UserInfVO userVO) {
     	return (Integer)selectOne("EgovUserInfManageDAO.selectUserListCnt", userVO);
     }
 
@@ -55,9 +46,8 @@ public class EgovUserInfManageDAO extends EgovAbstractMapper {
      *
      * @param userVO
      * @return
-     * @throws Exception
      */
-    public List<UserInfVO> selectCmmntyUserList(UserInfVO userVO) throws Exception {
+    public List<UserInfVO> selectCmmntyUserList(UserInfVO userVO) {
     	return selectList("EgovUserInfManageDAO.selectCmmntyUserList", userVO);
     }
 
@@ -66,9 +56,8 @@ public class EgovUserInfManageDAO extends EgovAbstractMapper {
      *
      * @param userVO
      * @return
-     * @throws Exception
      */
-    public int selectCmmntyUserListCnt(UserInfVO userVO) throws Exception {
+    public int selectCmmntyUserListCnt(UserInfVO userVO) {
     	return (Integer)selectOne("EgovUserInfManageDAO.selectCmmntyUserListCnt", userVO);
     }
 
@@ -77,9 +66,8 @@ public class EgovUserInfManageDAO extends EgovAbstractMapper {
      *
      * @param userVO
      * @return
-     * @throws Exception
      */
-    public List<UserInfVO> selectCmmntyMngrList(UserInfVO userVO) throws Exception {
+    public List<UserInfVO> selectCmmntyMngrList(UserInfVO userVO) {
     	return selectList("EgovUserInfManageDAO.selectCmmntyMngrList", userVO);
     }
 
@@ -88,9 +76,8 @@ public class EgovUserInfManageDAO extends EgovAbstractMapper {
      *
      * @param userVO
      * @return
-     * @throws Exception
      */
-    public int selectCmmntyMngrListCnt(UserInfVO userVO) throws Exception {
+    public int selectCmmntyMngrListCnt(UserInfVO userVO) {
     	return (Integer)selectOne("EgovUserInfManageDAO.selectCmmntyMngrListCnt", userVO);
     }
 
@@ -99,9 +86,8 @@ public class EgovUserInfManageDAO extends EgovAbstractMapper {
      *
      * @param userVO
      * @return
-     * @throws Exception
      */
-    public List<UserInfVO> selectClubUserList(UserInfVO userVO) throws Exception {
+    public List<UserInfVO> selectClubUserList(UserInfVO userVO) {
     	return selectList("EgovUserInfManageDAO.selectClubUserList", userVO);
     }
 
@@ -110,9 +96,8 @@ public class EgovUserInfManageDAO extends EgovAbstractMapper {
      *
      * @param userVO
      * @return
-     * @throws Exception
      */
-    public int selectClubUserListCnt(UserInfVO userVO) throws Exception {
+    public int selectClubUserListCnt(UserInfVO userVO) {
     	return (Integer)selectOne("EgovUserInfManageDAO.selectClubUserListCnt", userVO);
     }
 
@@ -121,9 +106,8 @@ public class EgovUserInfManageDAO extends EgovAbstractMapper {
      *
      * @param userVO
      * @return
-     * @throws Exception
      */
-    public List<UserInfVO> selectClubOprtrList(UserInfVO userVO) throws Exception {
+    public List<UserInfVO> selectClubOprtrList(UserInfVO userVO) {
     	return selectList("EgovUserInfManageDAO.selectClubOprtrList", userVO);
     }
 
@@ -132,9 +116,8 @@ public class EgovUserInfManageDAO extends EgovAbstractMapper {
      *
      * @param userVO
      * @return
-     * @throws Exception
      */
-    public int selectClubOprtrListCnt(UserInfVO userVO) throws Exception {
+    public int selectClubOprtrListCnt(UserInfVO userVO) {
     	return (Integer)selectOne("EgovUserInfManageDAO.selectClubOprtrListCnt", userVO);
     }
 
@@ -143,9 +126,8 @@ public class EgovUserInfManageDAO extends EgovAbstractMapper {
      *
      * @param userVO
      * @return
-     * @throws Exception
      */
-    public List<UserInfVO> selectAllClubUser(UserInfVO userVO) throws Exception {
+    public List<UserInfVO> selectAllClubUser(UserInfVO userVO) {
     	return selectList("EgovUserInfManageDAO.selectAllClubUser", userVO);
     }
 
@@ -154,9 +136,8 @@ public class EgovUserInfManageDAO extends EgovAbstractMapper {
      *
      * @param userVO
      * @return
-     * @throws Exception
      */
-    public List<UserInfVO> selectAllCmmntyUser(UserInfVO userVO) throws Exception {
+    public List<UserInfVO> selectAllCmmntyUser(UserInfVO userVO) {
     	return selectList("EgovUserInfManageDAO.selectAllCmmntyUser", userVO);
     }
 }

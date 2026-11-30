@@ -1,17 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xmlns:egov-crypto="http://maven.egovframe.go.kr/schema/egov-crypto"
-	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.0.xsd
-		http://maven.egovframe.go.kr/schema/egov-crypto http://maven.egovframe.go.kr/schema/egov-crypto/egov-crypto-4.1.0.xsd">
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://maven.egovframe.go.kr/schema/egov-crypto http://maven.egovframe.go.kr/schema/egov-crypto/egov-crypto-4.3.2.xsd">
 
-	<bean id="egovPasswordEncoder" class="org.egovframe.rte.fdl.cryptography.EgovPasswordEncoder">
-		<property name="algorithm" value="SHA-256" />
-		<property name="hashedPassword" value="gdyYs/IZqY86VcWhT8emCYfqY1ahw2vtLG+/FzNqtrQ=" />
-	</bean>
-	
+	<!--
+		표준프레임워크 암호화 간소화 설정 (egov-crypto 네임스페이스)
+		  initial : globals.properties 연계 Url, UserName, Password 값 로드 여부
+		  crypto : 계정(DB 비밀번호) 암호화 여부 (egovEnvCryptoService.isCrypto() 로 확인)
+		  algorithm / algorithmKey / algorithmKeyHash : 계정 암호화 알고리즘·키·키 해시
+		  cryptoBlockSize : 암호화 블록 사이즈
+		  cryptoPropertyLocation : 암복호화 대상 설정 파일 경로
+		생성 빈 : egovEnvCryptoService(EgovEnvCryptoService), egovEnvARIACryptoService, egovEnvPasswordEncoderService
+	-->
+	<egov-crypto:config id="egovCryptoConfig"
+		initial="true"
+		crypto="true"
+		algorithm="SHA-256"
+		algorithmKey="egovframe"
+		algorithmKeyHash="gdyYs/IZqY86VcWhT8emCYfqY1ahw2vtLG+/FzNqtrQ="
+		cryptoBlockSize="1024"
+		cryptoPropertyLocation="classpath:/egovframework/egovProps/globals.properties"
+	/>
+
+	<!-- 첨부파일 ID 암복호화 서비스 (EgovFileMngController, EgovFileDownloadController, EgovImageProcessController, 키 = Globals.File.algorithmKey) -->
 	<bean id="egovARIACryptoService" class="org.egovframe.rte.fdl.cryptography.impl.EgovARIACryptoServiceImpl">
-		<property name="passwordEncoder" ref="egovPasswordEncoder" />
+		<property name="passwordEncoder" ref="egovEnvPasswordEncoderService" />
 		<property name="blockSize" value="1024" />
 	</bean>
- 
+
 </beans>

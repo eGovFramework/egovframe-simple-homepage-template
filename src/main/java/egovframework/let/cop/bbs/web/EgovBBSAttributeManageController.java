@@ -1,51 +1,42 @@
 package egovframework.let.cop.bbs.web;
+
 import java.util.List;
 import java.util.Map;
 
+import org.egovframe.rte.fdl.property.EgovPropertyService;
+import org.egovframe.rte.ptl.mvc.tags.ui.pagination.PaginationInfo;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.ModelMap;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import javax.validation.Valid;
+
 import egovframework.com.cmm.ComDefaultCodeVO;
-import egovframework.com.cmm.EgovMessageSource;
 import egovframework.com.cmm.LoginVO;
+import egovframework.com.cmm.annotation.RequireAdmin;
 import egovframework.com.cmm.service.EgovCmmUseService;
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
 import egovframework.let.cop.bbs.service.BoardMaster;
 import egovframework.let.cop.bbs.service.BoardMasterVO;
 import egovframework.let.cop.bbs.service.EgovBBSAttributeManageService;
-import egovframework.let.utl.fcc.service.EgovStringUtil;
-
-import org.egovframe.rte.fdl.cmmn.exception.EgovBizException;
-import org.egovframe.rte.fdl.property.EgovPropertyService;
-import org.egovframe.rte.ptl.mvc.tags.ui.pagination.PaginationInfo;
-
 import javax.annotation.Resource;
 import javax.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.ModelMap;
-import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.support.SessionStatus;
-import org.springmodules.validation.commons.DefaultBeanValidator;
-
 /**
  * 게시판 속성관리를 위한 컨트롤러  클래스
- * @author 공통 서비스 개발팀 이삼섭
- * @since 2009.03.12
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
+ * 2009.03.12 이삼섭 최초 생성
+ * 2026.09.01 이백행 [2026년 컨트리뷰션] 불필요한 예외 제거
+ * </pre>
  *
- *   수정일      수정자          수정내용
- *  -------    --------    ---------------------------
- *  2009.03.12  이삼섭          최초 생성
- *  2009.06.26	한성곤		2단계 기능 추가 (댓글관리, 만족도조사)
- *  2011.08.31  JJY            경량환경 템플릿 커스터마이징버전 생성
- *
- *  </pre>
+ * @author 공통 서비스 개발팀 이삼섭
+ * @since 2009.03.12
  */
 @Controller
 public class EgovBBSAttributeManageController {
@@ -62,42 +53,16 @@ public class EgovBBSAttributeManageController {
     @Resource(name = "propertiesService")
     protected EgovPropertyService propertyService;
 
-    /** DefaultBeanValidator */
-    @Autowired
-    private DefaultBeanValidator beanValidator;
-
-    /** EgovMessageSource */
-    @Resource(name="egovMessageSource")
-    EgovMessageSource egovMessageSource;
-
-    /**
-     * 운영자 권한을 확인한다.(로그인 여부를 확인한다.)
-     *
-     * @param boardMaster
-     * @throws EgovBizException
-     */
-    protected boolean checkAuthority(ModelMap model) throws Exception {
-    	// 사용자권한 처리
-    	if(!EgovUserDetailsHelper.isAuthenticated()) {
-    		model.addAttribute("message", egovMessageSource.getMessage("fail.common.login"));
-        	return false;
-    	}else{
-    		return true;
-    	}
-    }
-
 	/**
      * 신규 게시판 마스터 등록을 위한 등록페이지로 이동한다.
      *
      * @param boardMasterVO
      * @param model
      * @return
-     * @throws Exception
      */
-    @RequestMapping("/cop/bbs/addBBSMaster.do")
-    public String addBBSMaster(@ModelAttribute("searchVO") BoardMasterVO boardMasterVO, ModelMap model) throws Exception {
-
-    	if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
+    @RequireAdmin
+    @PostMapping("/cop/bbs/addBBSMaster.do")
+    public String addBBSMaster(@ModelAttribute("searchVO") BoardMasterVO boardMasterVO, ModelMap model) {
 
     	BoardMaster boardMaster = new BoardMaster();
 
@@ -125,18 +90,15 @@ public class EgovBBSAttributeManageController {
      * @param boardMasterVO
      * @param boardMaster
      * @return
-     * @throws Exception
      */
-    @RequestMapping("/cop/bbs/insertBBSMasterInf.do")
-    public String insertBBSMasterInf(@ModelAttribute("searchVO") BoardMasterVO boardMasterVO, @ModelAttribute("boardMaster") BoardMaster boardMaster,
-	    BindingResult bindingResult, ModelMap model) throws Exception {
-
-    	if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
+    @RequireAdmin
+    @PostMapping("/cop/bbs/insertBBSMasterInf.do")
+    public String insertBBSMasterInf(@ModelAttribute("searchVO") BoardMasterVO boardMasterVO, @Valid @ModelAttribute("boardMaster") BoardMaster boardMaster,
+	    BindingResult bindingResult, ModelMap model) {
 
     	LoginVO user = (LoginVO)EgovUserDetailsHelper.getAuthenticatedUser();
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 
-		beanValidator.validate(boardMaster, bindingResult);
 		if (bindingResult.hasErrors()) {
 
 		    ComDefaultCodeVO vo = new ComDefaultCodeVO();
@@ -160,7 +122,13 @@ public class EgovBBSAttributeManageController {
 		    boardMaster.setFrstRegisterId(user.getUniqId());
 		    boardMaster.setUseAt("Y");
 		    boardMaster.setTrgetId("SYSTEMDEFAULT_REGIST");
-		    boardMaster.setPosblAtchFileSize(propertyService.getString("posblAtchFileSize"));
+
+		    // 첨부 가능 파일 크기 설정
+		    String fileSize = propertyService.getString("Globals.posblAtchFileSize");
+		    if (fileSize == null || fileSize.trim().isEmpty()) {
+		        fileSize = "10485760"; // 기본값: 10MB
+		    }
+		    boardMaster.setPosblAtchFileSize(fileSize);
 
 		    bbsAttrbService.insertBBSMastetInf(boardMaster);
 		}
@@ -174,20 +142,18 @@ public class EgovBBSAttributeManageController {
      * @param boardMasterVO
      * @param model
      * @return
-     * @throws Exception
      */
-    @RequestMapping("/cop/bbs/SelectBBSMasterInfs.do")
-    public String selectBBSMasterInfs(HttpSession session, 
+    @RequireAdmin
+    @RequestMapping(value = "/cop/bbs/SelectBBSMasterInfs.do", method = {RequestMethod.GET, RequestMethod.POST})
+    public String selectBBSMasterInfs(HttpSession session,
 			@RequestParam(value="menuNo", required=false) String menuNo,
-    		@ModelAttribute("searchVO") BoardMasterVO boardMasterVO, 
-    		ModelMap model) throws Exception {
-    	
+    		@ModelAttribute("searchVO") BoardMasterVO boardMasterVO,
+    		ModelMap model) {
+
     	// 선택된 메뉴정보를 세션으로 등록한다.
     	if (menuNo!=null && !menuNo.equals("")){
     		session.setAttribute("menuNo",menuNo);
     	}
-
-    	if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
 
     	boardMasterVO.setPageUnit(propertyService.getInt("pageUnit"));
 		boardMasterVO.setPageSize(propertyService.getInt("pageSize"));
@@ -220,12 +186,10 @@ public class EgovBBSAttributeManageController {
      * @param boardMasterVO
      * @param model
      * @return
-     * @throws Exception
      */
-    @RequestMapping("/cop/bbs/SelectBBSMasterInf.do")
-    public String selectBBSMasterInf(@ModelAttribute("searchVO") BoardMasterVO searchVO, ModelMap model) throws Exception {
-
-    	if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
+    @RequireAdmin
+    @PostMapping("/cop/bbs/SelectBBSMasterInf.do")
+    public String selectBBSMasterInf(@ModelAttribute("searchVO") BoardMasterVO searchVO, ModelMap model) {
 
     	BoardMasterVO vo = bbsAttrbService.selectBBSMasterInf(searchVO);
 		model.addAttribute("result", vo);
@@ -240,18 +204,15 @@ public class EgovBBSAttributeManageController {
      * @param boardMaster
      * @param model
      * @return
-     * @throws Exception
      */
-    @RequestMapping("/cop/bbs/UpdateBBSMasterInf.do")
-    public String updateBBSMasterInf(@ModelAttribute("searchVO") BoardMasterVO boardMasterVO, @ModelAttribute("boardMaster") BoardMaster boardMaster,
-	    BindingResult bindingResult, ModelMap model) throws Exception {
-
-    	if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
+    @RequireAdmin
+    @PostMapping("/cop/bbs/UpdateBBSMasterInf.do")
+    public String updateBBSMasterInf(@ModelAttribute("searchVO") BoardMasterVO boardMasterVO, @Valid @ModelAttribute("boardMaster") BoardMaster boardMaster,
+	    BindingResult bindingResult, ModelMap model) {
 
 		LoginVO user = (LoginVO)EgovUserDetailsHelper.getAuthenticatedUser();
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
 
-		beanValidator.validate(boardMaster, bindingResult);
 		if (bindingResult.hasErrors()) {
 		    BoardMasterVO vo = bbsAttrbService.selectBBSMasterInf(boardMasterVO);
 
@@ -262,7 +223,14 @@ public class EgovBBSAttributeManageController {
 
 		if (isAuthenticated) {
 		    boardMaster.setLastUpdusrId(user.getUniqId());
-		    boardMaster.setPosblAtchFileSize(propertyService.getString("posblAtchFileSize"));
+
+		    // 첨부 가능 파일 크기 설정
+		    String fileSize = propertyService.getString("Globals.posblAtchFileSize");
+		    if (fileSize == null || fileSize.trim().isEmpty()) {
+		        fileSize = "10485760"; // 기본값: 10MB
+		    }
+		    boardMaster.setPosblAtchFileSize(fileSize);
+
 		    bbsAttrbService.updateBBSMasterInf(boardMaster);
 		}
 
@@ -276,13 +244,11 @@ public class EgovBBSAttributeManageController {
      * @param boardMaster
      * @param status
      * @return
-     * @throws Exception
      */
-    @RequestMapping("/cop/bbs/DeleteBBSMasterInf.do")
+    @RequireAdmin
+    @PostMapping("/cop/bbs/DeleteBBSMasterInf.do")
     public String deleteBBSMasterInf(@ModelAttribute("searchVO") BoardMasterVO boardMasterVO, @ModelAttribute("boardMaster") BoardMaster boardMaster,
-	    ModelMap model) throws Exception {
-
-    	if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
+	    ModelMap model) {
 
 		LoginVO user = (LoginVO)EgovUserDetailsHelper.getAuthenticatedUser();
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
@@ -301,12 +267,10 @@ public class EgovBBSAttributeManageController {
      * @param boardMasterVO
      * @param model
      * @return
-     * @throws Exception
      */
-    @RequestMapping("/cop/bbs/SelectBBSMasterInfsPop.do")
-    public String selectBBSMasterInfsPop(@ModelAttribute("searchVO") BoardMasterVO boardMasterVO, ModelMap model) throws Exception {
-
-    	if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
+    @RequireAdmin
+    @PostMapping("/cop/bbs/SelectBBSMasterInfsPop.do")
+    public String selectBBSMasterInfsPop(@ModelAttribute("searchVO") BoardMasterVO boardMasterVO, ModelMap model) {
 
     	boardMasterVO.setPageUnit(propertyService.getInt("pageUnit"));
 		boardMasterVO.setPageSize(propertyService.getInt("pageSize"));

@@ -2,29 +2,22 @@ package egovframework.let.sym.cal.service.impl;
 
 import java.util.List;
 
+import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
+import org.springframework.stereotype.Repository;
+
 import egovframework.let.sym.cal.service.Restde;
 import egovframework.let.sym.cal.service.RestdeVO;
 
-import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
-
-import org.springframework.stereotype.Repository;
-
 /**
- *
  * 휴일에 대한 데이터 접근 클래스를 정의한다
- * @author 공통서비스 개발팀 이중호
- * @since 2009.04.01
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
- *
- *   수정일      수정자           수정내용
- *  -------    --------    ---------------------------
- *   2009.04.01  이중호          최초 생성
- *
+ * 2009.04.01 이중호 최초 생성
+ * 2026.06.23 이백행 [2026년 컨트리뷰션] 불필요한 예외 제거
  * </pre>
+ *
+ * @author 공통서비스 개발팀 이중호
+ * @since 2009.04.01
  */
 @Repository("RestdeManageDAO")
 public class RestdeManageDAO extends EgovAbstractMapper {
@@ -33,9 +26,8 @@ public class RestdeManageDAO extends EgovAbstractMapper {
 	 * 일반달력 팝업 정보를 조회한다.
 	 * @param restde
 	 * @return List(일반달력 팝업 날짜정보)
-	 * @throws Exception
 	 */
-	public List<?> selectNormalRestdePopup(Restde restde) throws Exception {
+    public List<?> selectNormalRestdePopup(Restde restde) {
         return selectList("RestdeManageDAO.selectNormalRestdePopup", restde);
 	}
 
@@ -43,9 +35,8 @@ public class RestdeManageDAO extends EgovAbstractMapper {
 	 * 행정달력 팝업 정보를 조회한다.
 	 * @param restde
 	 * @return List(행정달력 팝업 날짜정보)
-	 * @throws Exception
 	 */
-	public List<?> selectAdministRestdePopup(Restde restde) throws Exception {
+    public List<?> selectAdministRestdePopup(Restde restde) {
         return selectList("RestdeManageDAO.selectAdministRestdePopup", restde);
 	}
 
@@ -53,9 +44,8 @@ public class RestdeManageDAO extends EgovAbstractMapper {
 	 * 일반달력 일간 정보를 조회한다.
 	 * @param restde
 	 * @return List(일반달력 일간 날짜정보)
-	 * @throws Exception
 	 */
-	public List<?> selectNormalDayCal(Restde restde) throws Exception {
+    public List<?> selectNormalDayCal(Restde restde) {
         return selectList("RestdeManageDAO.selectNormalDayCal", restde);
 	}
 
@@ -63,9 +53,8 @@ public class RestdeManageDAO extends EgovAbstractMapper {
 	 * 일반달력 일간 휴일을 조회한다.
 	 * @param restde
 	 * @return List(일반달력 일간 휴일정보)
-	 * @throws Exception
 	 */
-	public List<?> selectNormalDayRestde(Restde restde) throws Exception {
+    public List<?> selectNormalDayRestde(Restde restde) {
         return selectList("RestdeManageDAO.selectNormalDayRestde", restde);
 	}
 
@@ -73,9 +62,8 @@ public class RestdeManageDAO extends EgovAbstractMapper {
 	 * 일반달력 월간 휴일을 조회한다.
 	 * @param restde
 	 * @return List(일반달력 월간 휴일정보)
-	 * @throws Exception
 	 */
-	public List<?> selectNormalMonthRestde(Restde restde) throws Exception {
+    public List<?> selectNormalMonthRestde(Restde restde) {
         return selectList("RestdeManageDAO.selectNormalMonthRestde", restde);
 	}
 
@@ -83,9 +71,8 @@ public class RestdeManageDAO extends EgovAbstractMapper {
 	 * 행정달력 일간 정보를 조회한다.
 	 * @param restde
 	 * @return List(행정달력 일간 날짜정보)
-	 * @throws Exception
 	 */
-	public List<?> selectAdministDayCal(Restde restde) throws Exception {
+    public List<?> selectAdministDayCal(Restde restde) {
         return selectList("RestdeManageDAO.selectAdministDayCal", restde);
 	}
 
@@ -93,9 +80,8 @@ public class RestdeManageDAO extends EgovAbstractMapper {
 	 * 행정달력 일간 휴일을 조회한다.
 	 * @param restde
 	 * @return List(행정달력 일간 휴일정보)
-	 * @throws Exception
 	 */
-	public List<?> selectAdministDayRestde(Restde restde) throws Exception {
+    public List<?> selectAdministDayRestde(Restde restde) {
         return selectList("RestdeManageDAO.selectAdministDayRestde", restde);
 	}
 
@@ -103,38 +89,34 @@ public class RestdeManageDAO extends EgovAbstractMapper {
 	 * 행정달력 월간 휴일을 조회한다.
 	 * @param restde
 	 * @return List(행정달력 월간 휴일정보)
-	 * @throws Exception
 	 */
-	public List<?> selectAdministMonthRestde(Restde restde) throws Exception {
+    public List<?> selectAdministMonthRestde(Restde restde) {
         return selectList("RestdeManageDAO.selectAdministMonthRestde", restde);
 	}
 
 	/**
 	 * 휴일을 삭제한다.
 	 * @param restde
-	 * @throws Exception
 	 */
-	public void deleteRestde(Restde restde) throws Exception {
-		delete("RestdeManageDAO.deleteRestde", restde);
+	public int deleteRestde(Restde restde) {
+		return delete("RestdeManageDAO.deleteRestde", restde);
 	}
 
 
 	/**
 	 * 휴일을 등록한다.
 	 * @param restde
-	 * @throws Exception
 	 */
-	public void insertRestde(Restde restde) throws Exception {
-        insert("RestdeManageDAO.insertRestde", restde);
+	public int insertRestde(Restde restde) {
+		return insert("RestdeManageDAO.insertRestde", restde);
 	}
 
 	/**
 	 * 휴일 상세항목을 조회한다.
 	 * @param restde
 	 * @return Restde(휴일)
-	 * @throws Exception
 	 */
-	public Restde selectRestdeDetail(Restde restde) throws Exception {
+	public Restde selectRestdeDetail(Restde restde) {
 		return (Restde) selectOne("RestdeManageDAO.selectRestdeDetail", restde);
 	}
 
@@ -143,9 +125,8 @@ public class RestdeManageDAO extends EgovAbstractMapper {
      * 휴일 목록을 조회한다.
      * @param searchVO
 	 * @return List(휴일 목록)
-     * @throws Exception
      */
-	public List<?> selectRestdeList(RestdeVO searchVO) throws Exception {
+    public List<?> selectRestdeList(RestdeVO searchVO) {
         return selectList("RestdeManageDAO.selectRestdeList", searchVO);
     }
 
@@ -153,19 +134,17 @@ public class RestdeManageDAO extends EgovAbstractMapper {
      * 글 총 갯수를 조회한다.
      * @param searchVO
      * @return int(휴일 총 갯수)
-     * @throws Exception
      */
-    public int selectRestdeListTotCnt(RestdeVO searchVO) throws Exception {
+    public int selectRestdeListTotCnt(RestdeVO searchVO) {
         return (Integer)selectOne("RestdeManageDAO.selectRestdeListTotCnt", searchVO);
     }
 
 	/**
 	 * 휴일을 수정한다.
 	 * @param restde
-	 * @throws Exception
 	 */
-	public void updateRestde(Restde restde) throws Exception {
-		update("RestdeManageDAO.updateRestde", restde);
+	public int updateRestde(Restde restde) {
+		return update("RestdeManageDAO.updateRestde", restde);
 	}
 
 }

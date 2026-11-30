@@ -4,7 +4,6 @@ import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,29 +12,24 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
-import javax.servlet.http.HttpServletResponse;
-
+import org.egovframe.rte.fdl.cmmn.exception.BaseRuntimeException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import egovframework.com.cmm.EgovWebUtil;
 import egovframework.com.cmm.util.EgovResourceCloseHelper;
+import javax.servlet.http.HttpServletResponse;
 
 /**
- * @Class Name  : EgovFormBasedFileUtil.java
- * @Description : Form-based File Upload 유틸리티
- * @Modification Information
+ * Form-based File Upload 유틸리티
  *
- *   수정일                수정자              수정내용
- *   ----------   --------     ---------------------------
- *   2009.08.26   한성곤               최초 생성
- *   2017.03.03     조성원 	            시큐어코딩(ES)-부적절한 예외 처리[CWE-253, CWE-440, CWE-754]
- *   2019.12.09   신용호               KISA 보안약점 조치 (위험한 형식 파일 업로드) : uploadFiles 삭제  => EgovFileUploadUtil.uploadFilesExt(확장자 기록) 대체
+ * <pre>
+ * 2009.08.26 한성곤 최초 생성
+ * 2019.12.09 신용호 KISA 보안약점 조치 (위험한 형식 파일 업로드) : uploadFiles 삭제 => EgovFileUploadUtil.uploadFilesExt(확장자 기록) 대체
+ * </pre>
  *
  * @author 공통컴포넌트 개발팀 한성곤
  * @since 2009.08.26
- * @version 1.0
- * @see
  */
 public class EgovFormBasedFileUtil {
 	/** Buffer size */
@@ -68,10 +62,8 @@ public class EgovFormBasedFileUtil {
 	 * 파일명 변환.
 	 * @param filename String
 	 * @return
-	 * @throws Exception
 	 */
-	protected static String convert(String filename) throws Exception {
-		//return java.net.URLEncoder.encode(filename, "utf-8");
+	protected static String convert(String filename) {
 		return filename;
 	}
 
@@ -79,7 +71,6 @@ public class EgovFormBasedFileUtil {
 	 * Stream으로부터 파일을 저장함.
 	 * @param is InputStream
 	 * @param file File
-	 * @throws IOException
 	 */
 	public static long saveFile(InputStream is, File file) throws IOException {
 		//KISA 보안약점 조치 (2018-10-29, 윤창원)
@@ -126,10 +117,9 @@ public class EgovFormBasedFileUtil {
 	 * @param where
 	 * @param maxFileSize
 	 * @return
-	 * @throws Exception
 	 */
 	/*
-	public static List<EgovFormBasedFileVo> uploadFiles(HttpServletRequest request, String where, long maxFileSize) throws Exception {
+	public static List<EgovFormBasedFileVo> uploadFiles(HttpServletRequest request, String where, long maxFileSize) {
 		List<EgovFormBasedFileVo> list = new ArrayList<EgovFormBasedFileVo>();
 
 		// Check that we have a file upload request
@@ -195,19 +185,18 @@ public class EgovFormBasedFileUtil {
 	 * @param serverSubPath
 	 * @param physicalName
 	 * @param original
-	 * @throws Exception
 	 */
-	public static void downloadFile(HttpServletResponse response, String where, String serverSubPath, String physicalName, String original) throws Exception {
+	public static void downloadFile(HttpServletResponse response, String where, String serverSubPath, String physicalName, String original) {
 		String downFileName = where + SEPERATOR + serverSubPath + SEPERATOR + physicalName;
 
 		File file = new File(EgovWebUtil.filePathBlackList(downFileName));
 
 		if (!file.exists()) {
-			throw new FileNotFoundException(downFileName);
+			throw new BaseRuntimeException(downFileName);
 		}
 
 		if (!file.isFile()) {
-			throw new FileNotFoundException(downFileName);
+			throw new BaseRuntimeException(downFileName);
 		}
 
 		byte[] b = new byte[BUFFER_SIZE];
@@ -231,6 +220,8 @@ public class EgovFormBasedFileUtil {
 			while ((read = fin.read(b)) != -1) {
 				outs.write(b, 0, read);
 			}
+		} catch (IOException e) {
+			throw new BaseRuntimeException(e);
 		} finally {
 			EgovResourceCloseHelper.close(outs, fin);
 		}
@@ -247,20 +238,19 @@ public class EgovFormBasedFileUtil {
 	 * @param serverSubPath
 	 * @param physicalName
 	 * @param mimeType
-	 * @throws Exception
 	 */
-	public static void viewFile(HttpServletResponse response, String where, String serverSubPath, String physicalName, String mimeTypeParam) throws Exception {
+	public static void viewFile(HttpServletResponse response, String where, String serverSubPath, String physicalName, String mimeTypeParam) {
 		String mimeType = mimeTypeParam;
 		String downFileName = where + SEPERATOR + serverSubPath + SEPERATOR + physicalName;
 
 		File file = new File(EgovWebUtil.filePathBlackList(downFileName));
 
 		if (!file.exists()) {
-			throw new FileNotFoundException(downFileName);
+			throw new BaseRuntimeException(downFileName);
 		}
 
 		if (!file.isFile()) {
-			throw new FileNotFoundException(downFileName);
+			throw new BaseRuntimeException(downFileName);
 		}
 
 		byte[] b = new byte[BUFFER_SIZE];
@@ -284,6 +274,8 @@ public class EgovFormBasedFileUtil {
 			while ((read = fin.read(b)) != -1) {
 				outs.write(b, 0, read);
 			}
+		} catch (IOException e) {
+			throw new BaseRuntimeException(e);
 		} finally {
 			EgovResourceCloseHelper.close(outs, fin);
 		}

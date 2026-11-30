@@ -6,7 +6,7 @@ table	{margin:0; padding:0;}
 .t_strong	{font-weight:bold;}
 
 .TopMenuBg	{  
-	background-image:url('/images/egovframework/com/cmm/uss/umt/menu_bg.jpg'); 
+	background-image:url('../images/egovframework/com/cmm/uss/umt/menu_bg.jpg'); 
 	background-repeat:no-repeat;
 	}
 

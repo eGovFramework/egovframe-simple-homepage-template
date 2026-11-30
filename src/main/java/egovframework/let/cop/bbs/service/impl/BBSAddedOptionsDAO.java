@@ -1,27 +1,20 @@
 package egovframework.let.cop.bbs.service.impl;
+import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
+import org.springframework.stereotype.Repository;
+
 import egovframework.let.cop.bbs.service.BoardMaster;
 import egovframework.let.cop.bbs.service.BoardMasterVO;
 
-import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
-
-import org.springframework.stereotype.Repository;
-
 /**
  * 2단계 기능 추가 (댓글관리, 만족도조사) 관리를 위한 데이터 접근 클래스
+ *
+ * <pre>
+ * 2009.06.26 한성곤 최초 생성
+ * 2011.08.31 JJY    경량환경 템플릿 커스터마이징버전 생성
+ * </pre>
+ *
  * @author 공통 서비스 개발팀 한성곤
  * @since 2009.06.26
- * @version 1.0
- * @see
- *  
- * <pre>
- * << 개정이력(Modification Information) >>
- * 
- *   수정일      수정자          수정내용
- *  -------    --------    ---------------------------
- *  2009.06.26  한성곤          최초 생성
- *  2011.08.31  JJY            경량환경 템플릿 커스터마이징버전 생성 
- *  
- *  </pre>
  */
 @Repository("BBSAddedOptionsDAO")
 public class BBSAddedOptionsDAO extends EgovAbstractMapper {
@@ -31,8 +24,8 @@ public class BBSAddedOptionsDAO extends EgovAbstractMapper {
      * 
      * @param BoardMaster
      */
-    public int insertAddedOptionsInf(BoardMaster boardMaster) throws Exception {
-	return (int)insert("BBSAddedOptionsDAO.insertAddedOptionsInf", boardMaster);
+    public int insertAddedOptionsInf(BoardMaster boardMaster) {
+	return insert("BBSAddedOptionsDAO.insertAddedOptionsInf", boardMaster);
     }
     
     /**
@@ -40,7 +33,7 @@ public class BBSAddedOptionsDAO extends EgovAbstractMapper {
      * 
      * @param BoardMasterVO
      */
-    public BoardMasterVO selectAddedOptionsInf(BoardMaster vo) throws Exception {
+    public BoardMasterVO selectAddedOptionsInf(BoardMaster vo) {
 	return (BoardMasterVO)selectOne("BBSAddedOptionsDAO.selectAddedOptionsInf", vo);
     }
     
@@ -49,7 +42,7 @@ public class BBSAddedOptionsDAO extends EgovAbstractMapper {
      * 
      * @param BoardMaster
      */
-    public void updateAddedOptionsInf(BoardMaster boardMaster) throws Exception {
-	update("BBSAddedOptionsDAO.updateAddedOptionsInf", boardMaster);
+    public int updateAddedOptionsInf(BoardMaster boardMaster) {
+	return update("BBSAddedOptionsDAO.updateAddedOptionsInf", boardMaster);
     }
 }

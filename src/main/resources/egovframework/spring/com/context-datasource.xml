@@ -1,41 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xmlns:jdbc="http://www.springframework.org/schema/jdbc"
-	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.0.xsd
-						http://www.springframework.org/schema/jdbc  http://www.springframework.org/schema/jdbc/spring-jdbc-4.0.xsd">
-	
-	<!-- 환경설정 기본정보를 globals.properties 에서 참조하도록 propertyConfigurer 설정  -->
-	<bean id="propertyConfigurer"
-        class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
-        <property name="locations">
-            <list>
-                <value>classpath:/egovframework/egovProps/globals.properties</value>
-                <!-- value>file:/product/jeus/egovProps/globals.properties</value-->
-            </list>
-        </property>
-    </bean>
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd 
+		http://www.springframework.org/schema/jdbc http://www.springframework.org/schema/jdbc/spring-jdbc.xsd">
     
-    <!-- datasource 설정(propertyConfigurer 활용) -->
-    <alias name="dataSource-${Globals.DbType}" alias="dataSource" />
+    <!-- datasource 설정 : ${Globals.*} 값은 context-properties.xml 의 propertyConfigurer 에서 해석 -->
     <alias name="dataSource-${Globals.DbType}" alias="egov.dataSource" />
     
-	<!-- hsql -->
-    <jdbc:embedded-database id="dataSource-hsql" type="HSQL">
-		<jdbc:script location= "classpath:/db/shtdb.sql"/>
-	</jdbc:embedded-database>
-	
- 	<!-- <bean id="dataSource-hsql" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
-		<property name="driverClassName" value="net.sf.log4jdbc.DriverSpy"/>
-		<property name="url" value="jdbc:log4jdbc:hsqldb:hsql://localhost/sampledb"/>
-		<property name="username" value="sa"/>
-	</bean> -->
-	 
-	<!-- mysql -->
+    <!-- mysql -->
     <bean id="dataSource-mysql" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
         <property name="driverClassName" value="${Globals.DriverClassName}"/>
         <property name="url" value="${Globals.Url}" />
         <property name="username" value="${Globals.UserName}"/>
         <property name="password" value="${Globals.Password}"/>
+        <property name="maxTotal" value="10"/>
     </bean>
     
     <!-- Oracle -->
@@ -44,6 +22,7 @@
         <property name="url" value="${Globals.Url}" />
         <property name="username" value="${Globals.UserName}"/>
         <property name="password" value="${Globals.Password}"/>
+        <property name="maxTotal" value="10"/>
     </bean>
     
     <!-- Altibase -->
@@ -52,6 +31,7 @@
         <property name="url" value="${Globals.Url}" />
         <property name="username" value="${Globals.UserName}"/>
         <property name="password" value="${Globals.Password}"/>
+        <property name="maxTotal" value="10"/>
     </bean>
 
     <!-- Tibero -->
@@ -60,14 +40,58 @@
         <property name="url" value="${Globals.Url}" />
         <property name="username" value="${Globals.UserName}"/>
         <property name="password" value="${Globals.Password}"/>
+        <property name="maxTotal" value="10"/>
     </bean>
-	
-	<!-- cubrid -->
+    
+    <!-- cubrid -->
     <bean id="dataSource-cubrid" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
         <property name="driverClassName" value="${Globals.DriverClassName}"/>
         <property name="url" value="${Globals.Url}" />
         <property name="username" value="${Globals.UserName}"/>
         <property name="password" value="${Globals.Password}"/>
+        <property name="maxTotal" value="10"/>
     </bean>
-    
+
+    <!-- PostgreSQL -->
+    <bean id="dataSource-postgres" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
+        <property name="driverClassName" value="${Globals.DriverClassName}"/>
+        <property name="url" value="${Globals.Url}" />
+        <property name="username" value="${Globals.UserName}"/>
+        <property name="password" value="${Globals.Password}"/>
+        <property name="maxTotal" value="10"/>
+    </bean>
+
+    <!-- MariaDB -->
+    <bean id="dataSource-maria" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
+        <property name="driverClassName" value="${Globals.DriverClassName}"/>
+        <property name="url" value="${Globals.Url}" />
+        <property name="username" value="${Globals.UserName}"/>
+        <property name="password" value="${Globals.Password}"/>
+        <property name="maxTotal" value="10"/>
+    </bean>
+
+    <!-- Goldilocks -->
+    <bean id="dataSource-goldilocks" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
+        <property name="driverClassName" value="${Globals.DriverClassName}"/>
+        <property name="url" value="${Globals.Url}" />
+        <property name="username" value="${Globals.UserName}"/>
+        <property name="password" value="${Globals.Password}"/>
+        <property name="maxTotal" value="10"/>
+    </bean>
+
+    <!-- HSQL (인메모리, 기본값, sql.syntax_mys=true) -->
+    <bean id="dataSource-hsql" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
+        <property name="driverClassName" value="org.hsqldb.jdbc.JDBCDriver"/>
+        <property name="url" value="${Globals.Hsql.Url}" />
+        <property name="username" value="${Globals.Hsql.UserName}"/>
+        <property name="password" value="${Globals.Hsql.Password}"/>
+        <property name="maxTotal" value="10"/>
+    </bean>
+
+    <!-- HSQL 기동 시 스키마/기초데이터 적재 (Globals.Hsql.AutoInit, DATABASE/hsql 을 pom.xml 에서 classpath:/db/hsql 로 패키징) -->
+    <jdbc:initialize-database data-source="dataSource-hsql" enabled="${Globals.Hsql.AutoInit}" ignore-failures="DROPS">
+        <jdbc:script location="classpath:/db/hsql/all_sht_ddl_hsql.sql" encoding="UTF-8" separator=";"/>
+        <jdbc:script location="classpath:/db/hsql/all_sht_data_hsql.sql" encoding="UTF-8" separator=";"/>
+    </jdbc:initialize-database>
+
 </beans>

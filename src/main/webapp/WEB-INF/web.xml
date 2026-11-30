@@ -1,41 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app id="WebApp_ID" version="3.1" xmlns="http://xmlns.jcp.org/xml/ns/javaee"
-		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-		xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
+
 	<display-name>egovframework.sht</display-name>
-	
+
 	<filter>
-        <filter-name>encodingFilter</filter-name>
-        <filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>
-        <init-param>
-            <param-name>encoding</param-name>
-            <param-value>utf-8</param-value>
-        </init-param>
-    </filter>
-    <filter-mapping>
-        <filter-name>encodingFilter</filter-name>
-        <url-pattern>*.do</url-pattern>
-    </filter-mapping>
-    
-    <!--
-		Tomcat의 경우 allowCasualMultipartParsing="true" 추가
-		<Context docBase="" path="/" reloadable="true" allowCasualMultipartParsing="true">
-	-->
+		<filter-name>encodingFilter</filter-name>
+		<filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>
+		<init-param>
+			<param-name>encoding</param-name>
+			<param-value>utf-8</param-value>
+		</init-param>
+	</filter>
+	<filter-mapping>
+		<filter-name>encodingFilter</filter-name>
+		<url-pattern>*.do</url-pattern>
+	</filter-mapping>
+	<!-- Spring Security 로그인 처리 URL (POST /login) 의 요청 파라미터 인코딩 -->
+	<filter-mapping>
+		<filter-name>encodingFilter</filter-name>
+		<url-pattern>/login</url-pattern>
+	</filter-mapping>
+
+	<!-- multipart 요청의 CSRF 토큰을 읽을 수 있도록 Spring Security 필터보다 먼저 적용.
+		multipart 파싱은 context-common.xml 의 filterMultipartResolver(CommonsMultipartResolver 계열) 가 담당한다.
+		Tomcat 의 경우 context 에 allowCasualMultipartParsing="true" 를 추가한다.
+		파싱 거부(파트 수 · 헤더 · 크기 · 확장자) 시 EgovMultipartFilter 가 400 / 413 으로 응답한다. -->
 	<filter>
 		<display-name>springMultipartFilter</display-name>
 		<filter-name>springMultipartFilter</filter-name>
-		<filter-class>org.springframework.web.multipart.support.MultipartFilter</filter-class>
+		<filter-class>egovframework.com.cmm.filter.EgovMultipartFilter</filter-class>
 	</filter>
 	<filter-mapping>
 		<filter-name>springMultipartFilter</filter-name>
 		<url-pattern>*.do</url-pattern>
 	</filter-mapping>
-    
-    <!--
-		HTMLTagFilter의 경우는 파라미터에 대하여 XSS 오류 방지를 위한 변환을 처리합니다.
-		XSS 보안 위험 방지를 위하여 반드시 설정 하셔야 합니다.
-		(<c:out />의 경우 해당 뷰단의 사용한 곳에 한정하여 데이터 출력시 XSS 방지 처리가 됨)
-	-->
+
+	<!-- Spring Security : 인증/인가, CSRF, 보안 헤더
+		표준프레임워크 실행환경 보안(org.egovframe.rte.fdl.security, context-security.xml 의 egov-security 네임스페이스 설정) -->
+	<filter>
+		<filter-name>springSecurityFilterChain</filter-name>
+		<filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>springSecurityFilterChain</filter-name>
+		<url-pattern>/*</url-pattern>
+		<dispatcher>REQUEST</dispatcher>
+		<dispatcher>ERROR</dispatcher>
+	</filter-mapping>
+
+	<!-- 세션 동시접속 제어(concurrentMaxSessons)를 위한 세션 생성/만료 이벤트 발행 -->
+	<listener>
+		<listener-class>org.springframework.security.web.session.HttpSessionEventPublisher</listener-class>
+	</listener>
+
+	<!-- 요청 파라미터 HTML 태그 치환(XSS 방지). 화면 출력 시에는 <c:out /> 을 사용 -->
 	<filter>
 		<filter-name>HTMLTagFilter</filter-name>
 		<filter-class>egovframework.com.cmm.filter.HTMLTagFilter</filter-class>
@@ -44,13 +64,12 @@
 		<filter-name>HTMLTagFilter</filter-name>
 		<url-pattern>*.do</url-pattern>
 	</filter-mapping>
+
 	<context-param>
 		<param-name>contextConfigLocation</param-name>
-		<param-value>
-				classpath*:egovframework/spring/com/context-*.xml
-		</param-value>
+		<param-value>classpath*:egovframework/spring/com/context-*.xml</param-value>
 	</context-param>
-	 
+
 	<listener>
 		<listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
 	</listener>
@@ -68,29 +87,40 @@
 		<servlet-name>action</servlet-name>
 		<url-pattern>*.do</url-pattern>
 	</servlet-mapping>
-	
+
 	<welcome-file-list>
 		<welcome-file>index.jsp</welcome-file>
 	</welcome-file-list>
-	<login-config>
-		<auth-method>BASIC</auth-method>
-	</login-config>
-	
+
 	<session-config>
-        <session-timeout>600</session-timeout>
-    </session-config>
-    
+		<session-timeout>30</session-timeout>
+		<cookie-config>
+			<http-only>true</http-only>
+			<!-- Secure 쿠키 : HTTPS(또는 localhost)에서만 세션이 유지되므로 운영은 반드시 HTTPS 로 서비스 -->
+			<secure>true</secure>
+		</cookie-config>
+		<tracking-mode>COOKIE</tracking-mode>
+	</session-config>
+
 	<error-page>
-        <exception-type>java.lang.Throwable</exception-type>
-        <location>/common/error.jsp</location>
-    </error-page>
-    <error-page>
-        <error-code>404</error-code>
-        <location>/common/error.jsp</location>
-    </error-page>
-    <error-page>
-        <error-code>500</error-code>
-        <location>/common/error.jsp</location>
-    </error-page>
-    
+		<exception-type>java.lang.Throwable</exception-type>
+		<location>/common/error.jsp</location>
+	</error-page>
+	<error-page>
+		<error-code>400</error-code>
+		<location>/common/error.jsp</location>
+	</error-page>
+	<error-page>
+		<error-code>404</error-code>
+		<location>/common/error.jsp</location>
+	</error-page>
+	<error-page>
+		<error-code>413</error-code>
+		<location>/common/error.jsp</location>
+	</error-page>
+	<error-page>
+		<error-code>500</error-code>
+		<location>/common/error.jsp</location>
+	</error-page>
+
 </web-app>

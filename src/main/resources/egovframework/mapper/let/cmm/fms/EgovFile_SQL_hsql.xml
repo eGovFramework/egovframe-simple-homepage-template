@@ -167,4 +167,17 @@
  		
  	</select>	
  	
+ 	<!-- 첨부파일을 참조하는 게시물/일정의 등록자 조회 (첨부파일 삭제 시 작성자 검증용) -->
+ 	<select id="FileManageDAO.selectAtchFileRegisters" parameterType="FileVO" resultType="egovMap">
+ 		
+			SELECT 'BBS' AS ATCH_TY, FRST_REGISTER_ID
+			FROM LETTNBBS
+			WHERE ATCH_FILE_ID = #{atchFileId}
+			UNION ALL
+			SELECT 'SCHDUL' AS ATCH_TY, FRST_REGISTER_ID
+			FROM LETTNSCHDULINFO
+			WHERE ATCH_FILE_ID = #{atchFileId}
+ 		
+ 	</select>
+ 	
 </mapper>

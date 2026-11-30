@@ -1,23 +1,12 @@
-<%--
-  Class Name : Intro.jsp
-  Description : 샘플화면 - 구성설명(sample)
-  Modification Information
- 
-      수정일         수정자                   수정내용
-    -------    --------    ---------------------------
-     2011.08.31   JJY       경량환경 버전 생성
- 
-    author   : 실행환경개발팀 JJY
-    since    : 2011.08.31 
---%>
+<%-- Intro.jsp : 샘플화면 - 구성설명(sample) (2011.08.31 JJY) --%>
 <%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="utf-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
 <meta http-equiv="Content-Language" content="ko" >
-<title>표준프레임워크 경량환경 홈페이지템플릿 소개</title>
-<link href="<c:url value='/'/>css/common.css" rel="stylesheet" type="text/css" >
+<title>표준프레임워크 심플 홈페이지템플릿 소개</title>
+<link href="<c:url value='/css/common.css'/>" rel="stylesheet" type="text/css" >
 </head>
 <body style="margin-left:10px">
 <!-- 전체 레이어 시작 -->

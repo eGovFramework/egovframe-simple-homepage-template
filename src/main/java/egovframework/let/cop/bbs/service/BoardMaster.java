@@ -4,22 +4,24 @@ import java.io.Serializable;
 
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
+import org.egovframe.rte.ptl.reactive.validation.EgovNullCheck;
+import javax.validation.constraints.Pattern;
+
+import egovframework.com.cmm.EgovValidationPattern;
+import javax.validation.constraints.Size;
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotNull;
+
 /**
  * 게시판 속성정보를 담기위한 엔티티 클래스
- * @author 공통 서비스 개발팀 이삼섭
- * @since 2009.03.12
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
+ * 2009.03.12 이삼섭 최초 생성
+ * 2011.08.31 JJY    경량환경 템플릿 커스터마이징버전 생성
+ * </pre>
  *
- *   수정일      수정자          수정내용
- *  -------    --------    ---------------------------
- *  2009.03.12  이삼섭          최초 생성
- *  2011.08.31  JJY            경량환경 템플릿 커스터마이징버전 생성
- *
- *  </pre>
+ * @author 공통 서비스 개발팀 이삼섭
+ * @since 2009.03.12
  */
 public class BoardMaster implements Serializable {
 
@@ -29,21 +31,33 @@ public class BoardMaster implements Serializable {
 	private static final long serialVersionUID = 2821358749509367821L;
 
 	/** 게시판 속성코드 */
+	@EgovNullCheck(message="{cop.bbsAttrbCode}")
+	@Pattern(regexp = EgovValidationPattern.NOT_ONLY_WHITESPACE, message="{cop.bbsAttrbCode}")
     private String bbsAttrbCode = "";
 
     /** 게시판 아이디 */
     private String bbsId = "";
 
     /** 게시판 소개 */
+	@EgovNullCheck(message="{cop.bbsIntrcn}")
+	@Pattern(regexp = EgovValidationPattern.NOT_ONLY_WHITESPACE, message="{cop.bbsIntrcn}")
+	@Size(max=2000, message="{cop.bbsIntrcn}")
     private String bbsIntrcn = "";
 
     /** 게시판 명 */
+	@EgovNullCheck(message="{cop.bbsNm}")
+	@Pattern(regexp = EgovValidationPattern.NOT_ONLY_WHITESPACE, message="{cop.bbsNm}")
+	@Size(max=120, message="{cop.bbsNm}")
     private String bbsNm = "";
 
     /** 게시판 유형코드 */
+	@EgovNullCheck(message="{cop.bbsTyCode}")
+	@Pattern(regexp = EgovValidationPattern.NOT_ONLY_WHITESPACE, message="{cop.bbsTyCode}")
     private String bbsTyCode = "";
 
     /** 파일첨부가능여부 */
+	@EgovNullCheck(message="{cop.fileAtchPosblAt}")
+	@Pattern(regexp = EgovValidationPattern.NOT_ONLY_WHITESPACE, message="{cop.fileAtchPosblAt}")
     private String fileAtchPosblAt = "";
 
     /** 최초등록자 아이디 */
@@ -59,12 +73,16 @@ public class BoardMaster implements Serializable {
     private String lastUpdusrPnttm = "";
 
     /** 첨부가능파일숫자 */
+	@NotNull(message="{cop.posblAtchFileNumber}")
+	@Min(value=0, message="{cop.posblAtchFileNumber}") // 화면 검증 integer(0 이상 숫자) 와 일치 (숫자가 아닌 값은 바인딩 오류 400)
     private int posblAtchFileNumber = 0;
 
     /** 첨부가능파일사이즈 */
-    private String posblAtchFileSize = "";
+    private String posblAtchFileSize = "0";
 
     /** 답장가능여부 */
+	@EgovNullCheck(message="{cop.replyPosblAt}")
+	@Pattern(regexp = EgovValidationPattern.NOT_ONLY_WHITESPACE, message="{cop.replyPosblAt}")
     private String replyPosblAt = "";
 
     /** 템플릿 아이디 */
@@ -86,11 +104,11 @@ public class BoardMaster implements Serializable {
     private String uniqId = "";
 
     /** 템플릿 명 */
+	@EgovNullCheck(message="{cop.tmplatId}")
+	@Pattern(regexp = EgovValidationPattern.NOT_ONLY_WHITESPACE, message="{cop.tmplatId}")
     private String tmplatNm = "";
 
-    //---------------------------------
     // 2009.06.26 : 2단계 기능 추가
-    //---------------------------------
     /** 추가 option (댓글-comment, 만족도조사-stsfdg) */
     private String option = "";
 

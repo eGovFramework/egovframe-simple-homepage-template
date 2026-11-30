@@ -2,29 +2,22 @@ package egovframework.let.cop.bbs.service.impl;
 import java.util.Iterator;
 import java.util.List;
 
+import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
+import org.springframework.stereotype.Repository;
+
 import egovframework.let.cop.bbs.service.Board;
 import egovframework.let.cop.bbs.service.BoardVO;
 
-import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
-
-import org.springframework.stereotype.Repository;
-
 /**
  * 게시물 관리를 위한 데이터 접근 클래스
- * @author 공통 서비스 개발팀 이삼섭
- * @since 2009.03.19
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
+ * 2009.03.19 이삼섭 최초 생성
+ * 2026.06.23 이백행 [2026년 컨트리뷰션] 불필요한 예외 제거
+ * </pre>
  *
- *   수정일      수정자          수정내용
- *  -------    --------    ---------------------------
- *  2009.03.19  이삼섭          최초 생성
- *  2011.08.31  JJY            경량환경 템플릿 커스터마이징버전 생성
- *
- *  </pre>
+ * @author 공통 서비스 개발팀 이삼섭
+ * @since 2009.03.19
  */
 @Repository("BBSManageDAO")
 public class BBSManageDAO extends EgovAbstractMapper {
@@ -33,31 +26,26 @@ public class BBSManageDAO extends EgovAbstractMapper {
      * 게시판에 게시물을 등록 한다.
      *
      * @param board
-     * @throws Exception
      */
-    public void insertBoardArticle(Board board) throws Exception {
-		long nttId = (Long)selectOne("BBSManageDAO.selectMaxNttId");
-		board.setNttId(nttId);
-	
-		insert("BBSManageDAO.insertBoardArticle", board);
+    public int insertBoardArticle(Board board) {
+    	long nttId = (Long)selectOne("BBSManageDAO.selectMaxNttId");
+    	board.setNttId(nttId);
+
+    	return insert("BBSManageDAO.insertBoardArticle", board);
     }
 
     /**
      * 게시판에 답변 게시물을 등록 한다.
      *
      * @param board
-     * @throws Exception
      */
-    public long replyBoardArticle(Board board) throws Exception {
+    public long replyBoardArticle(Board board) {
 		long nttId = (Long)selectOne("BBSManageDAO.selectMaxNttId");
 		board.setNttId(nttId);
 	
 		insert("BBSManageDAO.replyBoardArticle", board);
 	
-		//----------------------------------------------------------
 		// 현재 글 이후 게시물에 대한 NTT_NO를 증가 (정렬을 추가하기 위해)
-		//----------------------------------------------------------
-		//String parentId = board.getParnts();
 		long nttNo = (Long)selectOne("BBSManageDAO.getParentNttNo", board);
 	
 		board.setNttNo(nttNo);
@@ -74,9 +62,8 @@ public class BBSManageDAO extends EgovAbstractMapper {
      *
      * @param boardVO
      * @return
-     * @throws Exception
      */
-    public BoardVO selectBoardArticle(BoardVO boardVO) throws Exception {
+    public BoardVO selectBoardArticle(BoardVO boardVO) {
     	return (BoardVO)selectOne("BBSManageDAO.selectBoardArticle", boardVO);
     }
 
@@ -85,9 +72,8 @@ public class BBSManageDAO extends EgovAbstractMapper {
      *
      * @param boardVO
      * @return
-     * @throws Exception
      */
-    public List<BoardVO> selectBoardArticleList(BoardVO boardVO) throws Exception {
+    public List<BoardVO> selectBoardArticleList(BoardVO boardVO) {
     	return selectList("BBSManageDAO.selectBoardArticleList", boardVO);
     }
 
@@ -96,9 +82,8 @@ public class BBSManageDAO extends EgovAbstractMapper {
      *
      * @param boardVO
      * @return
-     * @throws Exception
      */
-    public int selectBoardArticleListCnt(BoardVO boardVO) throws Exception {
+    public int selectBoardArticleListCnt(BoardVO boardVO) {
     	return (Integer)selectOne("BBSManageDAO.selectBoardArticleListCnt", boardVO);
     }
 
@@ -106,30 +91,27 @@ public class BBSManageDAO extends EgovAbstractMapper {
      * 게시물 한 건의 내용을 수정 한다.
      *
      * @param board
-     * @throws Exception
      */
-    public void updateBoardArticle(Board board) throws Exception {
-    	update("BBSManageDAO.updateBoardArticle", board);
+    public int updateBoardArticle(Board board) {
+    	return update("BBSManageDAO.updateBoardArticle", board);
     }
 
     /**
      * 게시물 한 건을 삭제 한다.
      *
      * @param board
-     * @throws Exception
      */
-    public void deleteBoardArticle(Board board) throws Exception {
-    	update("BBSManageDAO.deleteBoardArticle", board);
+    public int deleteBoardArticle(Board board) {
+    	return update("BBSManageDAO.deleteBoardArticle", board);
     }
 
     /**
      * 게시물에 대한 조회 건수를 수정 한다.
      *
      * @param board
-     * @throws Exception
      */
-    public void updateInqireCo(BoardVO boardVO) throws Exception {
-    	update("BBSManageDAO.updateInqireCo", boardVO);
+    public int updateInqireCo(BoardVO boardVO) {
+    	return update("BBSManageDAO.updateInqireCo", boardVO);
     }
 
     /**
@@ -137,9 +119,8 @@ public class BBSManageDAO extends EgovAbstractMapper {
      *
      * @param boardVO
      * @return
-     * @throws Exception
      */
-    public int selectMaxInqireCo(BoardVO boardVO) throws Exception {
+    public int selectMaxInqireCo(BoardVO boardVO) {
     	return (Integer)selectOne("BBSManageDAO.selectMaxInqireCo", boardVO);
     }
 
@@ -148,9 +129,8 @@ public class BBSManageDAO extends EgovAbstractMapper {
      *
      * @param boardVO
      * @return
-     * @throws Exception
      */
-    public List<BoardVO> selectNoticeListForSort(Board board) throws Exception {
+    public List<BoardVO> selectNoticeListForSort(Board board) {
     	return selectList("BBSManageDAO.selectNoticeListForSort", board);
     }
 
@@ -158,15 +138,14 @@ public class BBSManageDAO extends EgovAbstractMapper {
      * 게사판에 대한 정렬 순서를 수정 한다.
      *
      * @param sortList
-     * @throws Exception
      */
-    public void updateSortOrder(List<BoardVO> sortList) throws Exception {
-		BoardVO vo;
-		Iterator<BoardVO> iter = sortList.iterator();
-		while (iter.hasNext()) {
-		    vo = (BoardVO)iter.next();
-		    update("BBSManageDAO.updateSortOrder", vo);
-		}
+    public void updateSortOrder(List<BoardVO> sortList) {
+    	BoardVO vo;
+    	Iterator<BoardVO> iter = sortList.iterator();
+    	while (iter.hasNext()) {
+    		vo = iter.next();
+    		update("BBSManageDAO.updateSortOrder", vo);
+    	}
     }
 
     /**
@@ -174,9 +153,8 @@ public class BBSManageDAO extends EgovAbstractMapper {
      *
      * @param boardVO
      * @return
-     * @throws Exception
      */
-    public long selectNoticeItemForSort(Board board) throws Exception {
+    public long selectNoticeItemForSort(Board board) {
     	return (Long)selectOne("BBSManageDAO.selectNoticeItemForSort", board);
     }
 
@@ -185,9 +163,8 @@ public class BBSManageDAO extends EgovAbstractMapper {
      *
      * @param boardVO
      * @return
-     * @throws Exception
      */
-    public List<BoardVO> selectGuestList(BoardVO boardVO) throws Exception {
+    public List<BoardVO> selectGuestList(BoardVO boardVO) {
     	return selectList("BBSManageDAO.selectGuestList", boardVO);
     }
 
@@ -196,9 +173,8 @@ public class BBSManageDAO extends EgovAbstractMapper {
      *
      * @param boardVO
      * @return
-     * @throws Exception
      */
-    public int selectGuestListCnt(BoardVO boardVO) throws Exception {
+    public int selectGuestListCnt(BoardVO boardVO) {
     	return (Integer)selectOne("BBSManageDAO.selectGuestListCnt", boardVO);
     }
 
@@ -206,10 +182,9 @@ public class BBSManageDAO extends EgovAbstractMapper {
      * 방명록 내용을 삭제 한다.
      *
      * @param boardVO
-     * @throws Exception
      */
-    public void deleteGuestList(BoardVO boardVO) throws Exception {
-    	update("BBSManageDAO.deleteGuestList", boardVO);
+    public int deleteGuestList(BoardVO boardVO) {
+    	return update("BBSManageDAO.deleteGuestList", boardVO);
     }
 
     /**
@@ -217,9 +192,8 @@ public class BBSManageDAO extends EgovAbstractMapper {
      *
      * @param board
      * @return
-     * @throws Exception
      */
-    public String getPasswordInf(Board board) throws Exception {
+    public String getPasswordInf(Board board) {
     	return (String)selectOne("BBSManageDAO.getPasswordInf", board);
     }
 }

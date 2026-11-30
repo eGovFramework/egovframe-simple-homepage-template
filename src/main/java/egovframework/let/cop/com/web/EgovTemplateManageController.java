@@ -1,49 +1,44 @@
 package egovframework.let.cop.com.web;
+
 import java.util.List;
 import java.util.Map;
+
+import org.egovframe.rte.fdl.property.EgovPropertyService;
+import org.egovframe.rte.ptl.mvc.tags.ui.pagination.PaginationInfo;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.ModelMap;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.support.SessionStatus;
+
+import javax.validation.Valid;
 
 import egovframework.com.cmm.ComDefaultCodeVO;
 import egovframework.com.cmm.EgovMessageSource;
 import egovframework.com.cmm.LoginVO;
+import egovframework.com.cmm.annotation.RequireAdmin;
 import egovframework.com.cmm.service.EgovCmmUseService;
 import egovframework.com.cmm.util.EgovUserDetailsHelper;
 import egovframework.let.cop.com.service.EgovTemplateManageService;
 import egovframework.let.cop.com.service.TemplateInf;
 import egovframework.let.cop.com.service.TemplateInfVO;
-
-import org.egovframe.rte.fdl.cmmn.exception.EgovBizException;
-import org.egovframe.rte.fdl.property.EgovPropertyService;
-import org.egovframe.rte.ptl.mvc.tags.ui.pagination.PaginationInfo;
-
 import javax.annotation.Resource;
 import javax.servlet.http.HttpSession;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.ModelMap;
-import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.support.SessionStatus;
-import org.springmodules.validation.commons.DefaultBeanValidator;
-
 /**
  * 템플릿 관리를 위한 컨트롤러 클래스
- * @author 공통서비스개발팀 이삼섭
- * @since 2009.03.18
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
- *
- *   수정일      수정자           수정내용
- *  -------    --------    ---------------------------
- *   2009.03.18  이삼섭          최초 생성
- *   2011.08.31  JJY            경량환경 템플릿 커스터마이징버전 생성
- *
+ * 2009.03.18 이삼섭 최초 생성
+ * 2011.08.31 JJY    경량환경 템플릿 커스터마이징버전 생성
  * </pre>
+ *
+ * @author 공통서비스개발팀 이삼섭
+ * @since 2009.03.18
  */
 @Controller
 public class EgovTemplateManageController {
@@ -57,9 +52,6 @@ public class EgovTemplateManageController {
     @Resource(name = "propertiesService")
     protected EgovPropertyService propertyService;
 
-    @Autowired
-    private DefaultBeanValidator beanValidator;
-
     /** EgovMessageSource */
     @Resource(name="egovMessageSource")
     EgovMessageSource egovMessageSource;
@@ -70,20 +62,18 @@ public class EgovTemplateManageController {
      * @param searchVO
      * @param model
      * @return
-     * @throws Exception
      */
-    @RequestMapping("/cop/com/selectTemplateInfs.do")
-    public String selectTemplateInfs(HttpSession session, 
+    @RequireAdmin
+    @RequestMapping(value = "/cop/com/selectTemplateInfs.do", method = {RequestMethod.GET, RequestMethod.POST})
+    public String selectTemplateInfs(HttpSession session,
 			@RequestParam(value="menuNo", required=false) String menuNo,
-    		@ModelAttribute("searchVO") TemplateInfVO tmplatInfVO, 
-    		ModelMap model) throws Exception {
-    	
+    		@ModelAttribute("searchVO") TemplateInfVO tmplatInfVO,
+    		ModelMap model) {
+
     	// 선택된 메뉴정보를 세션으로 등록한다.
     	if (menuNo!=null && !menuNo.equals("")){
     		session.setAttribute("menuNo",menuNo);
     	}
-
-    	if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
 
 	    tmplatInfVO.setPageUnit(propertyService.getInt("pageUnit"));
 		tmplatInfVO.setPageSize(propertyService.getInt("pageSize"));
@@ -116,12 +106,10 @@ public class EgovTemplateManageController {
      * @param searchVO
      * @param model
      * @return
-     * @throws Exception
      */
-    @RequestMapping("/cop/com/selectTemplateInf.do")
-    public String selectTemplateInf(@ModelAttribute("searchVO") TemplateInfVO tmplatInfVO, ModelMap model) throws Exception {
-
-    	if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
+    @RequireAdmin
+    @PostMapping("/cop/com/selectTemplateInf.do")
+    public String selectTemplateInf(@ModelAttribute("searchVO") TemplateInfVO tmplatInfVO, ModelMap model) {
 
 		ComDefaultCodeVO codeVO = new ComDefaultCodeVO();
 
@@ -143,18 +131,14 @@ public class EgovTemplateManageController {
      * @param tmplatInfo
      * @param model
      * @return
-     * @throws Exception
      */
-    @RequestMapping("/cop/com/insertTemplateInf.do")
-    public String insertTemplateInf(@ModelAttribute("searchVO") TemplateInfVO searchVO, @ModelAttribute("templateInf") TemplateInf templateInf,
-	    BindingResult bindingResult, SessionStatus status, ModelMap model) throws Exception {
-
-    	if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
+    @RequireAdmin
+    @PostMapping("/cop/com/insertTemplateInf.do")
+    public String insertTemplateInf(@ModelAttribute("searchVO") TemplateInfVO searchVO, @Valid @ModelAttribute("templateInf") TemplateInf templateInf,
+	    BindingResult bindingResult, SessionStatus status, ModelMap model) {
 
 		LoginVO user = (LoginVO)EgovUserDetailsHelper.getAuthenticatedUser();
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-
-		beanValidator.validate(templateInf, bindingResult);
 
 		if (bindingResult.hasErrors()) {
 		    ComDefaultCodeVO vo = new ComDefaultCodeVO();
@@ -183,12 +167,10 @@ public class EgovTemplateManageController {
      * @param searchVO
      * @param model
      * @return
-     * @throws Exception
      */
-    @RequestMapping("/cop/com/addTemplateInf.do")
-    public String addTemplateInf(@ModelAttribute("searchVO") TemplateInfVO searchVO, ModelMap model) throws Exception {
-
-    	if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
+    @RequireAdmin
+    @PostMapping("/cop/com/addTemplateInf.do")
+    public String addTemplateInf(@ModelAttribute("searchVO") TemplateInfVO searchVO, ModelMap model) {
 
     	ComDefaultCodeVO vo = new ComDefaultCodeVO();
 
@@ -208,18 +190,14 @@ public class EgovTemplateManageController {
      * @param tmplatInfo
      * @param model
      * @return
-     * @throws Exception
      */
-    @RequestMapping("/cop/com/updateTemplateInf.do")
-    public String updateTemplateInf(@ModelAttribute("searchVO") TemplateInfVO tmplatInfVO, @ModelAttribute("templateInf") TemplateInf templateInf,
-	    BindingResult bindingResult, SessionStatus status, ModelMap model) throws Exception {
-
-    	if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
+    @RequireAdmin
+    @PostMapping("/cop/com/updateTemplateInf.do")
+    public String updateTemplateInf(@ModelAttribute("searchVO") TemplateInfVO tmplatInfVO, @Valid @ModelAttribute("templateInf") TemplateInf templateInf,
+	    BindingResult bindingResult, SessionStatus status, ModelMap model) {
 
 		LoginVO user = (LoginVO)EgovUserDetailsHelper.getAuthenticatedUser();
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
-
-		beanValidator.validate(templateInf, bindingResult);
 
 		if (bindingResult.hasErrors()) {
 		    ComDefaultCodeVO codeVO = new ComDefaultCodeVO();
@@ -252,13 +230,11 @@ public class EgovTemplateManageController {
      * @param tmplatInfo
      * @param model
      * @return
-     * @throws Exception
      */
-    @RequestMapping("/cop/bbs/deleteTemplateInf.do")
+    @RequireAdmin
+    @PostMapping("/cop/bbs/deleteTemplateInf.do")
     public String deleteTemplateInf(@ModelAttribute("searchVO") TemplateInfVO searchVO, @ModelAttribute("tmplatInf") TemplateInf tmplatInf,
-	    SessionStatus status, ModelMap model) throws Exception {
-
-    	if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
+	    SessionStatus status, ModelMap model) {
 
 		LoginVO user = (LoginVO)EgovUserDetailsHelper.getAuthenticatedUser();
 		Boolean isAuthenticated = EgovUserDetailsHelper.isAuthenticated();
@@ -278,13 +254,11 @@ public class EgovTemplateManageController {
      * @param searchVO
      * @param model
      * @return
-     * @throws Exception
      */
-    @RequestMapping("/cop/com/selectTemplateInfsPop.do")
+    @RequireAdmin
+    @PostMapping("/cop/com/selectTemplateInfsPop.do")
     public String selectTemplateInfsPop(@ModelAttribute("searchVO") TemplateInfVO tmplatInfVO,
-    		@RequestParam Map<String, Object> commandMap, ModelMap model) throws Exception {
-
-    	if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
+    		@RequestParam Map<String, Object> commandMap, ModelMap model) {
 
 		String typeFlag = (String)commandMap.get("typeFlag");
 
@@ -333,33 +307,38 @@ public class EgovTemplateManageController {
      * @param sessionVO
      * @param model
      * @return
-     * @throws Exception
      */
-    @RequestMapping("/cop/com/openPopup.do")
-    public String openPopupWindow(@RequestParam Map<String, Object> commandMap, ModelMap model) throws Exception {
-
-    	if (!checkAuthority(model)) return "cmm/uat/uia/EgovLoginUsr";	// server-side 권한 확인
+    @RequireAdmin
+    @PostMapping("/cop/com/openPopup.do")
+    public String openPopupWindow(@RequestParam Map<String, Object> commandMap, ModelMap model) {
 
     	String requestUrl = (String)commandMap.get("requestUrl");
+
+    	// iframe src로 그대로 반영되므로, 외부 URL/스킴 URI(javascript:, data: 등)를 차단하고
+    	// 애플리케이션 내부의 절대경로만 허용한다.
+    	if (!isSafeInternalUrl(requestUrl)) {
+    		model.addAttribute("message", egovMessageSource.getMessage("fail.common.authority"));
+    		return "cmm/error/accessDenied";
+    	}
+
     	String trgetId = (String)commandMap.get("trgetId");
     	String width = (String)commandMap.get("width");
     	String height = (String)commandMap.get("height");
     	String typeFlag = (String)commandMap.get("typeFlag");
 
-    	if (trgetId != null && trgetId != "") {
-    	    if (typeFlag != null && typeFlag != "") {
-    		model.addAttribute("requestUrl", requestUrl + "?trgetId=" + trgetId + "&PopFlag=Y&typeFlag=" + typeFlag);
-    	    } else {
-    		model.addAttribute("requestUrl", requestUrl + "?trgetId=" + trgetId + "&PopFlag=Y");
-    	    }
+    	if (trgetId != null && !"".equals(trgetId)) {
+    		if (typeFlag != null && typeFlag != "") {
+    			model.addAttribute("requestUrl", requestUrl + "?trgetId=" + trgetId + "&PopFlag=Y&typeFlag=" + typeFlag);
+    		} else {
+    			model.addAttribute("requestUrl", requestUrl + "?trgetId=" + trgetId + "&PopFlag=Y");
+    		}
     	} else {
-    	    if (typeFlag != null && typeFlag != "") {
-    		model.addAttribute("requestUrl", requestUrl + "?PopFlag=Y&typeFlag=" + typeFlag);
-    	    } else {
-    		model.addAttribute("requestUrl", requestUrl + "?PopFlag=Y");
-    	    }
-
-    	}
+			if (typeFlag != null && !"".equals(typeFlag)) {
+				model.addAttribute("requestUrl", requestUrl + "?PopFlag=Y&typeFlag=" + typeFlag);
+			} else {
+				model.addAttribute("requestUrl", requestUrl + "?PopFlag=Y");
+			}
+		}
 
     	model.addAttribute("width", width);
     	model.addAttribute("height", height);
@@ -368,18 +347,26 @@ public class EgovTemplateManageController {
     }
 
     /**
-     * 운영자 권한을 확인한다.(로그인 여부를 확인한다.)
+     * openPopup.do의 requestUrl이 iframe src로 그대로 반영되므로,
+     * 애플리케이션 내부의 절대경로("/"로 시작)만 허용하고 외부 URL이나
+     * javascript:/data: 등 스킴 URI를 차단한다.
      *
-     * @param boardMaster
-     * @throws EgovBizException
+     * @param url 검증할 요청 URL
+     * @return 내부 상대경로이면 true
      */
-    protected boolean checkAuthority(ModelMap model) throws Exception {
-    	// 사용자권한 처리
-    	if(!EgovUserDetailsHelper.isAuthenticated()) {
-    		model.addAttribute("message", egovMessageSource.getMessage("fail.common.login"));
-        	return false;
-    	}else{
-    		return true;
+    private boolean isSafeInternalUrl(String url) {
+    	if (url == null) {
+    		return false;
     	}
+    	String trimmed = url.trim();
+    	if (trimmed.isEmpty()) {
+    		return false;
+    	}
+    	// "//"(프로토콜 상대경로), "\\"로 시작하거나 콜론(:)을 포함하면
+    	// 외부 URL 또는 javascript:/data: 등 스킴 URI로 간주하여 차단한다.
+    	if (!trimmed.startsWith("/") || trimmed.startsWith("//") || trimmed.startsWith("/\\") || trimmed.contains(":")) {
+    		return false;
+    	}
+    	return true;
     }
 }

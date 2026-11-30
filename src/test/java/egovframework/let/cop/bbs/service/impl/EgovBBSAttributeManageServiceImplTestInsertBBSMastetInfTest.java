@@ -22,7 +22,6 @@ import egovframework.let.cop.com.service.EgovUserInfManageService;
 import egovframework.let.cop.com.service.impl.BBSUseInfoManageDAO;
 import egovframework.let.cop.com.service.impl.EgovUserInfManageDAO;
 import egovframework.test.EgovTestAbstractSpring;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -34,8 +33,7 @@ import lombok.extern.slf4j.Slf4j;
  *
  */
 
-@ContextConfiguration(classes = { EgovBBSAttributeManageServiceImplTestInsertBBSMastetInfTest.class,
-		EgovTestAbstractSpring.class })
+@ContextConfiguration(classes = { EgovBBSAttributeManageServiceImplTestInsertBBSMastetInfTest.class })
 
 @Configuration
 
@@ -47,7 +45,6 @@ import lombok.extern.slf4j.Slf4j;
 						BBSAttributeManageDAO.class, BBSUseInfoManageDAO.class, EgovUserInfManageService.class,
 						EgovUserInfManageDAO.class, BBSAddedOptionsDAO.class, }) })
 
-@RequiredArgsConstructor
 @Slf4j
 class EgovBBSAttributeManageServiceImplTestInsertBBSMastetInfTest extends EgovTestAbstractSpring {
 
@@ -59,25 +56,20 @@ class EgovBBSAttributeManageServiceImplTestInsertBBSMastetInfTest extends EgovTe
 
 	/**
 	 * 신규 게시판 속성정보를 생성한다.
-	 * 
-	 * @throws Exception
 	 */
 	@Test
-	void test() throws Exception {
+	void test() {
 		// given
 		final BoardMaster boardMaster = new BoardMaster();
 
 		// 게시판ID
 		final LocalDateTime now = LocalDateTime.now();
 		final String now2 = now.format(DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm:ss"));
-//		final String now3 = now.format(DateTimeFormatter.ofPattern("uuuuMMddHHmmssS"));
-//		boardMaster.setBbsId("TEST_" + now3);
 
-		// 게시판유형코드
-		// SELECT A.* FROM LETTCCMMNDETAILCODE AS A WHERE A.CODE_ID = 'COM004';
+		// 게시판유형코드 (COM004)
 		boardMaster.setBbsTyCode("BBST01");
 
-		// SELECT A.* FROM LETTCCMMNDETAILCODE AS A WHERE A.CODE_ID = 'COM009';
+		// 게시판속성코드 (COM009)
 		boardMaster.setBbsAttrbCode("BBSA03");
 
 		// 게시판명

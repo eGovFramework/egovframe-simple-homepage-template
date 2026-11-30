@@ -1,16 +1,4 @@
-<%--
-  Class Name : EgovNormalCalendar.jsp
-  Description : EgovNormalCalendar 화면(system)
-  Modification Information
- 
-      수정일         수정자                   수정내용
-    -------    --------    ---------------------------
-     2009.04.01   이중호              최초 생성
-     2011.08.31  JJY       경량환경 버전 생성
- 
-    author   : 공통서비스 개발팀 이중호
-    since    : 2009.04.01
---%>
+<%-- EgovNormalCalendar.jsp : EgovNormalCalendar 화면(system) (2009.04.01 이중호) --%>
 <%@ page contentType="text/html; charset=utf-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
@@ -24,7 +12,7 @@
 <meta http-equiv="content-language" content="ko">
 <base target="_self">
 <link type="text/css" rel="stylesheet" href="<c:url value="/css/cal.css"/>" />
-<link href="<c:url value='/'/>css/common.css" rel="stylesheet" type="text/css" >
+<link href="<c:url value='/css/common.css'/>" rel="stylesheet" type="text/css" >
 <script type="text/javascript" src="<c:url value='/js/showModalDialogCallee.js'/>" ></script>
 <script type="text/javaScript" language="javascript">
 <!--
@@ -85,10 +73,10 @@ function fnReturnDay(day){
 </script>
 </head>
 <body topmargin="0" leftmargin="0">
-<form name="Form" action ="${pageContext.request.contextPath}/sym/cmm/EgovselectNormalCalendar.do" method="post">
-<input type="hidden" name="init" value="${init}" />
-<input type="hidden" name="year" value="${resultList[0].year}" />
-<input type="hidden" name="month" value="${resultList[0].month}" />
+<form name="Form" action ="${pageContext.request.contextPath}/sym/cmm/EgovselectNormalCalendar.do" method="post"><input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+<input type="hidden" name="init" value="<c:out value='${init}'/>" />
+<input type="hidden" name="year" value="<c:out value='${resultList[0].year}'/>" />
+<input type="hidden" name="month" value="<c:out value='${resultList[0].month}'/>" />
 <input type="hidden" name="day" />
 	<table cellpadding="1" class="table-line">
 	 <thead>

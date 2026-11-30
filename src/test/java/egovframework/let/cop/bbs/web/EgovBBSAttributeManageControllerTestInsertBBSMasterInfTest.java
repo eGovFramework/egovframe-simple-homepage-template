@@ -1,13 +1,14 @@
 package egovframework.let.cop.bbs.web;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import org.egovframe.rte.fdl.cmmn.exception.BaseRuntimeException;
 import org.junit.jupiter.api.Test;
 
 import egovframework.test.EgovTestAbstractSpringMvc;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -18,21 +19,21 @@ import lombok.extern.slf4j.Slf4j;
  *
  */
 
-@RequiredArgsConstructor
 @Slf4j
 class EgovBBSAttributeManageControllerTestInsertBBSMasterInfTest extends EgovTestAbstractSpringMvc {
 
 	/**
 	 * 신규 게시판 마스터 정보를 등록한다.
 	 * 
+	 * @throws BaseRuntimeException
 	 * @throws Exception
 	 */
 	@Test
-	void test() throws Exception {
+	void test() throws BaseRuntimeException, Exception {
 		// given
 
 		// when
-		mockMvc.perform(post("/cop/bbs/insertBBSMasterInf.do")).andExpect(status().isOk());
+		mockMvc.perform(post("/cop/bbs/insertBBSMasterInf.do").with(admin()).with(csrf())).andExpect(status().isOk());
 
 		// then
 		if (log.isDebugEnabled()) {

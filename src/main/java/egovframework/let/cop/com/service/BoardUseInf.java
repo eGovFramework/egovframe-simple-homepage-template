@@ -4,23 +4,22 @@ import java.io.Serializable;
 
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
+import org.egovframe.rte.ptl.reactive.validation.EgovNullCheck;
+import javax.validation.constraints.Pattern;
+
+import egovframework.com.cmm.EgovValidationPattern;
+
 
 /**
  * 게시판의 이용정보를 관리하기 위한 모델 클래스
- * @author 공통서비스개발팀 이삼섭
- * @since 2009.04.02
- * @version 1.0
- * @see
  *
  * <pre>
- * << 개정이력(Modification Information) >>
- *
- *   수정일      수정자           수정내용
- *  -------    --------    ---------------------------
- *   2009.04.02  이삼섭          최초 생성
- *   2011.08.31  JJY            경량환경 커스터마이징버전 생성
- *
+ * 2009.04.02 이삼섭 최초 생성
+ * 2011.08.31 JJY    경량환경 커스터마이징버전 생성
  * </pre>
+ *
+ * @author 공통서비스개발팀 이삼섭
+ * @since 2009.04.02
  */
 public class BoardUseInf implements Serializable {
 
@@ -28,8 +27,10 @@ public class BoardUseInf implements Serializable {
 	 *  serialVersion UID
 	 */
 	private static final long serialVersionUID = -8164785314697750055L;
-	
+
 	/** 게시판 명 */
+	@EgovNullCheck(message="{cop.bbsNm}")
+	@Pattern(regexp = EgovValidationPattern.NOT_ONLY_WHITESPACE, message="{cop.bbsNm}")
 	private String bbsNm = "";
 
 	/** 게시판 아이디 */
@@ -42,6 +43,8 @@ public class BoardUseInf implements Serializable {
     private String trgetType = "";
     
     /** 커뮤니티, 동호회 정보 */
+	@EgovNullCheck(message="{cop.trgetNm}")
+	@Pattern(regexp = EgovValidationPattern.NOT_ONLY_WHITESPACE, message="{cop.trgetNm}")
     private String trgetNm = "";
 
 	/** 최초 등록자 아이디 */
