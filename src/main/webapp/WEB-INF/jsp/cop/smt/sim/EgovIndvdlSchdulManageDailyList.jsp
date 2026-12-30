@@ -4,7 +4,6 @@
 <%@ page import="java.util.List"%>
 <%@ page import="java.util.HashMap"%>
 <%@ page import="java.util.ArrayList"%>
-<%@ page import="java.util.Calendar"%>
 <%@ page import="org.egovframe.rte.psl.dataaccess.util.EgovMap"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
@@ -26,11 +25,7 @@ int iNowYear = (Integer)request.getAttribute("year");
 int iNowMonth = (Integer)request.getAttribute("month");
 int iNowDay = (Integer)request.getAttribute("day");
 
-java.util.Calendar cal = java.util.Calendar.getInstance();
-//년도/월 셋팅
-cal.set(iNowYear, iNowMonth, 1);
-
-int iEndDay = cal.getActualMaximum(java.util.Calendar.DAY_OF_MONTH);
+int iEndDay = (Integer)request.getAttribute("lastDay");
 %> 
 
 <!DOCTYPE html>
@@ -149,11 +144,11 @@ int iEndDay = cal.getActualMaximum(java.util.Calendar.DAY_OF_MONTH);
                                         
                                         <div class="nav_group">
                                             <span class="nav_label">일</span>
-                                            <%if(iNowDay > 0){ %>
+                                            <%if(iNowDay > 1){ %>
                                             <a href="#" onclick="fnSchduleSearch('<%=iNowYear%>','<%=iNowMonth%>','<%=iNowDay-1%>'); return false;" class="btn_nav" title="이전 일">◀</a>
                                             <%}%>
                                             <span class="nav_value"><%=iNowDay%>일</span>
-                                            <%if(iNowDay < iEndDay-1){ %>
+                                            <%if(iNowDay < iEndDay){ %>
                                             <a href="#" onclick="fnSchduleSearch('<%=iNowYear%>','<%=iNowMonth%>','<%=iNowDay+1%>'); return false;" class="btn_nav" title="다음 일">▶</a>
                                             <%}%>
                                         </div>

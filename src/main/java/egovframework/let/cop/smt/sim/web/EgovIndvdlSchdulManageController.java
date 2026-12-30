@@ -120,6 +120,11 @@ public class EgovIndvdlSchdulManageController {
 		  iNowDay = Integer.parseInt(strDay);
 		}
 
+		// 월·연도 이동 시 이전 날짜가 새 달의 말일을 넘을 수 있습니다.
+		calNow.set(iNowYear, iNowMonth, 1);
+		int lastDay = calNow.getActualMaximum(Calendar.DAY_OF_MONTH);
+		iNowDay = Math.max(1, Math.min(iNowDay, lastDay));
+
 		strSearchDay = Integer.toString(iNowYear);
 		strSearchDay += DateTypeIntForString(iNowMonth+1);
 		strSearchDay += DateTypeIntForString(iNowDay);
@@ -130,6 +135,7 @@ public class EgovIndvdlSchdulManageController {
 		model.addAttribute("year", iNowYear);
 		model.addAttribute("month", iNowMonth);
 		model.addAttribute("day", iNowDay);
+		model.addAttribute("lastDay", lastDay);
 
         model.addAttribute("resultList", egovIndvdlSchdulManageService.selectIndvdlSchdulManageRetrieve(commandMap));
 
